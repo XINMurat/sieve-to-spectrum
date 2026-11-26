@@ -160,6 +160,29 @@ Göremediği:
 
 ---
 
+## Ek: okuma turlarından (26 Kasım 2026)
+
+Yukarıdaki harita dosya ve modül adlarından çıkarılmıştı. Sonra Röntgen'in okuma yarısıyla kodun kendisi, `Main.lean`'den
+aşağı inen zincir boyunca dört turda okundu: yaklaşık 1.060 satır (kodun %0,006'sı), yedi modül notu, her cümle `dosya:satır`
+atıflı. Kör ikinci okuyucu yalnız tur 1'i denetledi (12 cümlenin 11'i tuttu); tur 2–4 henüz yazar denetimli `[H]`.
+Notlar ve atıflar Röntgen'in örnek sayfasında: <https://xinmurat.github.io/rontgen/ornekler/riemann-lean.html#tr>.
+
+- **Tek ara önerme [K]:** beş ana teoremin hepsi `EveryCharacter`'a dayanır: her Dirichlet karakteri için Re s > ½'de
+  L(s, χ) ≠ 0. RH'ye iniş klasiktir (fonksiyonel denklem, Gamma çarpanı, ilkel olmayan karakter için Euler çarpımı).
+  Yani ispatın derinliği tamamen Dirichlet karakterleri ailesi üzerindedir: Tohum 3'ün nesnesi.
+- **Asal çiftleri, ama elek değil [K]:** pencere sınırı (VWin) asal çiftleri (q, d) üzerinden tanımlanır: q ≡ 3 (mod 8),
+  d ≡ 7 (mod 16). Çift bir "ev sahibi" yapısına girer; modül N = ekok(2^(e+2), m) · q · d (m karakterin modülü) ve alt grup, q ve d modunda
+  **kareler** koşuluyla (Jacobi sembolleri = 1) tanımlanır. Sayılan şey asallar değil, bu alt grubun seçtiği **yardımcı
+  abelyen cismin** karakterleri üzerindeki Galois kohomolojisi uzunluklarıdır. Asallar bir elek gibi süzülmez; ikinci
+  dereceden kalan koşullarıyla bir cisim seçmek için kullanılır.
+- **Merdivene etkisi [H]:** basamak 1'deki "elek yok" tespiti doğru kalır. Ama Tohum 3'le temas beklenenden yakındır:
+  ispat Dirichlet karakterlerini ve ikinci dereceden kalanları, sıfırları kısıtlamak için yardımcı cisimler kurmakta
+  kullanıyor. Tohum 3'ün sayısal deneyleri (karakter ortalamaları, Möbius yapısı) ile bu yardımcı cisimlerin karakter
+  kümeleri yan yana konabilir: aynı (q, d) çiftleri için kaç çift karakter var, Möbius ağırlıklı toplamları nasıl davranıyor.
+- **"Literatür" katmanı [K/H]:** pencere sınırı, Bernstein–Zelevinsky, Jacquet–Shalika, Clozel saflığı, Artin
+  karşılıklılığı gibi onlarca yayımlanmış teoremin adlarıyla kurulur. Okunan gövdeler bunların varsayım olarak eklenmediğini,
+  kütüphanede kanıtlanmış terimlere dayandığını gösterir; o terimlerin içi okunmadı, kesin söz `#print axioms`'tadır.
+
 ## Bu çalışma için öneri
 
 - **Bir sonraki deney adayı [S]:** Tohum 3'ün sayısal Dirichlet karakter

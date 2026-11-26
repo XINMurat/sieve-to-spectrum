@@ -155,6 +155,30 @@ What it cannot see:
 
 ---
 
+## Addendum: from the reading rounds (26 November 2026)
+
+The map above was drawn from file and module names. The code itself was then read with Röntgen's reading half, in four
+rounds down the chain from `Main.lean`: about 1,060 lines (0.006% of the code), seven module notes in Turkish, every
+sentence cited to `file:line`. A blind second reader checked round 1 only (11 of 12 sentences held); rounds 2–4 are
+author-checked `[H]`. The notes and citations are on Röntgen's example page:
+<https://xinmurat.github.io/rontgen/ornekler/riemann-lean.html>.
+
+- **One intermediate claim [K]:** all five main theorems rest on `EveryCharacter`: for every Dirichlet character,
+  L(s, χ) ≠ 0 for Re s > ½. The descent to RH is classical (functional equation, Gamma factor, Euler product for
+  imprimitive characters). The depth of the proof sits entirely on the family of Dirichlet characters: Seed 3's object.
+- **Prime pairs, but not a sieve [K]:** the window bound (VWin) is defined over prime pairs (q, d): q ≡ 3 (mod 8),
+  d ≡ 7 (mod 16). The pair enters a "host" structure; the modulus is N = lcm(2^(e+2), m) · q · d (m the character's modulus) and the subgroup is cut out
+  by **squares** mod q and mod d (Jacobi symbols = 1). What is counted is not primes but Galois-cohomology lengths over the
+  characters of the **auxiliary abelian field** that this subgroup selects. The primes are not sifted; they pick a field
+  through quadratic-residue conditions.
+- **For the ladder [H]:** the rung-1 finding "no sieve" stands. But the contact with Seed 3 is closer than expected: the
+  proof uses Dirichlet characters and quadratic residues to build auxiliary fields that constrain the zeros. Seed 3's
+  numerical experiments (character averages, Möbius structure) could be set beside the character sets of these fields:
+  how many even characters a pair (q, d) gives, how their Möbius-weighted sums behave.
+- **The "literature" layer [K/H]:** the window bound is assembled from dozens of published theorems by name
+  (Bernstein–Zelevinsky, Jacquet–Shalika, Clozel purity, Artin reciprocity). The bodies read show they are not added as
+  hypotheses but rest on terms proved in the library; those terms were not read, and the final word is `#print axioms`.
+
 ## Suggestions for this work
 
 - **Candidate next experiment [S]:** put Seed 3's numerical Dirichlet-character
