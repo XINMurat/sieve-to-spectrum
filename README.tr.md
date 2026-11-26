@@ -48,6 +48,7 @@ code/      doğrulama betikleri (dil-bağımsız; yorumlar Türkçe)
 | `08-merdiveni-uzatmak.md` | Lif merdiveninin üretim kuralı. Beşinci basamak (operatör, Hilbert–Pólya) ve altıncı (aile, Katz–Sarnak) tek bir kategorileştirme kuralıyla türetiliyor. |
 | `09-yedinci-basamak-langlands.md` | Yedinci basamak: aileleri üreten birleştirici çatı — motifler ve Langlands programı. Merdivenin §8 (Weil) ile döngüye kapanışı. |
 | `10-anlama-ve-cozum.md` | Kapanış. Anlama aracının açık problemlere katkısı (doğrudan/dolaylı/metodolojik) ve merdivenin kendi prior art'ı (Korzybski, Bret Victor, L-fonksiyonu hiyerarşisi). |
+| `11-alpoge-ispati-ve-merdiven.md` | Alpöge'nin Lean ispat iddiasının merdivenle haritası: 7. basamak, ad tuzakları, 09'daki uçurum cümlesi için ön kayıt sınaması. Doğruluk değerlendirmesi değildir. |
 
 **Merdiven serisi (02, 08, 09):** Asallığın yedi soyutlama basamağı, tek bir
 üretim kuralıyla — "bu nesneyi ne üretir?" — d(n)'den Langlands'a. Basamaklar:

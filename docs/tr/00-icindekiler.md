@@ -64,6 +64,12 @@ motifler ve Langlands programı. Merdiven §8 (Weil, fonksiyon cisimleri) ile
 döngüye kapanır. Tam basamak dizisi: çarpım → faz → torus → sıfır → operatör
 → aile → Langlands.
 
+**`11-alpoge-ispati-ve-merdiven.md`** — Alpöge'nin Kasım 2026 Lean ispat
+iddiasının (RH ve Dirichlet GRH) merdivenle haritası. İspat 7. basamakta
+duruyor; 1–3, 5, 6 yolda yok; "θ", "Weil" gibi ad tuzakları. 09'daki
+"uçurum" cümlesi için bir ön kayıt sınaması. İspatın doğruluğu
+değerlendirilmez.
+
 ### Metodoloji ve deneyler
 
 **`03-kiyas-ideasyon-raporu.md`** — Kıyas metoduyla yeni-fikir taraması. Dört

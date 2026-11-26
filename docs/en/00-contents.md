@@ -68,6 +68,12 @@ generates the families — motives and the Langlands program. The ladder closes
 its loop with §8 (Weil, function fields). The full sequence of rungs:
 product → phase → torus → zero → operator → family → Langlands.
 
+**`11-alpoge-proof-and-the-ladder.md`** — A map of Alpöge's November 2026 Lean
+proof claim (RH and Dirichlet GRH) onto the ladder. The proof sits on rung 7;
+rungs 1–3, 5, 6 are absent from its path; false friends such as "θ" and
+"Weil". A preregistered test for the "gap" sentence of 09. The proof's
+correctness is not assessed.
+
 ### Methodology and experiments
 
 **`03-kiyas-ideation-report.md`** — A new-idea scan by the Kıyas method. Four

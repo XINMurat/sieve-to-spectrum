@@ -50,6 +50,7 @@ code/      verification scripts (language-independent; comments in Turkish)
 | `08-extending-the-ladder.md` | The generating rule of the fiber ladder. The fifth rung (operator, Hilbert–Pólya) and the sixth (family, Katz–Sarnak) derived by a single categorification rule. |
 | `09-seventh-rung-langlands.md` | The seventh rung: the unifying framework generating the families — motives and the Langlands program. The ladder's loop-closure with §8 (Weil). |
 | `10-understanding-and-solution.md` | Closing. An understanding tool's contribution to open problems (direct/indirect/methodological) and the ladder's own prior art (Korzybski, Bret Victor, the L-function hierarchy). |
+| `11-alpoge-proof-and-the-ladder.md` | A map of Alpöge's Lean proof claim onto the ladder: rung 7, false friends, a preregistered test for the gap sentence of 09. Not an assessment of correctness. |
 
 **The ladder series (02, 08, 09):** The seven abstraction rungs of primality, by
 a single generating rule — "what generates this object?" — from d(n) to

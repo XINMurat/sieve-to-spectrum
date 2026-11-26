@@ -1,0 +1,183 @@
+# Alpöge'nin Lean İspatı ve Lif Merdiveni
+
+*Kasım 2026'da yayımlanan, Lean 4'te biçimselleştirilmiş RH/GRH iddiasının
+merdivenin hangi basamağına düştüğünün haritası.*
+
+> 🌐 **Dil / Language:** **Türkçe** · [English](../en/11-alpoge-proof-and-the-ladder.md)
+
+---
+
+## Bu yazı hakkında
+
+20 Kasım 2026'da Levent Alpöge, Riemann Hipotezi'nin ve Dirichlet
+L-fonksiyonları için Genelleştirilmiş Riemann Hipotezi'nin bir ispatını
+**yalnızca Lean 4 kodu olarak** yayımladı: 175.187 dosya, yaklaşık 17,5
+milyon satır, insan diliyle yazılmış bir makale yok. Bu yazı o kodun merdivenle
+ilişkisini kuruyor.
+
+**Bu bir ispat değerlendirmesi değildir.** İspatın doğru olup olmadığı
+konusunda burada hiçbir şey söylenmiyor. Yazıldığı tarihte (26 Kasım 2026)
+tam derleme ve `#print axioms` henüz yapılmamıştı; bağımsız bir uzman
+incelemesi yoktu.
+
+Kaynaklar ve yöntem:
+
+- Kod: `tamnd/riemann-lean` aynası (yayınla dosya dosya özdeş olduğu
+  doğrulanmış; ayna sahibinin beyanı).
+- Yapı: [Röntgen](https://github.com/XINMurat/rontgen) ile metin düzeyinde
+  tarama (derleme gerektirmez): import grafiği, bildirim iskeleti, güven
+  envanteri.
+- Anlatım: topluluk sitesi riemann.tamnd.com'un 11 bölümünden 5'i
+  (trunk, galois-row, vwin, weil-bound, theta-matching) ve güven sayfası.
+  Bu anlatımı yazar değil ayna sahibi yazmıştır ve kendisi de denetlenmemiştir.
+
+Kanıt katmanları denetim dosyasındaki gibi: **[K]** ölçüldü/okundu,
+**[H]** makul hipotez, **[S]** spekülatif.
+
+---
+
+## Ne kanıtlandığı iddia ediliyor [K]
+
+`Statements.lean` dört ifadeyi Mathlib'in `DirichletCharacter.LFunction`
+tanımı üzerine kuruyor; beşincisi Mathlib'in kendi `RiemannHypothesis`
+tanımı:
+
+| Lean adı | İçerik |
+|---|---|
+| `riemannHypothesis` | ζ'nin aşikâr olmayan sıfırları Re s = ½ üzerinde |
+| `LFunction_ne_zero_of_half_lt_re` | her χ için L(s, χ) ≠ 0, Re s > ½ |
+| `LFunction_eq_zero_re` | kritik şeritteki her sıfır Re s = ½ üzerinde |
+| `LFunction_eq_zero_re_of_isPrimitive` | aynısı, ilkel karakterler |
+
+Bu, **Tohum 3'ün nesnesidir** (`05-deney-tohum3-dirichlet-karakterleri.md`):
+Möbius yapısının Dirichlet karakterlerine taşındığı aile. Nesne aynı;
+yöntem bambaşka.
+
+---
+
+## Ana hat: ispat merdivenin neresinde duruyor
+
+Topluluk anlatımına göre zincir şöyle iniyor [H — anlatım denetlenmedi]:
+
+1. RH ← ζ'nin Re s > ½'de sıfırsızlığı (klasik adım, yalnız Mathlib).
+2. ← **EveryCharacter**: bütün Dirichlet karakterleri için GRH.
+   İlkel olmayanlar Euler çarpanlarıyla, ilkeller ayrı bir yoldan.
+3. ← **Galois satırı (Row0b)**: CM cisimler üzerinde GL_a'nın cuspidal
+   temsillerine ℓ-adik Galois temsilleri, yerel Langlands ile uyumlu.
+4. Destekler: unitary gruplar arası **theta yükseltmeleri** (Siegel–Weil),
+   siklotomik cisimlerde Tate–Shafarevich uzunlukları için bir **pencere
+   sınırı** (VWin), Shimura kuleleri üzerinde **aritmetik pozitiflik**
+   (WeilBound), Landau tipi bir sıfırsız bölge ölçütü.
+
+Kod bunu doğruluyor [K]: `Main` → `Supplements.Kernels.MainTheoremsAll` →
+… → `Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion` →
+`RiemannHypothesisOfEveryCharacter`.
+
+**Merdivene göre:** ispat tamamen **7. basamakta** (Langlands, otomorfik
+temsiller, Galois temsilleri) duruyor ve 4. basamağa (sıfırlar) oradan
+iniyor. 1–3, 5 ve 6. basamaklar yolda görünmüyor.
+
+---
+
+## Basamak basamak karşılaştırma
+
+| Basamak | Merdivendeki nesne | İspatta | Katman |
+|---|---|---|---|
+| 1 | d(n), çarpım tablosu, elek | Yok. Yollardaki "Sieve" eşleşmeleri `Cosieves` (kategori kuramı) | [K] |
+| 2 | faz, eşdağılım | Görünmüyor | [H] |
+| 3 | GUE, Montgomery | Yok. Yollardaki "GUE" harf dizisi tesadüfi | [K] |
+| 4 | sıfırlar, açık formül | Hedef. Açık formülün kendisi değil, Guinand–Weil tipi bir fonksiyon ve Landau tipi ölçüt | [H] |
+| 5 | operatör, Hilbert–Pólya | Yok | [H] |
+| 6 | aile, Katz–Sarnak | Ad olarak yok. Dirichlet ailesinin tamamı tek hamlede ele alınıyor, ama istatistik değil aritmetik yoldan | [H] |
+| 7 | Langlands çatısı | **Ana gövde**: `AutomorphicArithmetic`, `AutomorphicSpectrum`, `ThetaCorrespondence`, yerel Langlands, taban değişimi | [K] |
+| §8 | Weil, fonksiyon cismi | **Ad benzerliği, içerik değil**: `WeilBound` Weil'in açık formülü veya eğriler için RH değil; `CharZeroFunctionField` bir çeşitlemenin fonksiyon cismi | [K] |
+
+### Yanıltıcı ad benzerlikleri [K]
+
+Bu çalışmanın okuru için en tehlikeli tuzak, aynı kelimenin iki ayrı nesneyi
+adlandırması:
+
+- **θ:** `s07_theta_korlugu.py`'deki θ bir normalizasyon üssü (x^θ).
+  İspattaki theta, **theta fonksiyonları ve theta yükseltmeleri**
+  (Weil temsili, Siegel–Weil). 18.663 dosya adında geçiyor; hiçbiri bizim
+  θ'muz değil.
+- **Weil:** §8'deki Weil, eğriler için RH ve pozitiflik ölçütü. İspattaki
+  "Weil" çoğunlukla Weil grubu, Weil eşlemesi, Weil temsili. Topluluk
+  sitesi `WeilBound`'un açık formülü içermediğini açıkça söylüyor.
+- **Zeta:** 564 dosyadaki "Zeta" çoğunlukla yerel zeta integralleri.
+- **Explicit:** "ExplicitConstants", açık formül değil.
+
+---
+
+## Asıl soru: uçurum nasıl aşılıyor?
+
+Merdivenin merkezî gözlemi, her üst basamağın aynı **fonksiyon-cismi /
+sayı-cismi uçurumuna** çarptığıydı (§8, 09). İspat bu uçurumu **fonksiyon
+cismi tarafından geçerek aşmıyor** [H]: okunan bölümlerde Weil'in eğri
+ispatının sayı cisimlerine taşınması, Frobenius'un bir analoğu ya da
+Connes tipi bir aritmetik site yok.
+
+Onun yerine yol şu gibi görünüyor [S]: sayı cismi tarafında kalıp, Langlands
+karşılıklılığının bilinen ya da bu kütüphanede kanıtlanan parçalarını
+(Galois temsilleri, theta yükseltmeleri, küçük rankta otomorfiklik) ve
+aritmetik geometrik pozitifliği (Arakelov tipi hacim eğimleri) kullanarak
+sıfırsız bölgeyi doğrudan kurmak.
+
+Bu doğruysa merdiven için iki sonuç çıkar [S]:
+
+1. **Üretim kuralı yön olarak doğruydu:** "bu nesneyi ne üretir?" sorusu
+   7. basamağa çıkıyordu, ispat da oradan iniyor.
+2. **"Eksik boyut" teşhisi yolu tarif etmedi:** merdiven, aşmanın fonksiyon
+   cismi analojisinden geleceğini ima ediyordu. İspat (iddia edildiği haliyle)
+   o köprüyü kurmadan sayı cismi tarafında ilerliyor. Bu, 09'daki
+   "her basamak aynı uçuruma çarpar" cümlesinin bir **ön kayıt sınaması**
+   olarak okunabilir: ispat geçerliyse cümle "çarpar" değil "fonksiyon cismi
+   yoluyla aşılamaz göründü" diye düzeltilmeli.
+
+---
+
+## Röntgen'in gördükleri ve göremedikleri
+
+Ölçülen [K]:
+
+- 175.187 dosyanın tamamı okundu; 753.569 dosyadan dosyaya import çözüldü,
+  156.253'ü Mathlib'e gidiyor, çözülemeyen 0.
+- **Her modül `Main`'in import konisinde** (en derin zincir 43 adım). Bu
+  yüzden dosya düzeyindeki koni "hangi kısım gerçekten kullanılıyor"
+  sorusunu cevaplamıyor.
+- Metin taramasında `sorry`, `admit`, `axiom`, `opaque`, `unsafe`,
+  `native_decide`, `implemented_by`, `extern` **hiç yok**. Bu, güven
+  sayfasındaki taramayla tutarlı. Kesin cevap değildir; o, derlemeden sonra
+  `#print axioms` ile gelir.
+- Kütlenin yarısı (`Development/AbelianVarietyTheory`, 8,2 milyon satır)
+  abelyen çeşitlemeler kuramında.
+
+Göremediği:
+
+- Hangi teoremin hangi lemmaya dayandığı (taktikler ve tip sınıfları metinde
+  görünmez). Bunun için derleme gerekir: tahmini 350–2.300 işçi-saat.
+- İspatın doğruluğu.
+
+---
+
+## Bu çalışma için öneri
+
+- **Bir sonraki deney adayı [S]:** Tohum 3'ün sayısal Dirichlet karakter
+  deneyleri ile ispatın `CharacterBoxes` katmanındaki ilkel/ilkel olmayan
+  ayrımı yan yana konabilir. İspattaki Euler çarpanı adımı, Tohum 3'teki
+  Möbius yapısının taşınmasıyla aynı soruya bakıyor olabilir.
+- **09'a not:** Yukarıdaki ön kayıt sınaması, ispatın durumu netleşince
+  (derleme + `#print axioms` + uzman incelemesi) sonuçlandırılmalı.
+- **Denetime eklenecek iddia:** "Merdivenin her üst basamağı aynı uçuruma
+  çarpar" iddiası, bu ispat geçerli sayılırsa [H]'den daha zayıf bir
+  katmana düşmeli.
+
+---
+
+## Kaynaklar
+
+- Alpöge, *Remark* (4 s.), alpo.ge/remark.pdf, 20 Kasım 2026.
+- Lean kaynağı: alpo.ge'deki 14 arşiv parçası; ayna github.com/tamnd/riemann-lean.
+- Topluluk anlatımı: riemann.tamnd.com/proof/ ve /trust/ (denetlenmemiş taslak).
+- Lean FRO ve Mathlib Initiative ortak açıklaması, 21 Kasım 2026 (ikincil
+  kaynaklardan aktarıldı).
