@@ -181,6 +181,7 @@ Notlar ve atıflar Röntgen'in örnek sayfasında: <https://xinmurat.github.io/r
   ispat Dirichlet karakterlerini ve ikinci dereceden kalanları, sıfırları kısıtlamak için yardımcı cisimler kurmakta
   kullanıyor. Tohum 3'ün sayısal deneyleri (karakter ortalamaları, Möbius yapısı) ile bu yardımcı cisimlerin karakter
   kümeleri yan yana konabilir: aynı (q, d) çiftleri için kaç çift karakter var, Möbius ağırlıklı toplamları nasıl davranıyor.
+  *(29 Kasım: [KS-12](20-deney-tohum12-yardimci-asallar.md) olarak koşuldu.)*
 - **"Literatür" katmanı [K/H]:** pencere sınırı, Bernstein–Zelevinsky, Jacquet–Shalika, Clozel saflığı, Artin
   karşılıklılığı gibi onlarca yayımlanmış teoremin adlarıyla kurulur. Okunan gövdeler bunların varsayım olarak eklenmediğini,
   kütüphanede kanıtlanmış terimlere dayandığını gösterir; o terimlerin içi okunmadı, kesin söz `#print axioms`'tadır.
@@ -290,3 +291,51 @@ Yukarıdaki “çalıştırılmadı” ifadeleri tasarım anını kaydeder. [Son
 ## KS-08 ve seri kapanışı — 2026-11-29
 
 [Sonuç ve dört deneyin özeti](16-deney-tohum8-pencere-korlugu.md) — 18/18 kontrol geçti. KS-05–08 tamamlandı; önceki bekliyor ifadeleri tarihsel kayıt. Sonuçlar sonlu/sentetik/sembolik kapsamda, RH veya Lean doğrulaması değil.
+
+
+## Kısa ispattan sonra — 29 Kasım 2026
+
+Bu ek, aynı ispatın kısa yeniden yazımının (lsernau/grh-lean @ 72fead10; okunabilir baskı yaklaşık 477 bin satır) ayrı bir
+yolda okunmasından ve iki sürümün karşılaştırılmasından gelir. Kayıtlar: <https://xinmurat.github.io/lean-reader/kisa/#tr>;
+vaka: <https://xinmurat.github.io/case-study-lean-reader.html#tr>. [K] kaynakta doğrudan görüldü, [H] yorum, [S] sınanmadı.
+İspatın doğruluğu değerlendirilmedi.
+
+### İki sürüm, bir iskelet [K/H]
+
+- [K] `Statements.lean` iki sürümde bayt bayt aynı; ara bildirimlerde ortak ad yok. Kısa sürüm yeniden adlandırma değil,
+  yeniden yazım.
+- [H] Özetin "değiştirildi" dediği üç parça iki kaynakta da okundu; üçünde de ilke aynı, araç sade: kafes eğimleri → tek Gram
+  determinantı ve çarpım formülü; x^400'e kadar bütün Sha → yalnız tek sınıflar; formal grup tahminleri → θ(ϖz) için açık normal form.
+- [H] İki sürümde ortak altı fikir yazıldı (tek yönlü sınır; yardımcı kuadratik cisim; zorunlu bölünebilirlik; boyut–bölünebilirlik
+  çatışması; m ≈ √x yinelemesi; yardımcı garantiler). Adsız bu iskeleti gören okuyucular, iki sürümün somut adımlarını özetlerle
+  12/12, kaynaktan ham bildirimlerle 11/12 doğru fikre yerleştirdi. Tek model okuyucu, tek koşum; adımları düzenleyici seçti.
+
+### Merdivene dört etki
+
+1. **Weil engeli ve Stepanov–Bombieri [K + belge dışı].** [K] Kısa sürümün ana eşitsizlik dosyası, "boyuta karşı bölünebilirlik"
+   yöntemi için Bombieri 1973'ü (*Counting points on curves over finite fields*, Sém. Bourbaki 430) gösteriyor
+   (`grh/src/New/Reduction/MainInequality.lean:73`). Belge dışı (standart literatür): bu, sonlu cisimler üzerindeki eğriler için RH'nin
+   Stepanov yöntemiyle verilen ispatıdır; C×C yüzeyini ve kesişim kuramını kullanmaz, yardımcı bir polinomun yüksek mertebeden
+   sıfırlarıyla bölünebilirliği boyutla çatıştırır. [H] 01 §8, Weil yolunun ℚ'da C×C bulunmadığı için tıkandığını söyler. Bu ispat, kendi
+   beyanına göre o yolu değil, yüzeye ihtiyaç duymayan kardeş yolu izliyor. 01'deki engel tespiti yanlış olmaz; ama "Weil'e giden tek
+   yol" değildir. 09'daki "yedinci basamağın §8'e dönüşü" kapanışı bu yüzden iki kollu okunmalı: kesişim kolu (Weil) ve yardımcı
+   polinom kolu (Stepanov–Bombieri).
+2. **KS-07'nin ispattaki karşılığı [K/H].** [K] Kısa sürümde kalanın dönüşümü, s ≠ 1'de (n(s) − n'(s)) / (φ(q) s (1 − s)) kalıntısını
+   taşır: n(s) L(s, χ)'lerin, n'(s) bükülmüşlerin sıfır mertebeleri (`grh/src/New/Reduction/Zeros/PrimeError.lean`, başlık). Bükülmüş sıfırlar
+   ters işaretle girer. [H] KS-07 "pozitif ağırlık tek başına iptali engellemez" demişti; bu, iki sürümün de neden bükülmüş sıfırı olmayan
+   bir kutuyla d seçmek zorunda olduğunun küçük ölçekli gösterimi. Uzun sürümde aynı görevi `PairGood`'un sıfırsız kutuları görüyor.
+3. **7. basamağın rolü [H].** Kısa sürümün okumasına göre Galois temsilleri ve geometri (Shimura modeli, ℓ-adik kohomoloji) yalnız C
+   teoremine, paydaları denetlemek için ve zayıflatılmış biçimlerde giriyor. İspatın motoru (boyut–bölünebilirlik çatışması, m ≈ √x)
+   7. basamakta değil. Yukarıdaki 29 Kasım güncellemesindeki "tamamen 7. basamakta fazla sıkıştırılmış" düzeltmesi böylece somut bir
+   dayanak kazanıyor.
+4. **Asal çifti yalnız özgün sürümde [K].** Yukarıdaki "asal çiftleri (q, d)" ifadesi özgün sürüm için doğru. Kısa sürümde tek asal
+   d ≡ q₀/2 − 1 (mod q₀), q₀ = 18480·q var; yardımcı cisim E = K(ζ), K = ℚ(√−d). "Elek değil, yardımcı cisim" yorumu iki sürümde de geçerli.
+
+### Yeni tohumlar
+
+Üç yeni Kıyas tohumu (KS-09–11) altı fikrin üçünü küçük ölçekte somutlaştırmak için: [yeni tohumlar](12-lean-sonrasi-kiyas-tohumlari.md#kısa-ispattan-sonra-ks-0911).
+Hiçbiri ispatı sınamaz.
+
+## KS-09–12 — 29 Kasım 2026
+
+KS-09–11 ve 11. yazının bekleyen önerisi KS-12 koşuldu: [KS-09](17-deney-tohum9-chebyshev-ilkesi.md) 5/5, [KS-10](18-deney-tohum10-stepanov-parcalari.md) dört parçanın dördü (yöntemin kendisi açık), [KS-11](19-deney-tohum11-kazanc-maliyet.md) 4/4, [KS-12](20-deney-tohum12-yardimci-asallar.md) 5/5. Yukarıdaki "çalıştırılmadı" ifadeleri tasarım anının kaydıdır.

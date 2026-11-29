@@ -104,9 +104,9 @@ test edilmeden hiçbiri terfi edemez. Bu rapor aday üretir, kanıt üretmez.
 | tohum | maliyet | bilgi değeri | sıra | durum |
 |---|---|---|---|---|
 | 4 — Goldbach lif spektrumu | birkaç saat (kod var) | orta, kesin | 1 | ✅ test edildi → [R] |
-| 3 — (a,d) → L-fonksiyonu | orta (genelleme var) | orta-yüksek | 2 | ⏳ bekliyor |
-| 1 — Erdős–Kac ↔ GUE | yüksek (yeni istatistik) | yüksek, belirsiz | 3 | ⏳ bekliyor |
-| 2 — oran lifi / Farey | orta | düşük, muhtemel negatif | 4 | ⏳ bekliyor |
+| 3 — (a,d) → L-fonksiyonu | orta (genelleme var) | orta-yüksek | 2 | ✅ test edildi → önkayıt doğrulandı ([05](05-deney-tohum3-dirichlet-karakterleri.md)) |
+| 1 — Erdős–Kac ↔ GUE | yüksek (yeni istatistik) | yüksek, belirsiz | 3 | ✅ test edildi → köprü yok ([07](07-deney-tohum1-erdoskac-gue.md)) |
+| 2 — oran lifi / Farey | orta | düşük, muhtemel negatif | 4 | ✅ test edildi → asallığı görmüyor ([06](06-deney-tohum2-farey-dik-lif.md)) |
 
 ---
 

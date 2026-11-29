@@ -1,0 +1,37 @@
+{
+  "utc": "2026-11-29T20:48:55.740889+00:00",
+  "python": "3.14.3",
+  "protocol_sha256": "7607c263a3a7ae90d3bdc47a71728989aa33d639698c60ac0508828041dd7b98",
+  "script_sha256": "db6bb58648d9b1410c7df54419b56ba397ee23e1e15ee9748da0dcc9dd23d3f3",
+  "instrument_gate": {
+    "frobenius_mod_p": true,
+    "not_over_integers": true,
+    "known_count_E_1_1_mod_5": true,
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "derivative_kills_pth_powers",
+      "passed": true,
+      "cases": 9
+    },
+    {
+      "name": "coordinates_constant_on_S",
+      "passed": true,
+      "cases": 6
+    },
+    {
+      "name": "multiplicity_bounds_count",
+      "passed": true,
+      "cases": 9
+    },
+    {
+      "name": "hasse_bound",
+      "passed": true,
+      "curves": 173,
+      "max_ratio": 0.9924336870116702
+    }
+  ],
+  "not_run": "full auxiliary-polynomial construction (Stepanov's bound itself)",
+  "passed": true
+}

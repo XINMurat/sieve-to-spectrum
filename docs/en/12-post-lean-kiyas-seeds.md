@@ -88,3 +88,55 @@ Earlier “not run” statements record the design stage. [Result report](13-exp
 ## KS-08 and series closure — 2026-11-29
 
 [Result and four-experiment summary](16-experiment-seed8-window-blindness.md) — 18/18 checks passed. KS-05–08 are complete; earlier pending statements are historical. Results concern finite/synthetic/symbolic controls, not RH or Lean verification.
+
+
+## After the shortened proof: KS-09–11
+
+2026-11-29 · [S] Speculative. Experiments have not been run. Source: the six ideas common to both versions ([addendum to article 11](11-alpoge-proof-and-the-ladder.md#after-the-shortened-proof--29-november-2026)).
+Machine record: [YAML](../kiyas-seeds-2026-11-29-ks09-11.yaml). No external literature search; the classical names below are knowledge from outside the documents.
+
+### KS-09 — Chebyshev's principle: an upper bound from divisibility `[S]`
+
+- **Operator:** O7
+- **Idea:** 4 (size against divisibility), its smallest instance.
+- **Claim:** An integer divisible by many primes but not large bounds the sum over those primes from above. The central binomial coefficient
+  C(2n, n) is divisible by every prime in (n, 2n] and is below 4^n; hence θ(2n) − θ(n) < 2n log 2.
+- **Cause:** Divisibility gives a sum in logs (Σ log p ≤ log C(2n, n)); size gives an upper bound in logs (log C(2n, n) < 2n log 2). The clash bounds the sum.
+- **Breaking point:** This is an upper bound; it gives neither the prime number theorem nor an RH-type error term. Divisibility is used at the first power only.
+- **Cheapest refutation/control:** For n ≤ 10⁵ check in exact integers that Π_{n<p≤2n} p divides C(2n, n) and that θ(2n) − θ(n) < 2n log 2. Broken controls: (n/2, n] instead of (n, 2n] (divisibility must fail); 3^n instead of 4^n (the bound must fail somewhere).
+- **Prior art (outside the documents):** Chebyshev 1852; Erdős's proof of Bertrand's postulate. The shorter proof's literature section names Pritsker 2005 (the Gelfond–Schnirelman method) [K].
+
+### KS-10 — Stepanov's method at toy scale `[S]`
+
+- **Operator:** O6
+- **Idea:** 3 and 4 (forced divisibility + size), over a finite field.
+- **Claim:** An auxiliary polynomial of bounded degree with high-order zeros at the points of y² = f(x) over 𝔽_p gives an upper bound of the form p + O(√p) for the number of points.
+- **Cause:** A zero of order ℓ at each point makes the total number of zeros ℓ·N; if the degree is D, then ℓ·N ≤ D. With degree and order tuned to p, the bound comes down to order √p.
+- **Breaking point:** Showing the auxiliary polynomial exists needs a linear-algebra dimension count; at small p the constants may dominate. This toy does not test RH over ℚ.
+- **Cheapest refutation/control:** First, for p ≤ 200 and a few elliptic curves, count N and check |N − (p + 1)| ≤ 2√p (Hasse). Then, for small p and fixed ℓ, D, build the linear system of conditions and check, in exact arithmetic, that a nonzero solution exists and the zero-count bound holds. Broken control: drop the order condition and watch the bound move to p.
+- **Prior art (outside the documents):** Stepanov 1969; Bombieri 1973 (cited by the shorter proof [K]); Schmidt's lecture notes.
+
+### KS-11 — Gain against cost: why ½ `[S]`
+
+- **Operator:** O3
+- **Idea:** 5 (iteration and the exponent ½).
+- **Claim:** In an error model whose gain grows linearly in m and whose cost grows like m^k, the best m and the resulting exponent depend on k. For
+  R(m) = (α m^k + β x) / (m x), m* ∝ x^(1/k) and R* ∝ x^(−1/k); at k = 2, m* ∝ √x and R* ∝ x^(−1/2).
+- **Cause:** The m in the denominator is the linear gain; m^k in the numerator the accumulated cost, β x the error without iteration. A zero derivative gives the best balance.
+- **Breaking point:** This is a cartoon. In the shorter proof m ∈ [√x, 2√x] and R ≤ φ(q₀) log⁶ b / m + … [K]; the real error terms, scales and constants are not in the model. It only points at where ½ could come from.
+- **Cheapest refutation/control:** For k = 2, 3 and x = 10³…10⁹ find m* numerically; measure the slope of log R* against log x and compare with −1/k. Broken control: make the gain √m instead of m and watch the slope change.
+- **Prior art:** Rubinstein's outline of the shortened proof, Step 10 ("gain linear in m, costs quadratic") [K, external source]; classical optimisation.
+
+### Pair check
+
+| A | B | Relation |
+|---|---|---|
+| KS-09 | KS-10 | shared_illet (divisibility against size) |
+| KS-09 | KS-11 | independent |
+| KS-10 | KS-11 | independent |
+
+Two independent groups: KS-09/10 test the same principle in two settings (integers, a finite field); KS-11 the parameter balance. Suggested order: KS-09 → KS-11 → KS-10 (the most expensive).
+
+## KS-09–12 — 29 November 2026
+
+KS-09–11 and article 11's pending proposal KS-12 were run: [KS-09](17-experiment-seed9-chebyshev-principle.md) 5/5, [KS-10](18-experiment-seed10-stepanov-ingredients.md) four of four ingredients (the method itself open), [KS-11](19-experiment-seed11-gain-cost.md) 4/4, [KS-12](20-experiment-seed12-auxiliary-primes.md) 5/5. The "not run" statements above record the design moment.

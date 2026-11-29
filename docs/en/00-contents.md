@@ -116,6 +116,14 @@ opposite residues (14/14 exact checks).
 window does not fix behaviour between windows (18/18 exact checks). Closes the
 series with a four-experiment summary.
 
+**`17-experiment-seed9-chebyshev-principle.md`** — KS-09. When divisibility meets size, the prime sum is bounded above (5/5, exact integers).
+
+**`18-experiment-seed10-stepanov-ingredients.md`** — KS-10. The four ingredients of Stepanov's method over 𝔽_p (4/4); the method itself open.
+
+**`19-experiment-seed11-gain-cost.md`** — KS-11. Linear gain, quadratic cost: the exponent ½ (4/4, cartoon model).
+
+**`20-experiment-seed12-auxiliary-primes.md`** — KS-12. The original's prime pairs come down to Seed 3's four characters; the shortened proof's splitting claim checked for 256 primes (5/5).
+
 ---
 
 ## Summary of experiment results
@@ -130,13 +138,17 @@ series with a four-experiment summary.
 | KS-06 | frequency vs growth on synthetic signals | passed — synthetic only |
 | KS-07 | positivity and cancellation | passed — exact symbolic |
 | KS-08 | good windows vs global bound | passed — exact, synthetic |
+| KS-09 | Chebyshev's principle: divisibility ↔ size | passed — exact integers |
+| KS-10 | ingredients of Stepanov's method | ingredients passed — method open |
+| KS-11 | gain/cost balance and ½ | passed — cartoon model |
+| KS-12 | auxiliary primes and characters | passed — residue arithmetic only |
 
 The three negatives together draw the boundary of the construction: **a map
 that sees the primes must be multiplicative** (addition i+j and ratio i/j do not
 see them), and the statistical rungs do not reduce to a single object. The one
 positive confirms internal consistency.
 
-KS-05–08 are teaching checks of classical mechanisms behind the Lean reading,
+KS-05–12 are teaching checks of classical mechanisms behind the Lean reading,
 not tests of RH or of the Lean proof: each states what it cannot show.
 
 ---

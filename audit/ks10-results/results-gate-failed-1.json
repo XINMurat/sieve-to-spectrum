@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-29T20:48:41.905334+00:00",
+  "python": "3.14.3",
+  "protocol_sha256": "134955c4d73c11e6c7f0d24cd40ea5d1112b9c198c42d300e8c6fa0053f91c23",
+  "script_sha256": "79326d42f9b57879d7b4a88aeca2b320940733e5d8983b6955e479f2a919e2f0",
+  "instrument_gate": {
+    "frobenius_mod_p": true,
+    "not_over_integers": true,
+    "known_count_E_1_1_mod_5": false,
+    "passed": false
+  },
+  "checks": [],
+  "not_run": "full auxiliary-polynomial construction (Stepanov's bound itself)",
+  "passed": false
+}

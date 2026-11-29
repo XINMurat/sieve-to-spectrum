@@ -1,0 +1,57 @@
+batch:
+  schema_version: '1.6'
+  problem: Kısa ispatın okunmasından çıkan altı ortak fikrin üçünü (boyut-bölünebilirlik, Stepanov kolu, m ≈ √x dengesi)
+    sieve-to-spectrum içinde, sonlu deneyden RH çıkarımı yapmadan nasıl küçük, sınanabilir görevlere çeviririz?
+  date: '2026-11-29'
+  operators_used:
+  - O7
+  - O6
+  - O3
+  symmetry_check: KS-11 bir karikatür olduğunu ve gerçek hata terimlerini taşımadığını kendi kırılma noktasında söyler; KS-10
+    ℚ'daki RH'yi sınamaz.
+  refuted_patterns_source: docs/tr/12-lean-sonrasi-kiyas-tohumlari.md "Elenen fikirler" ve README.tr.md negatif sonuç özeti okundu.
+  generation:
+    seed: fresh
+    host: Claude Opus 5.5
+  pair_pass:
+    pairs:
+    - a: KS-09
+      b: KS-10
+      relation: shared_illet
+      note: İkisi de bölünebilirliği boyutla çatıştırır; ortam farklı (tamsayılar, sonlu cisim).
+    - a: KS-09
+      b: KS-11
+      relation: independent
+    - a: KS-10
+      b: KS-11
+      relation: independent
+    independent_bets: 2
+    note: Üç S tohum, iki yapısal grup; istatistiksel bağımsızlık iddiası değildir.
+seeds:
+- id: KS-09
+  title: Chebyshev ilkesi
+  tier: S
+  operator: O7
+  idea: 4
+  claim: C(2n, n) (n, 2n] aralığındaki her asalla bölünür ve 4^n'den küçüktür; buradan θ(2n) − θ(n) < 2n log 2.
+  breaking_point: Üst sınırdır; asal sayı teoremi ya da RH tipi hata terimi vermez.
+  cheapest_test: n ≤ 10^5 için bölünebilirlik ve eşitsizlik tam sayılarla; bozuk kontroller (n/2, n] ve 3^n.
+  prior_art: Chebyshev 1852; Erdős (Bertrand); Pritsker 2005 (kısa sürümün atıfı).
+- id: KS-10
+  title: Stepanov yöntemi, oyuncak ölçek
+  tier: S
+  operator: O6
+  idea: 3, 4
+  claim: 𝔽_p üzerinde y² = f(x) noktalarında yüksek mertebeden sıfırlı, derecesi sınırlı yardımcı polinom N ≤ p + O(√p) verir.
+  breaking_point: Varlık için boyut sayımı gerekir; küçük p'de sabitler baskın olabilir; ℚ'daki RH'yi sınamaz.
+  cheapest_test: p ≤ 200 eliptik eğrilerde Hasse sınırı; sonra küçük p, sabit ℓ, D için doğrusal sistem ve sıfır sayısı tam aritmetikle.
+  prior_art: Stepanov 1969; Bombieri 1973 (kısa sürümün atıfı).
+- id: KS-11
+  title: Kazanç ve maliyet dengesi
+  tier: S
+  operator: O3
+  idea: 5
+  claim: R(m) = (α m^k + β x)/(m x) için m* ∝ x^(1/k), R* ∝ x^(−1/k); k = 2'de x^(−1/2).
+  breaking_point: Karikatür; gerçek hata terimleri, ölçekler ve sabitler yok.
+  cheapest_test: k = 2, 3; x = 10^3…10^9; log R* eğimi ile −1/k karşılaştırması; bozuk kontrol kazanç √m.
+  prior_art: Rubinstein özeti, Adım 10; klasik optimizasyon.

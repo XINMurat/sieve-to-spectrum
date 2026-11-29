@@ -110,6 +110,14 @@ katkıyı silebilir; rezidüler zıtsa pozitif ağırlıklar da iptali önlemez
 pencerelerin arasındaki davranışı belirlemez (18/18 tam kontrol). Seriyi dört
 deneyin özetiyle kapatır.
 
+**`17-deney-tohum9-chebyshev-ilkesi.md`** — KS-09. Bölünebilirlik ile boyut çatışınca asal toplamı yukarıdan sınırlanır (5/5, tam tamsayı).
+
+**`18-deney-tohum10-stepanov-parcalari.md`** — KS-10. Stepanov yönteminin dört parçası 𝔽_p'de (4/4); yöntemin kendisi açık.
+
+**`19-deney-tohum11-kazanc-maliyet.md`** — KS-11. Doğrusal kazanç, karesel maliyet: ½ üssü (4/4, karikatür model).
+
+**`20-deney-tohum12-yardimci-asallar.md`** — KS-12. Özgün sürümün asal çiftleri Tohum 3'ün dört karakterine iniyor; kısa sürümün ayrışma iddiası 256 asalda doğrulandı (5/5).
+
 ---
 
 ## Deney sonuçları özeti
@@ -124,12 +132,16 @@ deneyin özetiyle kapatır.
 | KS-06 | sentetik sinyalde frekans ve büyüme | geçti — yalnız sentetik |
 | KS-07 | pozitiflik ve iptal | geçti — tam sembolik |
 | KS-08 | iyi pencereler ve küresel sınır | geçti — tam, sentetik |
+| KS-09 | Chebyshev ilkesi: bölünebilirlik ↔ boyut | geçti — tam tamsayı |
+| KS-10 | Stepanov yönteminin parçaları | parçalar geçti — yöntem açık |
+| KS-11 | kazanç/maliyet dengesi ve ½ | geçti — karikatür model |
+| KS-12 | yardımcı asallar ve karakterler | geçti — yalnız kalan aritmetiği |
 
 Üç negatif birlikte kurgunun sınırını çizer: **asalları gören gönderim
 çarpımsal olmalı** (toplama i+j ve oran i/j görmez), ve istatistiksel
 basamaklar aynı nesneye indirgenemez. Bir pozitif iç tutarlılığı doğrular.
 
-KS-05–08, Lean okumasının arkasındaki klasik mekanizmaların öğretici
+KS-05–12, Lean okumasının arkasındaki klasik mekanizmaların öğretici
 kontrolleridir; RH'nin ya da Lean ispatının sınaması değildir. Her biri neyi
 gösteremediğini ayrıca yazar.
 
