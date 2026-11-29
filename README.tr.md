@@ -49,6 +49,11 @@ code/      doğrulama betikleri (dil-bağımsız; yorumlar Türkçe)
 | `09-yedinci-basamak-langlands.md` | Yedinci basamak: aileleri üreten birleştirici çatı — motifler ve Langlands programı. Merdivenin §8 (Weil) ile döngüye kapanışı. |
 | `10-anlama-ve-cozum.md` | Kapanış. Anlama aracının açık problemlere katkısı (doğrudan/dolaylı/metodolojik) ve merdivenin kendi prior art'ı (Korzybski, Bret Victor, L-fonksiyonu hiyerarşisi). |
 | `11-alpoge-ispati-ve-merdiven.md` | Alpöge'nin Lean ispat iddiasının merdivenle haritası: 7. basamak, ad tuzakları, 09'daki uçurum cümlesi için ön kayıt sınaması. Doğruluk değerlendirmesi değildir. |
+| `12-lean-sonrasi-kiyas-tohumlari.md` | Lean okumasından çıkan dört yeni Kıyas tohumu (KS-05–08): ramp/Mellin, frekans ile büyüme, pozitiflik ve iptal, iyi pencerelerin dışındaki körlük. Tohum kaydı [S] olarak kalır. |
+| `13-deney-tohum5-ramp-mellin.md` | KS-05: sonlu Λχ ramp toplamı ile Mellin dönüşümü 10 birleşimde 1,6×10⁻⁴² farkla uyuşuyor; bozuk kontroller yakalanıyor; seri kesme hatası ayrı raporlanıyor. |
+| `14-deney-tohum6-frekans-buyume.md` | KS-06: sentetik sinyalde FFT tepesi frekansı buluyor, büyüme üssünü bulmuyor; ayrı bir zarf ölçümü buluyor. 48/48 örnek, 16/16 grup. |
+| `15-deney-tohum7-pozitiflik-iptal.md` | KS-07: işaretli ağırlıklar bir katkıyı silebilir; rezidüler zıtsa pozitif ağırlıklar da iptali önlemez. 14/14 tam sembolik kontrol. |
+| `16-deney-tohum8-pencere-korlugu.md` | KS-08: her iyi pencerede eşit iki fonksiyon aralarda farklı büyüyebilir; pencere koşulu küresel bir sınır değildir. 18/18 tam kontrol. KS-05–08 serisini kapatır. |
 
 **Merdiven serisi (02, 08, 09):** Asallığın yedi soyutlama basamağı, tek bir
 üretim kuralıyla — "bu nesneyi ne üretir?" — d(n)'den Langlands'a. Basamaklar:

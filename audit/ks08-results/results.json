@@ -1,0 +1,155 @@
+{
+  "utc": "2026-11-29T12:48:56.740920+00:00",
+  "sympy": "1.14.0",
+  "protocol_sha256": "ed13c3629cce7d8812682ff8e95b278479db9c861ae994c7ece4e265d1f54137",
+  "script_sha256": "ae68214468f2ae81dbdf9cea6cacf69273cb71400985e83f190f63ce0964bc58",
+  "instrument_gate": {
+    "known_inside": true,
+    "known_outside": true,
+    "open_interval_mutation_detections": 6,
+    "wrong_function_detections": 9,
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "inside_1_left",
+      "passed": true,
+      "x": "8",
+      "window": 1,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_1_mid",
+      "passed": true,
+      "x": "36",
+      "window": 1,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_1_right",
+      "passed": true,
+      "x": "64",
+      "window": 1,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_2_left",
+      "passed": true,
+      "x": "512",
+      "window": 2,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_2_mid",
+      "passed": true,
+      "x": "131328",
+      "window": 2,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_2_right",
+      "passed": true,
+      "x": "262144",
+      "window": 2,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_3_left",
+      "passed": true,
+      "x": "134217728",
+      "window": 3,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_3_mid",
+      "passed": true,
+      "x": "9007199321849856",
+      "window": 3,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "inside_3_right",
+      "passed": true,
+      "x": "18014398509481984",
+      "window": 3,
+      "f": "0",
+      "g": "0"
+    },
+    {
+      "name": "gap_1",
+      "passed": true,
+      "x": "128",
+      "left": "64",
+      "right": "512",
+      "window": null,
+      "f": "0",
+      "g": "128"
+    },
+    {
+      "name": "gap_2",
+      "passed": true,
+      "x": "524288",
+      "left": "262144",
+      "right": "134217728",
+      "window": null,
+      "f": "0",
+      "g": "524288"
+    },
+    {
+      "name": "gap_3",
+      "passed": true,
+      "x": "36028797018963968",
+      "left": "18014398509481984",
+      "right": "2417851639229258349412352",
+      "window": null,
+      "f": "0",
+      "g": "36028797018963968"
+    },
+    {
+      "name": "recurrence_1",
+      "passed": true,
+      "Y_n": "8",
+      "Y_next": "512"
+    },
+    {
+      "name": "recurrence_2",
+      "passed": true,
+      "Y_n": "512",
+      "Y_next": "134217728"
+    },
+    {
+      "name": "recurrence_3",
+      "passed": true,
+      "Y_n": "134217728",
+      "Y_next": "2417851639229258349412352"
+    },
+    {
+      "name": "finite_horizon_trap",
+      "passed": true,
+      "x": "2417851639229258349412352",
+      "window": 4,
+      "truncated_membership": false
+    },
+    {
+      "name": "gap_sqrt_ratio",
+      "passed": true,
+      "actual": "sqrt(2)*Y",
+      "expected": "sqrt(2)*Y"
+    },
+    {
+      "name": "zero_majorant_integral",
+      "passed": true,
+      "actual": "0",
+      "expected": "0"
+    }
+  ],
+  "passed": true
+}

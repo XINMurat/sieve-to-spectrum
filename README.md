@@ -51,6 +51,11 @@ code/      verification scripts (language-independent; comments in Turkish)
 | `09-seventh-rung-langlands.md` | The seventh rung: the unifying framework generating the families — motives and the Langlands program. The ladder's loop-closure with §8 (Weil). |
 | `10-understanding-and-solution.md` | Closing. An understanding tool's contribution to open problems (direct/indirect/methodological) and the ladder's own prior art (Korzybski, Bret Victor, the L-function hierarchy). |
 | `11-alpoge-proof-and-the-ladder.md` | A map of Alpöge's Lean proof claim onto the ladder: rung 7, false friends, a preregistered test for the gap sentence of 09. Not an assessment of correctness. |
+| `12-post-lean-kiyas-seeds.md` | Four new Kıyas seeds (KS-05–08) drawn from the Lean reading: ramp/Mellin, frequency vs growth, positivity and cancellation, blindness outside good windows. The seed record stays [S]. |
+| `13-experiment-seed5-ramp-mellin.md` | KS-05: the finite Λχ ramp sum and its Mellin transform agree to 1.6×10⁻⁴² in 10 cases; corrupted controls are caught; the series truncation error is reported separately. |
+| `14-experiment-seed6-frequency-growth.md` | KS-06: on synthetic signals an FFT peak recovers the frequency but not the growth exponent; a separate envelope measure does. 48/48 cases, 16/16 groups. |
+| `15-experiment-seed7-positivity-cancellation.md` | KS-07: signed weights can erase a contribution; positive weights alone do not prevent cancellation when residues are opposite. 14/14 exact symbolic checks. |
+| `16-experiment-seed8-window-blindness.md` | KS-08: two functions equal on every good window can grow differently between them; a window condition is not a global bound. 18/18 exact checks. Closes the KS-05–08 series. |
 
 **The ladder series (02, 08, 09):** The seven abstraction rungs of primality, by
 a single generating rule — "what generates this object?" — from d(n) to

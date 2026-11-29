@@ -1,0 +1,113 @@
+{
+  "utc": "2026-11-29T12:43:07.586512+00:00",
+  "sympy": "1.14.0",
+  "protocol_sha256": "3a1b6c7218c4d50ba2ccfdfc56fae5e058c9704fc1c551fe2d666ad653da9e00",
+  "script_sha256": "21865a36a6a8f0d14f0113661d479e5089d9f19f586c208fc20d1db03715a22d",
+  "instrument_gate": {
+    "known_zero": true,
+    "known_nonzero": true,
+    "wrong_sign_detected": true,
+    "wrong_sign_residue": true
+  },
+  "checks": [
+    {
+      "name": "01_duplicate_positive",
+      "actual": "2*G",
+      "expected": "2*G",
+      "condition": "",
+      "passed": true
+    },
+    {
+      "name": "02_duplicate_signed",
+      "actual": "0",
+      "expected": "0",
+      "condition": "",
+      "passed": true
+    },
+    {
+      "name": "03_common_pole_positive",
+      "actual": "2*c/(-rho + s)",
+      "expected": "2*c/(-rho + s)",
+      "condition": "s != rho",
+      "passed": true
+    },
+    {
+      "name": "04_common_pole_signed",
+      "actual": "0",
+      "expected": "0",
+      "condition": "s != rho",
+      "passed": true
+    },
+    {
+      "name": "05_same_residue_nonzero",
+      "actual": "True",
+      "expected": "True",
+      "condition": "a,b > 0; c != 0",
+      "passed": true
+    },
+    {
+      "name": "06_positive_residue",
+      "actual": "True",
+      "expected": "True",
+      "condition": "a,b,c_positive > 0",
+      "passed": true
+    },
+    {
+      "name": "07_distinct_pole_identity",
+      "actual": "-c/(-rho2 + s) + c/(-rho1 + s)",
+      "expected": "c*(rho1 - rho2)/((-rho1 + s)*(-rho2 + s))",
+      "condition": "s != rho1,rho2",
+      "passed": true
+    },
+    {
+      "name": "08_distinct_pole_nonzero",
+      "actual": "True",
+      "expected": "True",
+      "condition": "rho1=rho2+d; c,d != 0",
+      "passed": true
+    },
+    {
+      "name": "09_residue_first",
+      "actual": "c",
+      "expected": "c",
+      "condition": "rho1 != rho2",
+      "passed": true
+    },
+    {
+      "name": "10_residue_second",
+      "actual": "-c",
+      "expected": "-c",
+      "condition": "rho1 != rho2",
+      "passed": true
+    },
+    {
+      "name": "11_zero_coefficient_boundary",
+      "actual": "0",
+      "expected": "0",
+      "condition": "boundary outside c != 0",
+      "passed": true
+    },
+    {
+      "name": "12_coincident_poles_boundary",
+      "actual": "0",
+      "expected": "0",
+      "condition": "s != rho2; boundary outside distinct poles",
+      "passed": true
+    },
+    {
+      "name": "13_positive_weights_opposite_residues",
+      "actual": "0",
+      "expected": "0",
+      "condition": "positive weights, opposite residues; s != rho",
+      "passed": true
+    },
+    {
+      "name": "14_rational_spot_check",
+      "actual": "-1/2",
+      "expected": "-1/2",
+      "condition": "",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
