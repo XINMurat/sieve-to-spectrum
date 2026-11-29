@@ -70,6 +70,10 @@ duruyor; 1–3, 5, 6 yolda yok; "θ", "Weil" gibi ad tuzakları. 09'daki
 "uçurum" cümlesi için bir ön kayıt sınaması. İspatın doğruluğu
 değerlendirilmez.
 
+**`12-lean-sonrasi-kiyas-tohumlari.md`** — Lean okumasından küçük, önkayıtlı
+kontrollere çevrilen dört tohum (KS-05–08). Tohum kaydı [S] olarak kalır;
+sonuçlar 13–16'da.
+
 ### Metodoloji ve deneyler
 
 **`03-kiyas-ideasyon-raporu.md`** — Kıyas metoduyla yeni-fikir taraması. Dört
@@ -90,6 +94,22 @@ arıyla ayrıştırılması.
 mı? Sonuç: hayır (farklı olasılık sınıfları). Tamsayı-ızgara artefaktının
 elenmesi.
 
+**`13-deney-tohum5-ramp-mellin.md`** — KS-05. Sonlu Λχ ramp toplamı ile Mellin
+dönüşümü uyuşuyor (10 birleşim, en büyük fark 1,6×10⁻⁴²); bozuk kontroller
+yakalanıyor; kesme hatası ayrı bir sonuç.
+
+**`14-deney-tohum6-frekans-buyume.md`** — KS-06. FFT tepesi sentetik sinyalin
+frekansını buluyor, büyüme üssünü bulmuyor; ayrı bir zarf ölçümü buluyor
+(48/48 örnek).
+
+**`15-deney-tohum7-pozitiflik-iptal.md`** — KS-07. İşaretli ağırlıklar bir
+katkıyı silebilir; rezidüler zıtsa pozitif ağırlıklar da iptali önlemez
+(14/14 tam kontrol).
+
+**`16-deney-tohum8-pencere-korlugu.md`** — KS-08. Her iyi pencerede eşitlik,
+pencerelerin arasındaki davranışı belirlemez (18/18 tam kontrol). Seriyi dört
+deneyin özetiyle kapatır.
+
 ---
 
 ## Deney sonuçları özeti
@@ -100,10 +120,18 @@ elenmesi.
 | 4 | Goldbach lifi zeta taşır mı | negatif — toplama lifi değil |
 | 2 | Farey asalları görür mü | negatif — yalnız gcd |
 | 1 | Erdős–Kac ↔ GUE köprüsü | negatif — farklı sınıf |
+| KS-05 | sonlu ramp toplamı ↔ Mellin dönüşümü | geçti — sonlu sayısal tutarlılık |
+| KS-06 | sentetik sinyalde frekans ve büyüme | geçti — yalnız sentetik |
+| KS-07 | pozitiflik ve iptal | geçti — tam sembolik |
+| KS-08 | iyi pencereler ve küresel sınır | geçti — tam, sentetik |
 
 Üç negatif birlikte kurgunun sınırını çizer: **asalları gören gönderim
 çarpımsal olmalı** (toplama i+j ve oran i/j görmez), ve istatistiksel
 basamaklar aynı nesneye indirgenemez. Bir pozitif iç tutarlılığı doğrular.
+
+KS-05–08, Lean okumasının arkasındaki klasik mekanizmaların öğretici
+kontrolleridir; RH'nin ya da Lean ispatının sınaması değildir. Her biri neyi
+gösteremediğini ayrıca yazar.
 
 ---
 
@@ -127,6 +155,10 @@ python code/tohum4_goldbach_spektrum.py   # negatif sonuç, önkayıtla
 **`audit/mizan-denetim.md`** — Mizan metoduyla iddia denetimi. 14 iddia, kanıt
 katmanlarıyla (Kanıtlanmış / Makul Hipotez / Spekülatif). Dört öz-düzeltme
 append edilmiş — süreç boyunca fazla-güçlü kurulan iddiaların düzeltilmesi.
+
+**`audit/ks05-…ks08-protocol-2026-11-29.md`** ve **`audit/ks0N-results/`** —
+KS-05–08'in her çalışmadan önce yazılmış protokolleri ve kod/protokol
+SHA-256'larıyla birlikte ham sonuçlar.
 
 ---
 

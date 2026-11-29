@@ -7,6 +7,8 @@ merdivenin hangi basamağına düştüğünün haritası.*
 
 ---
 
+> **29 Kasım güncellemesi:** Aşağıdaki ilk harita tarihsel okumadır. Güncel düzeltmeler, kaynak izi ve deney önerileri yazının sonundaki güncellemededir.
+
 ## Bu yazı hakkında
 
 20 Kasım 2026'da Levent Alpöge, Riemann Hipotezi'nin ve Dirichlet
@@ -185,6 +187,8 @@ Notlar ve atıflar Röntgen'in örnek sayfasında: <https://xinmurat.github.io/r
 
 ## Bu çalışma için öneri
 
+> Bu bölüm 26 Kasım önerilerini korur. Güncel öncelik sırası ve KS-05–08 deneyleri aşağıdaki 29 Kasım güncellemesindedir.
+
 - **Bir sonraki deney adayı [S]:** Tohum 3'ün sayısal Dirichlet karakter
   deneyleri ile ispatın `CharacterBoxes` katmanındaki ilkel/ilkel olmayan
   ayrımı yan yana konabilir. İspattaki Euler çarpanı adımı, Tohum 3'teki
@@ -197,6 +201,72 @@ Notlar ve atıflar Röntgen'in örnek sayfasında: <https://xinmurat.github.io/r
 
 ---
 
+
+## Güncelleme — 29 Kasım 2026: karakter toplamından büyüme sınırına
+
+Bu ek, 26 Kasım haritasını 28–29 Kasım kaynak açıklamalarıyla karşılaştırır. [K] burada tanımın veya kaydın doğrudan görüldüğünü, [H] bağlantıya ilişkin yorumu, [S] henüz sınanmamış deneyi belirtir. Tam Lean derlemesi, çekirdek denetimi veya tüm ispatın doğrulanması yapılmadı. İncelenen yerel Git geçmişinde 54f24d40f → b9b67d18a değişimi export planı ve betikleri ekliyor; lean/ kaynak ağacını değiştirmiyor. Yeni gelişme esas olarak açıklama ve bağımlılık verisidir.
+
+### Önceki haritanın iki düzeltmesi
+
+- [K] Salt metin taraması bildirim bağımlılıklarını tam çıkarmaz; fakat artık indirilen export verisindeki seçilmiş ispat gövdeleri okunabiliyor. P01 kaydı, ana sonuçtan classSel ve aile kuruluşuna bir kullanım yolunu kaynak/export üzerinden izliyor. Bu veriyi okumak, onu bağımsız bir çekirdekte yeniden doğrulamak değildir. Sorgulanmamış hedefler bağımlılıksız yaprak sayılmaz.
+- [H] “Tamamen 7. basamakta” eski okumanın fazla sıkıştırılmış ifadesidir. Üst aritmetik/geometrik yapı 7. basamakla ilişkilidir; aşağıya inişte karakter dikgenliği, von Mangoldt toplamları, Mellin dönüşümü, büyüme sınırları ve Landau yöntemi görünür. Bu bağlantı, elek, GUE veya Hilbert–Pólya mekanizmasının kullanıldığını göstermez. “Her basamak aynı uçuruma çarpar” sınaması hâlâ açık kalır.
+
+### Tohum 3'ten ramp ve Mellin'e
+
+[K] CharFamily.lean:10–46 şu nesneleri tanımlar:
+
+    rampχ(y) = Σ[n≤⌊y⌋] Λ(n)χ(n) max(y/n−1, 0)
+    Gm(y) = Σ_i a_i Re Gchi(χ_i,y),  a_i > 0.
+
+Gchi, ramp toplamına analitik düzeltmeler ekler: aşikâr karakterde −y log y+(1+γ)y; diğerinde y·L′(1,χ)/L(1,χ). CharFamily ayrıca N_i=1 veya χ_i≠1 koşulunu taşır. Dolayısıyla herhangi bir aşikâr bileşik-modül karakterini bu aileye doğrudan koyamayız.
+
+[K] MellinRamp.lean:10, n≥1 ve Re s>1 altında
+
+    ∫₁∞ max(y/n−1,0)y^(−s−1)dy = n^(−s)/(s(s−1))
+
+ifadesini verir. P06 açıklaması, Λ ağırlıklı seriyi logaritmik türeve bağlayan yolu ve toplam/integral değişiminin koşullarını açar. Tek rampanın dönüşümü, sonsuz toplamı koşulsuz integralin içine taşıma izni değildir.
+
+[H] Tohum 3'ün asal-zeta/log L hattına en yakın yeni geçiş budur: asal toplamı → asal kuvvetlerini içeren Λ toplamı → ramp ile yumuşatma → Mellin/logaritmik türev. Bu, klasik nesneler arasında öğretici bir bağlantıdır; yeni teorem iddiası değildir.
+
+### Frekans ile büyümenin farklı soruları
+
+[K] s07_theta_korlugu.py aynı verinin farklı normalizasyonlarında FFT tepe konumlarını karşılaştırır. CoreGm.lean:12 ise EAtH ve CoreAtH girdileri altında yeterince büyük x için Gm(x)≤x^(1/2+(eD+eL+7)ε) sonucunu taşır. Bu gerçek değerli toplamın tek taraflı üst sınırıdır; |Gm| sınırı diye değiştirilemez.
+
+[H] FFT tepeleri ile büyüme üssü farklı bilgileri okur. Yeni kaynak yolu, önceki deneyi çürütmez; o deneyin ölçmediği büyüme bilgisinin sıfırsızlıkla ilişkisini açıklar. Sentetik x^β cos(γ log x) sinyalinde γ frekans, β zarf büyümesidir; bu model gerçek zeta kalanı veya bir RH karşıörneği değildir.
+
+[K] WindowHypOfRpow.lean:27'nin girdisi, her Y₀ için Y≥Y₀ bulunup [Y,Y^(1+δ)] boyunca üst sınırın sağlanmasıdır. Bu, bütün yeterince büyük x'lerde sınır demek değildir. CharFamily.lean'deki WindowHyp bir pozitif majorantın ağırlıklı integralini sınırlar. Sonlu sayıda iyi pencere gözlemek bu nicemleri doğrulamaz.
+
+### Yer ağırlıkları ve log p
+
+[K] DataArith.lean:39–40, lw(w)=log N(w)/[K:ℚ] tanımını verir. P03 kaynak incelemesi, ilgili koşullarda Σ_{w|p}lw(w)e(w)=log p normalizasyonunu izler. [H] Bu, projenin Λ ve normalizasyon tartışmasına öğretici bir temas sağlar: yer katkıları asal başına logaritmik birime dönüştürülür. Yerel katkılar aynı değilse ağırlık özdeşliği bütün toplamı tek bir ortak katkıya indirgemez.
+
+[K] Ga, Gm ve shaLen farklı nesnelerdir. Ga'nın gain−tau yapısı ve drop filtresi genel Ga≥0 çıkarımına izin vermez. P01'in fills aktarımını izlemesi, gain/tau'nun bütün geometrik tahminlerini veya ana ispatı doğrulamak değildir.
+
+### Önerilen deneyler — henüz çalıştırılmadı
+
+1. **KS-05 [S]: ramp/Mellin aktarımı.** Önce sonlu Λχ toplamını doğrudan ve parçalı integral üzerinden karşılaştır; sonra kesme/kuyruk hatasını ayrı değerlendir. Tohum 3'ün doğal devamı. Önce Λ asal kuvvetlerini ve y=n sınırlarını kontrol et.
+2. **KS-06 [S]: frekans–büyüme ayrımı.** Bilinen β,γ ile sentetik sinyallerde aynı örnek bütçesiyle FFT ve zarf tahminini karşılaştır. Kontroller geçmeden gerçek asal kalana geçme; sonlu veriden RH çıkarma.
+3. **KS-07 [S]: pozitif ağırlığın iptal kontrolü.** Aynı karakteri iki kopya alıp eşit pozitif ve zıt işaretli ağırlıkları karşılaştır. Amaç pozitiflik kaldırılınca sıfır bilgisi toplamda nasıl silinebilir sorusudur; gerçek L-sıfırlarının varlığını varsaymaz.
+4. **KS-08 [S]: iyi pencereler dışındaki körlük.** İyi pencerelerde özdeş, aralarda farklı büyüyen iki sentetik fonksiyon kur. İyi-pencere ölçümünün küresel davranışı ayıramamasını sınar; Landau ölçütünü çürütmez, çünkü keyfi fonksiyonlar onun analitik koşullarını taşımaz.
+
+Önce KS-05; ardından KS-06. KS-07 ve KS-08, aktarımın sınırlarını gösteren düşük maliyetli karşı kontrollerdir. Tam Kıyas sözleşmeleri, eleme listesi ve eşleşmeler: [yeni tohumlar](12-lean-sonrasi-kiyas-tohumlari.md). Bunlar kilitlenmiş Mizan önkayıtları veya deney sonuçları değildir.
+
+Yardımcı (q,d) deneyi sonraki aşamaya bırakılır: kalan sınıfları dışında q | d+1, büyüklük pencereleri ve PairGood gibi analitik koşullar vardır. Küçük uygun iki asal seçmek gerçek Host/VWin verisi kurmaz.
+
+### Yerel kaynak izi
+
+Aşağıdaki yollar riemann-lean deposuna göredir; Röntgen çıktıları yerel çalışma kayıtlarıdır, kalıcı yayımlanmış kaynak olarak sunulmaz:
+
+- lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:10–46
+- lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean:10–11
+- lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypOfRpow.lean:27
+- lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean:12
+- lean/src/Formalism/LocalRingCardinality/DataArith.lean:39–40
+- rontgen-out/okuyucu-simulasyonu/yol-plani/P01-KAPANIS.md, P03-LW-NORMALIZASYON.md, P06-ANALITIK-ALTYAPI.md, OKUMA-YOLU.md — dondurulmuş kopyaları yayında: [P01](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/P01-KAPANIS.html#tr), [P03](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/P03-LW-NORMALIZASYON.html#tr), [P06](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/P06-ANALITIK-ALTYAPI.html#tr), [okuma yolu](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/OKUMA-YOLU.html#tr); bütün kayıtlar [kanıt dizininde](https://xinmurat.github.io/lean-reader/#tr)
+- rontgen-out/lean-export/STATUS.md ve P01-EXPORT-ZINCIR.json (ikincisi yol-plani altında).
+
+---
+
 ## Kaynaklar
 
 - Alpöge, *Remark* (4 s.), alpo.ge/remark.pdf, 20 Kasım 2026.
@@ -204,3 +274,19 @@ Notlar ve atıflar Röntgen'in örnek sayfasında: <https://xinmurat.github.io/r
 - Topluluk anlatımı: riemann.tamnd.com/proof/ ve /trust/ (denetlenmemiş taslak).
 - Lean FRO ve Mathlib Initiative ortak açıklaması, 21 Kasım 2026 (ikincil
   kaynaklardan aktarıldı).
+
+## KS-05 çalışma sonucu — 29 Kasım 2026
+
+Yukarıdaki “çalıştırılmadı” ifadeleri tasarım anını kaydeder. [Sonuç raporu](13-deney-tohum5-ramp-mellin.md) — Sonlu ramp/Mellin kontrolleri geçti; KS-06–08 bekliyor. RH veya Lean doğrulaması yapılmadı.
+
+## KS-06 — 29 Kasım 2026
+
+[Sonuç raporu](14-deney-tohum6-frekans-buyume.md) — 48 sentetik örnek ve 16 grup kontrolü geçti. Önceki bekliyor kayıtları tarihseldir; KS-07/08 hâlâ bekliyor.
+
+## KS-07 — 2026-11-29
+
+[Sonuç raporu](15-deney-tohum7-pozitiflik-iptal.md) — 14/14 sembolik kontrol geçti. Pozitif ağırlık tek başına yeterli değil; rezidü yapısı da gerekli. Önceki bekliyor kayıtları tarihseldir; KS-08 bekliyor.
+
+## KS-08 ve seri kapanışı — 2026-11-29
+
+[Sonuç ve dört deneyin özeti](16-deney-tohum8-pencere-korlugu.md) — 18/18 kontrol geçti. KS-05–08 tamamlandı; önceki bekliyor ifadeleri tarihsel kayıt. Sonuçlar sonlu/sentetik/sembolik kapsamda, RH veya Lean doğrulaması değil.

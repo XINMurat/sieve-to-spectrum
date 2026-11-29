@@ -5,6 +5,8 @@ lands on.*
 
 > 🌐 **Dil / Language:** [Türkçe](../tr/11-alpoge-ispati-ve-merdiven.md) · **English**
 
+> **29 November update:** The initial map below is historical. Corrections, source trails and proposed experiments appear in the update near the end.
+
 ---
 
 ## About this piece
@@ -181,6 +183,8 @@ author-checked `[H]`. The notes and citations are on Röntgen's example page:
 
 ## Suggestions for this work
 
+> This section preserves the 26 November proposals. Updated priorities and KS-05–08 appear in the 29 November addendum below.
+
 - **Candidate next experiment [S]:** put Seed 3's numerical Dirichlet-character
   experiments beside the primitive/imprimitive split in the proof's
   `CharacterBoxes` layer. The proof's Euler-factor step may be looking at the
@@ -192,6 +196,72 @@ author-checked `[H]`. The notes and citations are on Röntgen's example page:
 
 ---
 
+
+## Update — 29 November 2026: from character sums to growth bounds
+
+This addendum compares the 26 November map with the 28–29 November source explanations. [K] means a definition or record was directly inspected, [H] an interpretive connection, and [S] an untested experiment. No full Lean build, kernel replay or complete proof audit was performed. In the inspected local Git history, 54f24d40f → b9b67d18a adds export tooling and a plan, without changing lean/. The new development is chiefly explanatory and dependency data.
+
+### Two corrections to the earlier map
+
+- [K] Text scanning cannot fully recover declaration dependencies, but selected proof bodies in downloaded export data can now be inspected. P01 traces a route from the main result through classSel to family construction using source/export records. Reading that data is not independent kernel verification. Unqueried targets are not dependency-free leaves.
+- [H] “Entirely on rung 7” compressed the earlier reading too far. The upper arithmetic/geometric structure relates to rung 7, while the descent now exposes character orthogonality, von Mangoldt sums, Mellin transforms, growth bounds and Landau's method. This does not establish a sieve, GUE or Hilbert–Pólya mechanism. The test of “every rung hits the same gap” remains open.
+
+### From Seed 3 to ramps and Mellin transforms
+
+[K] CharFamily.lean:10–46 defines
+
+    rampχ(y) = Σ[n≤⌊y⌋] Λ(n)χ(n) max(y/n−1, 0)
+    Gm(y) = Σ_i a_i Re Gchi(χ_i,y),  a_i > 0.
+
+Gchi adds analytic corrections: −y log y+(1+γ)y for the trivial character, and y·L′(1,χ)/L(1,χ) otherwise. CharFamily also requires N_i=1 or χ_i≠1, so an arbitrary trivial character at composite modulus cannot simply be inserted into that family.
+
+[K] MellinRamp.lean:10 states, for n≥1 and Re s>1,
+
+    ∫₁∞ max(y/n−1,0)y^(−s−1)dy = n^(−s)/(s(s−1)).
+
+P06 explains the route from the Λ-weighted series to a logarithmic derivative and the conditions for exchanging summation and integration. The single-ramp identity does not license an unconditional interchange of an infinite sum and an integral.
+
+[H] This gives a concrete continuation of Seed 3's prime-zeta/log L route: prime sums → Λ sums including prime powers → ramp smoothing → Mellin/logarithmic derivative. It is a pedagogical connection among classical objects, not a new theorem claim.
+
+### Frequency and growth answer different questions
+
+[K] s07_theta_korlugu.py compares FFT peak locations under different normalizations of the same data. CoreGm.lean:12 instead derives Gm(x)≤x^(1/2+(eD+eL+7)ε), eventually, from EAtH and CoreAtH inputs. This is a one-sided bound on a real sum, not a bound on |Gm|.
+
+[H] FFT peaks and a growth exponent capture different information. The source route does not refute the earlier experiment; it explains how growth information absent from that measurement enters a zero-free criterion. In the synthetic signal x^β cos(γ log x), γ is frequency and β is envelope growth. This model is neither the actual zeta remainder nor a counterexample to RH.
+
+[K] WindowHypOfRpow.lean:27 assumes arbitrarily late windows [Y,Y^(1+δ)] on which the bound holds, not a bound at every sufficiently large x. WindowHyp in CharFamily.lean bounds a weighted integral of a nonnegative majorant. Observing finitely many good windows does not verify those quantifiers.
+
+### Place weights and log p
+
+[K] DataArith.lean:39–40 defines lw(w)=log N(w)/[K:ℚ]. P03 traces the normalization Σ_{w|p}lw(w)e(w)=log p under the stated conditions. [H] This connects pedagogically to this project's Λ and normalization discussion: place contributions acquire a logarithmic unit per prime. If the local contributions differ, the weight identity alone does not collapse the entire sum to one common contribution.
+
+[K] Ga, Gm and shaLen are different objects. Ga's gain−tau structure and drop filter do not imply Ga≥0 in general. Tracing the fills transfer in P01 does not establish every geometric estimate for gain/tau or validate the main proof.
+
+### Proposed experiments — not yet run
+
+1. **KS-05 [S]: ramp/Mellin transfer.** Compare a finite Λχ sum by direct evaluation and piecewise integration, then assess truncation/tail errors separately. Check prime powers and y=n boundaries first. This continues Seed 3.
+2. **KS-06 [S]: frequency versus growth.** Use synthetic signals with known β,γ to compare FFT and envelope estimation at equal sample budgets. Pass controls before using prime data; do not infer RH from finite observations.
+3. **KS-07 [S]: positive-weight cancellation control.** Duplicate a character and compare equal positive weights with opposite signs. Test how removing positivity can erase information in the aggregate, without assuming actual L-zeros exist in a forbidden region.
+4. **KS-08 [S]: blindness outside good windows.** Construct two synthetic functions identical on good windows but with different growth between them. Test whether window-only measurement distinguishes global behavior. This does not refute Landau's criterion: arbitrary functions need not satisfy its analytic assumptions.
+
+Start with KS-05, then KS-06. KS-07 and KS-08 are inexpensive controls on the limits of transfer. Full contracts, discards and pair relations: [new Kıyas seeds](12-post-lean-kiyas-seeds.md). These are neither locked Mizan preregistrations nor experimental results.
+
+Defer the auxiliary (q,d) experiment: residue classes alone omit q | d+1, size windows and analytic PairGood conditions. Two small primes do not construct valid Host/VWin data.
+
+### Local source trail
+
+Paths below are relative to riemann-lean. Röntgen outputs are local working records, not asserted to be permanent published sources:
+
+- lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/CharFamily.lean:10–46
+- lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/MellinRamp.lean:10–11
+- lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/WindowHypOfRpow.lean:27
+- lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean:12
+- lean/src/Formalism/LocalRingCardinality/DataArith.lean:39–40
+- rontgen-out/okuyucu-simulasyonu/yol-plani/P01-KAPANIS.md, P03-LW-NORMALIZASYON.md, P06-ANALITIK-ALTYAPI.md, OKUMA-YOLU.md — frozen copies are published (in Turkish): [P01](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/P01-KAPANIS.html#tr), [P03](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/P03-LW-NORMALIZASYON.html#tr), [P06](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/P06-ANALITIK-ALTYAPI.html#tr), [reading route](https://xinmurat.github.io/lean-reader/okuyucu-simulasyonu/yol-plani/OKUMA-YOLU.html#tr); every record is on the [evidence index](https://xinmurat.github.io/lean-reader/)
+- rontgen-out/lean-export/STATUS.md; P01-EXPORT-ZINCIR.json is under yol-plani.
+
+---
+
 ## Sources
 
 - Alpöge, *Remark* (4 pp.), alpo.ge/remark.pdf, 20 November 2026.
@@ -199,3 +269,19 @@ author-checked `[H]`. The notes and citations are on Röntgen's example page:
 - Community exposition: riemann.tamnd.com/proof/ and /trust/ (unreviewed draft).
 - Joint statement of the Lean FRO and the Mathlib Initiative, 21 November 2026
   (cited from secondary sources).
+
+## KS-05 execution result — 29 November 2026
+
+Earlier “not run” statements record the design stage. [Result report](13-experiment-seed5-ramp-mellin.md) — Finite ramp/Mellin controls passed; KS-06–08 remain pending. No RH or Lean verification was performed.
+
+## KS-06 — 29 November 2026
+
+[Result report](14-experiment-seed6-frequency-growth.md) — 48 synthetic cases and 16 group checks passed. Earlier pending statuses are historical; KS-07/08 remain pending.
+
+## KS-07 — 2026-11-29
+
+[Result report](15-experiment-seed7-positivity-cancellation.md) — 14/14 symbolic checks passed. Positive weights alone are insufficient; residue structure matters. Earlier pending statuses are historical; KS-08 remains pending.
+
+## KS-08 and series closure — 2026-11-29
+
+[Result and four-experiment summary](16-experiment-seed8-window-blindness.md) — 18/18 checks passed. KS-05–08 are complete; earlier pending statements are historical. Results concern finite/synthetic/symbolic controls, not RH or Lean verification.

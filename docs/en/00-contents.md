@@ -74,6 +74,10 @@ rungs 1–3, 5, 6 are absent from its path; false friends such as "θ" and
 "Weil". A preregistered test for the "gap" sentence of 09. The proof's
 correctness is not assessed.
 
+**`12-post-lean-kiyas-seeds.md`** — Four seeds (KS-05–08) turned from the Lean
+reading into small, preregistered checks. The seed record stays [S]; results
+are in 13–16.
+
 ### Methodology and experiments
 
 **`03-kiyas-ideation-report.md`** — A new-idea scan by the Kıyas method. Four
@@ -96,6 +100,22 @@ confound (the q-distribution) with a control run.
 and GUE? Result: no (different probability classes). Eliminating the
 integer-lattice artifact.
 
+**`13-experiment-seed5-ramp-mellin.md`** — KS-05. The finite Λχ ramp sum and
+its Mellin transform agree (10 cases, max difference 1.6×10⁻⁴²); corrupted
+controls are caught; truncation error is a separate result.
+
+**`14-experiment-seed6-frequency-growth.md`** — KS-06. An FFT peak recovers the
+frequency of a synthetic signal but not its growth exponent; a separate
+envelope measure does (48/48 cases).
+
+**`15-experiment-seed7-positivity-cancellation.md`** — KS-07. Signed weights can
+erase a contribution; positive weights alone do not prevent cancellation of
+opposite residues (14/14 exact checks).
+
+**`16-experiment-seed8-window-blindness.md`** — KS-08. Equality on every good
+window does not fix behaviour between windows (18/18 exact checks). Closes the
+series with a four-experiment summary.
+
 ---
 
 ## Summary of experiment results
@@ -106,11 +126,18 @@ integer-lattice artifact.
 | 4 | does the Goldbach fiber carry zeta | negative — not the additive fiber |
 | 2 | does Farey see the primes | negative — gcd only |
 | 1 | Erdős–Kac ↔ GUE bridge | negative — different class |
+| KS-05 | finite ramp sum ↔ Mellin transform | passed — finite numerical consistency |
+| KS-06 | frequency vs growth on synthetic signals | passed — synthetic only |
+| KS-07 | positivity and cancellation | passed — exact symbolic |
+| KS-08 | good windows vs global bound | passed — exact, synthetic |
 
 The three negatives together draw the boundary of the construction: **a map
 that sees the primes must be multiplicative** (addition i+j and ratio i/j do not
 see them), and the statistical rungs do not reduce to a single object. The one
 positive confirms internal consistency.
+
+KS-05–08 are teaching checks of classical mechanisms behind the Lean reading,
+not tests of RH or of the Lean proof: each states what it cannot show.
 
 ---
 
@@ -135,6 +162,10 @@ python code/tohum4_goldbach_spektrum.py   # negative result, preregistered
 with evidence tiers (Proven / Plausible Hypothesis / Speculative). Four
 self-corrections appended — the correction of claims stated too strongly during
 the process.
+
+**`audit/ks05-…ks08-protocol-2026-11-29.md`** and **`audit/ks0N-results/`** — The
+protocols of KS-05–08, written before each run, and the raw results with
+SHA-256 of code and protocol.
 
 ---
 

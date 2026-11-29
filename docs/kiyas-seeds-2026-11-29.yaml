@@ -1,0 +1,293 @@
+batch:
+  schema_version: '1.6'
+  problem: Lean açıklamalarındaki karakter toplamı/büyüme/pencere mekanizmalarını
+    sieve-to-spectrum içinde, sonlu deneyden RH çıkarımı yapmadan nasıl sınanabilir
+    öğrenme görevlerine dönüştürebiliriz?
+  date: '2026-11-29'
+  operators_used:
+  - O7
+  - O6
+  - O3
+  - O2
+  symmetry_check: KS-07 ve KS-08 toplam/pencere gözleminden fazla güçlü sonuç çıkarılmasına
+    karşıdır.
+  refuted_patterns_source: docs/tr/03-kiyas-ideasyon-raporu.md ve README.tr.md negatif
+    sonuç özeti okundu; makine tarafından dışa aktarılmış Mizan listesi yok.
+  generation:
+    seed: fresh
+    host: Codex GPT-6
+  pair_pass:
+    pairs:
+    - a: KS-05
+      b: KS-06
+      relation: independent
+    - a: KS-05
+      b: KS-07
+      relation: shared_illet
+      note: Sonlu karakter toplamının doğrusallığı ortak öncüldür; dönüşüm ve iptal
+        kontrolleri farklıdır.
+    - a: KS-05
+      b: KS-08
+      relation: independent
+    - a: KS-06
+      b: KS-07
+      relation: independent
+    - a: KS-06
+      b: KS-08
+      relation: independent
+    - a: KS-07
+      b: KS-08
+      relation: independent
+    independent_bets: 3
+    note: Dört S tohum; KS-05/07 ortak doğrusallık varsayımı nedeniyle ihtiyatla tek
+      grup. Üç yapısal grup istatistiksel bağımsızlık iddiası değildir.
+seeds:
+- id: KS-05
+  title: Ramp/Mellin aktarımı
+  tier: S
+  operator: O7
+  claim: Λχ katsayılarını aynı sonlu toplamda koruyup dönüşüm aracını değiştirmek,
+    doğrudan toplam ile Mellin hesabını bağlayabilir.
+  illet: Sonlu toplama doğrusallık uygulanır; her rampanın dönüşümü aynı n^(−s)/(s(s−1))
+    çekirdeğidir.
+  breaking_point: Sonsuz kuyruk, Re s≤1, aşikâr karakter düzeltmeleri ve n=0 ayrı
+    ele alınmazsa aktarım geçersizdir.
+  cheapest_refutation:
+    test: Önce n=1,2,4 tek rampaları; sonra modül 1 ve modül 5 karakterleri için n≤32.
+      s=2 ve 2+i. İntegrali kırılma noktalarında böl; doğrudan sonlu formülle karşılaştır.
+      Λ yerine log n ve χ yerine χ² koyulan bozuk kontrolleri ayırt et. Tüm bozuk
+      kontrollerin her noktada ayrılması beklenmez.
+    adds_capacity: false
+    matched_budget_control: Aynı örnek/terim bütçesi; yeni model kapasitesi eklenmiyor.
+  arbiter:
+    class: runtime
+    who: Henüz uygulanmamış deterministik kontrol betiği; sonuç yok.
+    independent_of_author: false
+    latency: Uygulama sonrası saniye–dakika; tahmin.
+    calibration: Henüz yapılmadı. Sembolik eşitlik ve bilinen pozitif/negatif kontrollerle
+      aracı doğrula; sayısal toleransı ayrı kalibrasyonda dondur.
+  prior_art:
+    searched: false
+    relatives:
+    - MellinRamp.lean (yerel yayın 2026); Tohum 3 (2026). Klasik Mellin dönüşümü ve
+      von Mangoldt/logaritmik türev literatürü dış kaynaklardan taranmadı.
+    strongest_relative: Dış taramayla belirlenmedi; yerel kaynak standart yöntemlerin
+      uygulamasıdır.
+    discrimination_test: Özgünlük/üstünlük iddiası yok; standart doğrudan hesap referansıyla
+      aynı bütçede karşılaştır.
+  claims_superiority: false
+  antipattern_sweep:
+    AD1_notation_coincidence: 'clear: parametre rolleri açık; sayısal eşik kalibrasyonu
+      bekliyor.'
+    AD2_surface_resonance: 'clear: sonlu toplam veya kısıtlama mekanizması yazıldı.'
+    AD3_confirmation_bias: 'clear: KS-07 ve KS-08 fazla güçlü aktarımı keser.'
+    AD4_refuted_relative: 'clear: Goldbach/Farey/Erdős–Kac köprüleri yeniden önerilmiyor;
+      KS-06 eski frekans deneyine ayrı büyüme ölçümü ekler.'
+    AD5_scale_leak: 'flagged: yalnız sentetik veya sonlu hesap; asimptotik/RH sonucu
+      değil.'
+    AD6_trace_base_rate: 'flagged: eski dört tohumdan üçü negatif; bu yeni testlerin
+      başarı olasılığı olarak kullanılamaz.'
+  scope_caveat: Sonsuz kuyruk, Re s≤1, aşikâr karakter düzeltmeleri ve n=0 ayrı ele
+    alınmazsa aktarım geçersizdir.
+  trace_base_rate: Önceki seri 1 pozitif iç tutarlılık, 3 negatif; 03 yazısının yaklaşık
+    9/9 özgünlük reddi tarihsel öz bildirimi yeniden denetlenmedi. Yeni matematik
+    önseli düşük; pedagojik/araç başarısı bilinmiyor.
+  threshold_proposal: Sayısal eşik henüz kilitlenmedi. Sembolik özdeşliklerde tam
+    eşitlik; nümerik karşılaştırmada bağımsız kalibrasyon ve kesme/kuyruk bütçesi
+    sonrası önkayıt. Kontrol başarısızsa araç durdurulur, matematiksel iddia hemen
+    reddedilmez.
+  cost: Küçük kontrol betiği; süre ölçülmedi.
+  preregistered_prediction: 'Önkayıt değil: klasik yapısal kontrolün çalışması bekleniyor;
+    gerçek asal veriye aktarım açık.'
+  handoff:
+    status: pending
+    mizan_hypothesis_id: ''
+    registry: ''
+- id: KS-06
+  title: Frekans ile büyümeyi ayırmak
+  tier: S
+  operator: O6
+  claim: Aynı frekanslı sentetik sinyallerin β büyüme üssü, tepe konumundan ayrı bir
+    ölçümle ayırt edilebilir.
+  illet: 'Log koordinatında x^β cos(γ log x)=exp(βu)cos(γu): taşıyıcı frekansı ile
+    zarf farklı parametrelerdir.'
+  breaking_point: Birçok frekans, iptal, kısa pencere ve gürültü zarf tahminini bozabilir;
+    sentetik başarı gerçek asal veriye taşınmaz.
+  cheapest_refutation:
+    test: β=0.3,0.5,0.7; γ=14,21; u∈[2,8],[8,14], her pencerede aynı 2048 örnek. Önce
+      gürültüsüz, sonra sabit tohumlu gürültü. FFT tepe konumu ve bağımsız zarf eğimini
+      ölç; aynı bütçeli tam sinyal uyumunu referans al. β bilgisini ölçüme verme.
+    adds_capacity: false
+    matched_budget_control: Aynı örnek/terim bütçesi; yeni model kapasitesi eklenmiyor.
+  arbiter:
+    class: runtime
+    who: Henüz uygulanmamış deterministik kontrol betiği; sonuç yok.
+    independent_of_author: false
+    latency: Uygulama sonrası saniye–dakika; tahmin.
+    calibration: Henüz yapılmadı. Sembolik eşitlik ve bilinen pozitif/negatif kontrollerle
+      aracı doğrula; sayısal toleransı ayrı kalibrasyonda dondur.
+  prior_art:
+    searched: false
+    relatives:
+    - s07_theta_korlugu.py (2026); klasik genlik modülasyonu ve üstel sinyal kestirimi,
+      dış literatür taranmadı.
+    strongest_relative: Dış taramayla belirlenmedi; yerel kaynak standart yöntemlerin
+      uygulamasıdır.
+    discrimination_test: Özgünlük/üstünlük iddiası yok; standart doğrudan hesap referansıyla
+      aynı bütçede karşılaştır.
+  claims_superiority: false
+  antipattern_sweep:
+    AD1_notation_coincidence: 'clear: parametre rolleri açık; sayısal eşik kalibrasyonu
+      bekliyor.'
+    AD2_surface_resonance: 'clear: sonlu toplam veya kısıtlama mekanizması yazıldı.'
+    AD3_confirmation_bias: 'clear: KS-07 ve KS-08 fazla güçlü aktarımı keser.'
+    AD4_refuted_relative: 'clear: Goldbach/Farey/Erdős–Kac köprüleri yeniden önerilmiyor;
+      KS-06 eski frekans deneyine ayrı büyüme ölçümü ekler.'
+    AD5_scale_leak: 'flagged: yalnız sentetik veya sonlu hesap; asimptotik/RH sonucu
+      değil.'
+    AD6_trace_base_rate: 'flagged: eski dört tohumdan üçü negatif; bu yeni testlerin
+      başarı olasılığı olarak kullanılamaz.'
+  scope_caveat: Birçok frekans, iptal, kısa pencere ve gürültü zarf tahminini bozabilir;
+    sentetik başarı gerçek asal veriye taşınmaz.
+  trace_base_rate: Önceki seri 1 pozitif iç tutarlılık, 3 negatif; 03 yazısının yaklaşık
+    9/9 özgünlük reddi tarihsel öz bildirimi yeniden denetlenmedi. Yeni matematik
+    önseli düşük; pedagojik/araç başarısı bilinmiyor.
+  threshold_proposal: Sayısal eşik henüz kilitlenmedi. Sembolik özdeşliklerde tam
+    eşitlik; nümerik karşılaştırmada bağımsız kalibrasyon ve kesme/kuyruk bütçesi
+    sonrası önkayıt. Kontrol başarısızsa araç durdurulur, matematiksel iddia hemen
+    reddedilmez.
+  cost: Küçük kontrol betiği; süre ölçülmedi.
+  preregistered_prediction: 'Önkayıt değil: klasik yapısal kontrolün çalışması bekleniyor;
+    gerçek asal veriye aktarım açık.'
+  handoff:
+    status: pending
+    mizan_hypothesis_id: ''
+    registry: ''
+- id: KS-07
+  title: Pozitiflik kaldırılınca iptal
+  tier: S
+  operator: O3
+  claim: Pozitif ağırlık koşulu kaldırılırsa aynı karakterin iki kopyası toplamda
+    tamamen iptal olabilir; toplam tek başına bileşeni belirleyemez.
+  illet: Gm karakter katkılarında doğrusaldır; aynı nesnenin +a ve −a katsayıları
+    birbirini siler.
+  breaking_point: İşaretli aile gerçek CharFamily.a_pos koşulunu ihlal eder. Bu, pozitif
+    ailede iptal veya RH karşıörneği değildir.
+  cheapest_refutation:
+    test: 'Tek sembolik G ve tek sembolik kutup c/(s−ρ) üzerinde (1,1) ile (1,−1)
+      ağırlıklarını karşılaştır; c≠0 dalını ayır. Ardından aynı sayıda terimli farklı-kutup
+      kontrolü ekle: karşıt ağırlıklar farklı kutupları özdeş olarak silemez.'
+    adds_capacity: false
+    matched_budget_control: Aynı örnek/terim bütçesi; yeni model kapasitesi eklenmiyor.
+  arbiter:
+    class: runtime
+    who: Henüz uygulanmamış deterministik kontrol betiği; sonuç yok.
+    independent_of_author: false
+    latency: Uygulama sonrası saniye–dakika; tahmin.
+    calibration: Henüz yapılmadı. Sembolik eşitlik ve bilinen pozitif/negatif kontrollerle
+      aracı doğrula; sayısal toleransı ayrı kalibrasyonda dondur.
+  prior_art:
+    searched: false
+    relatives:
+    - CharFamily.lean (2026); P01/P06 okuma yolu (2026); klasik logaritmik türev rezidüsü
+      literatürü dış kaynaklardan taranmadı.
+    strongest_relative: Dış taramayla belirlenmedi; yerel kaynak standart yöntemlerin
+      uygulamasıdır.
+    discrimination_test: Özgünlük/üstünlük iddiası yok; standart doğrudan hesap referansıyla
+      aynı bütçede karşılaştır.
+  claims_superiority: false
+  antipattern_sweep:
+    AD1_notation_coincidence: 'clear: parametre rolleri açık; sayısal eşik kalibrasyonu
+      bekliyor.'
+    AD2_surface_resonance: 'clear: sonlu toplam veya kısıtlama mekanizması yazıldı.'
+    AD3_confirmation_bias: 'clear: KS-07 ve KS-08 fazla güçlü aktarımı keser.'
+    AD4_refuted_relative: 'clear: Goldbach/Farey/Erdős–Kac köprüleri yeniden önerilmiyor;
+      KS-06 eski frekans deneyine ayrı büyüme ölçümü ekler.'
+    AD5_scale_leak: 'flagged: yalnız sentetik veya sonlu hesap; asimptotik/RH sonucu
+      değil.'
+    AD6_trace_base_rate: 'flagged: eski dört tohumdan üçü negatif; bu yeni testlerin
+      başarı olasılığı olarak kullanılamaz.'
+  scope_caveat: İşaretli aile gerçek CharFamily.a_pos koşulunu ihlal eder. Bu, pozitif
+    ailede iptal veya RH karşıörneği değildir.
+  trace_base_rate: Önceki seri 1 pozitif iç tutarlılık, 3 negatif; 03 yazısının yaklaşık
+    9/9 özgünlük reddi tarihsel öz bildirimi yeniden denetlenmedi. Yeni matematik
+    önseli düşük; pedagojik/araç başarısı bilinmiyor.
+  threshold_proposal: Sayısal eşik henüz kilitlenmedi. Sembolik özdeşliklerde tam
+    eşitlik; nümerik karşılaştırmada bağımsız kalibrasyon ve kesme/kuyruk bütçesi
+    sonrası önkayıt. Kontrol başarısızsa araç durdurulur, matematiksel iddia hemen
+    reddedilmez.
+  cost: Küçük kontrol betiği; süre ölçülmedi.
+  preregistered_prediction: 'Önkayıt değil: klasik yapısal kontrolün çalışması bekleniyor;
+    gerçek asal veriye aktarım açık.'
+  handoff:
+    status: pending
+    mizan_hypothesis_id: ''
+    registry: ''
+- id: KS-08
+  title: İyi pencerelerin dışında körlük
+  tier: S
+  operator: O2
+  claim: Sadece iyi pencereleri ölçen bir araç, o pencerelerde özdeş fakat aralarda
+    farklı büyüyen iki fonksiyonu ayıramaz.
+  illet: Kısıtlama haritası küresel fonksiyondan gözlenen alt kümeye gider; dışarıdaki
+    farkları çekirdeğinde kaybeder.
+  breaking_point: Keyfi fonksiyonlar L-fonksiyonu/Mellin/Landau koşullarını sağlamaz.
+    Bu kontrol pencere ölçütünü çürütmez.
+  cheapest_refutation:
+    test: Y_n=2^(3^n), λ=2 seç; W=∪[Y_n,Y_n²]. f=0 ve g, W içinde 0 dışında x olsun.
+      İlk üç pencere ve aralarından noktalar seç; içeride eşitlik ve dışarıda ayrımı
+      sembolik doğrula. Sonlu örnekleme ile sonsuz nicemi ispatladığını söyleme; formülün
+      ayrı cebirsel gerekçesini yaz.
+    adds_capacity: false
+    matched_budget_control: Aynı örnek/terim bütçesi; yeni model kapasitesi eklenmiyor.
+  arbiter:
+    class: runtime
+    who: Henüz uygulanmamış deterministik kontrol betiği; sonuç yok.
+    independent_of_author: false
+    latency: Uygulama sonrası saniye–dakika; tahmin.
+    calibration: Henüz yapılmadı. Sembolik eşitlik ve bilinen pozitif/negatif kontrollerle
+      aracı doğrula; sayısal toleransı ayrı kalibrasyonda dondur.
+  prior_art:
+    searched: false
+    relatives:
+    - WindowHypOfRpow.lean ve MATEMATIKSEL-GECIS.md (2026); klasik kısmi gözlem/özdeşlenebilirlik
+      literatürü dış kaynaklardan taranmadı.
+    strongest_relative: Dış taramayla belirlenmedi; yerel kaynak standart yöntemlerin
+      uygulamasıdır.
+    discrimination_test: Özgünlük/üstünlük iddiası yok; standart doğrudan hesap referansıyla
+      aynı bütçede karşılaştır.
+  claims_superiority: false
+  antipattern_sweep:
+    AD1_notation_coincidence: 'clear: parametre rolleri açık; sayısal eşik kalibrasyonu
+      bekliyor.'
+    AD2_surface_resonance: 'clear: sonlu toplam veya kısıtlama mekanizması yazıldı.'
+    AD3_confirmation_bias: 'clear: KS-07 ve KS-08 fazla güçlü aktarımı keser.'
+    AD4_refuted_relative: 'clear: Goldbach/Farey/Erdős–Kac köprüleri yeniden önerilmiyor;
+      KS-06 eski frekans deneyine ayrı büyüme ölçümü ekler.'
+    AD5_scale_leak: 'flagged: yalnız sentetik veya sonlu hesap; asimptotik/RH sonucu
+      değil.'
+    AD6_trace_base_rate: 'flagged: eski dört tohumdan üçü negatif; bu yeni testlerin
+      başarı olasılığı olarak kullanılamaz.'
+  scope_caveat: Keyfi fonksiyonlar L-fonksiyonu/Mellin/Landau koşullarını sağlamaz.
+    Bu kontrol pencere ölçütünü çürütmez.
+  trace_base_rate: Önceki seri 1 pozitif iç tutarlılık, 3 negatif; 03 yazısının yaklaşık
+    9/9 özgünlük reddi tarihsel öz bildirimi yeniden denetlenmedi. Yeni matematik
+    önseli düşük; pedagojik/araç başarısı bilinmiyor.
+  threshold_proposal: Sayısal eşik henüz kilitlenmedi. Sembolik özdeşliklerde tam
+    eşitlik; nümerik karşılaştırmada bağımsız kalibrasyon ve kesme/kuyruk bütçesi
+    sonrası önkayıt. Kontrol başarısızsa araç durdurulur, matematiksel iddia hemen
+    reddedilmez.
+  cost: Küçük kontrol betiği; süre ölçülmedi.
+  preregistered_prediction: 'Önkayıt değil: klasik yapısal kontrolün çalışması bekleniyor;
+    gerçek asal veriye aktarım açık.'
+  handoff:
+    status: pending
+    mizan_hypothesis_id: ''
+    registry: ''
+discards:
+- claim: Ga, Gm ve shaLen aynı niceliktir.
+  reason: Tip/isim benzerliği eşitlik değildir; açık karşılaştırma zinciri gerekir.
+- claim: Küçük uygun (q,d) çiftleri gerçek VWin örneğidir.
+  reason: PairGood, ölçek ve yardımcı cisim koşulları eksik.
+- claim: Aynı FFT tepeleri RH için kanıttır.
+  reason: Frekans konumu büyüme üssünü veya asimptotik sınırı vermez.
