@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-29T20:46:59.314088+00:00",
+  "python": "3.14.3",
+  "protocol_sha256": "8ba5569f44f2967dcf63389b907bf930c6e0c719c8f080a352b3a5518177e907",
+  "script_sha256": "6228a38c13f2095a08fe0547c806265be297810ff1444ae1cbcbc8d784c91ec5",
+  "instrument_gate": {
+    "known_252": true,
+    "legendre_matches_direct": true,
+    "control_A_nondivisibility_detected": true,
+    "control_B_false_bound_fails": true,
+    "control_B_first_failure_n": 1,
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "divisibility_n_le_2000",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "size_n_le_2000",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "big_10000",
+      "passed": true,
+      "primes_in_interval": 1033,
+      "divisibility": true,
+      "size": true
+    },
+    {
+      "name": "big_50000",
+      "passed": true,
+      "primes_in_interval": 4459,
+      "divisibility": true,
+      "size": true
+    },
+    {
+      "name": "big_100000",
+      "passed": true,
+      "primes_in_interval": 8392,
+      "divisibility": true,
+      "size": true
+    }
+  ],
+  "passed": true
+}

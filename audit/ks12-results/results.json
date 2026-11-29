@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-29T20:49:57.767739+00:00",
+  "python": "3.14.3",
+  "protocol_sha256": "321f3970456a120328d79fe35d6dd5efe566cd9166c7763ce9f6cb15f412bc1b",
+  "script_sha256": "313f220366e756cc111a2029720d93ce8a5212ffeb0c274ce1347ae317e76b37",
+  "instrument_gate": {
+    "euler_matches_jacobi": true,
+    "mobius_matches": true,
+    "character_count_3_7": true,
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "A2_pairs_exist",
+      "passed": true,
+      "pairs": 43,
+      "first": [
+        [
+          3,
+          23
+        ],
+        [
+          3,
+          71
+        ],
+        [
+          19,
+          151
+        ],
+        [
+          3,
+          167
+        ],
+        [
+          3,
+          263
+        ]
+      ]
+    },
+    {
+      "name": "A1_four_characters_and_parities",
+      "passed": true,
+      "pairs_checked": 43
+    },
+    {
+      "name": "B1_q0_18480",
+      "passed": true,
+      "primes": 159,
+      "failures": []
+    },
+    {
+      "name": "B2_q0_36960",
+      "passed": true,
+      "primes": 97,
+      "failures": []
+    },
+    {
+      "name": "B0_control_neighbour_class_fails",
+      "passed": true,
+      "primes": 173,
+      "failing": 173
+    }
+  ],
+  "descriptive_mobius": [
+    {
+      "q": 3,
+      "d": 23,
+      "M_q": -90,
+      "M_d": 58,
+      "M_qd": -115,
+      "M_principal": -85,
+      "sqrtX": 316.2
+    },
+    {
+      "q": 3,
+      "d": 71,
+      "M_q": -90,
+      "M_d": 3,
+      "M_qd": -178,
+      "M_principal": -66,
+      "sqrtX": 316.2
+    },
+    {
+      "q": 19,
+      "d": 151,
+      "M_q": -226,
+      "M_d": 237,
+      "M_qd": 120,
+      "M_principal": -66,
+      "sqrtX": 316.2
+    }
+  ],
+  "passed": true
+}

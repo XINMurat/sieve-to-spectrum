@@ -177,6 +177,7 @@ author-checked `[H]`. The notes and citations are on Röntgen's example page:
   proof uses Dirichlet characters and quadratic residues to build auxiliary fields that constrain the zeros. Seed 3's
   numerical experiments (character averages, Möbius structure) could be set beside the character sets of these fields:
   how many even characters a pair (q, d) gives, how their Möbius-weighted sums behave.
+  *(29 November: run as [KS-12](20-experiment-seed12-auxiliary-primes.md).)*
 - **The "literature" layer [K/H]:** the window bound is assembled from dozens of published theorems by name
   (Bernstein–Zelevinsky, Jacquet–Shalika, Clozel purity, Artin reciprocity). The bodies read show they are not added as
   hypotheses but rest on terms proved in the library; those terms were not read, and the final word is `#print axioms`.
@@ -285,3 +286,52 @@ Earlier “not run” statements record the design stage. [Result report](13-exp
 ## KS-08 and series closure — 2026-11-29
 
 [Result and four-experiment summary](16-experiment-seed8-window-blindness.md) — 18/18 checks passed. KS-05–08 are complete; earlier pending statements are historical. Results concern finite/synthetic/symbolic controls, not RH or Lean verification.
+
+
+## After the shortened proof — 29 November 2026
+
+This addendum comes from reading the shortened rewrite of the same proof (lsernau/grh-lean @ 72fead10; readable edition about
+477,000 lines) on a separate path, and from comparing the two. Records: <https://xinmurat.github.io/lean-reader/kisa/>; case:
+<https://xinmurat.github.io/case-study-lean-reader.html>. [K] seen directly in the source, [H] interpretation, [S] not tested.
+The correctness of the proof was not assessed.
+
+### Two versions, one skeleton [K/H]
+
+- [K] `Statements.lean` is byte for byte the same in both versions; no intermediate declaration shares a name. The shorter proof is a
+  rewrite, not a renaming.
+- [H] The three parts the outline says were replaced were read in both sources; in all three the principle stays and the tool gets
+  simpler: lattice slopes → one Gram determinant and the product formula; all of Sha up to x^400 → odd classes only; formal-group
+  estimates → an explicit normal form for θ(ϖz).
+- [H] Six ideas common to both were written down (one-sided bound; auxiliary quadratic field; forced divisibility; size against
+  divisibility; m ≈ √x iteration; side guarantees). Readers who saw only this nameless skeleton placed concrete steps from both proofs
+  on the right idea 12/12 from summaries and 11/12 from raw declarations. One model reader per test, one run; the editor chose the steps.
+
+### Four effects on the ladder
+
+1. **The Weil obstruction and Stepanov–Bombieri [K + outside the documents].** [K] The shorter proof's main-inequality file cites
+   Bombieri 1973 (*Counting points on curves over finite fields*, Sém. Bourbaki 430) for the size-against-divisibility method
+   (`grh/src/New/Reduction/MainInequality.lean:73`). Outside the documents (standard literature): this is the proof of RH for curves over
+   finite fields by Stepanov's method; it uses neither the surface C×C nor intersection theory, and plays divisibility against size through
+   the high-order zeros of an auxiliary polynomial. [H] 01 §8 says the Weil route is blocked over ℚ because there is no C×C. By its own
+   account this proof takes not that route but the sibling one that needs no surface. The obstruction in 01 stays true; it is just not the
+   only road from Weil. The loop-closure of 09 ("the seventh rung back to §8") should be read with two branches: the intersection branch
+   (Weil) and the auxiliary-polynomial branch (Stepanov–Bombieri).
+2. **KS-07 has a counterpart in the proof [K/H].** [K] In the shorter proof the transform of the remainder has, at s ≠ 1, the residue
+   (n(s) − n'(s)) / (φ(q) s (1 − s)): n(s) the orders of the zeros of the L(s, χ), n'(s) those of the twists
+   (`grh/src/New/Reduction/Zeros/PrimeError.lean`, file head). Twisted zeros enter with the opposite sign. [H] KS-07 showed that positive
+   weights alone do not prevent cancellation; this is a small-scale picture of why both versions must choose d with a box free of twisted
+   zeros. In the original the zero-free boxes of `PairGood` do the same job.
+3. **The role of rung 7 [H].** In the reading of the shorter proof the Galois representations and the geometry (Shimura model, ℓ-adic
+   cohomology) enter only Theorem C, to control denominators, and in weakened forms. The engine of the proof (size against divisibility,
+   m ≈ √x) is not on rung 7. The correction in the 29 November update above ("entirely on rung 7" was too compressed) gains a concrete basis.
+4. **The prime pair belongs to the original only [K].** "Prime pairs (q, d)" above is right for the original. The shorter proof has one
+   prime d ≡ q₀/2 − 1 (mod q₀), q₀ = 18480·q, and the auxiliary field E = K(ζ), K = ℚ(√−d). "Not a sieve, an auxiliary field" holds for both.
+
+### New seeds
+
+Three new Kıyas seeds (KS-09–11) make three of the six ideas concrete at small scale: [new seeds](12-post-lean-kiyas-seeds.md#after-the-shortened-proof-ks-0911).
+None of them tests the proof.
+
+## KS-09–12 — 29 November 2026
+
+KS-09–11 and article 11's pending proposal KS-12 were run: [KS-09](17-experiment-seed9-chebyshev-principle.md) 5/5, [KS-10](18-experiment-seed10-stepanov-ingredients.md) four of four ingredients (the method itself open), [KS-11](19-experiment-seed11-gain-cost.md) 4/4, [KS-12](20-experiment-seed12-auxiliary-primes.md) 5/5. The "not run" statements above record the design moment.

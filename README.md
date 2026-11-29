@@ -56,6 +56,10 @@ code/      verification scripts (language-independent; comments in Turkish)
 | `14-experiment-seed6-frequency-growth.md` | KS-06: on synthetic signals an FFT peak recovers the frequency but not the growth exponent; a separate envelope measure does. 48/48 cases, 16/16 groups. |
 | `15-experiment-seed7-positivity-cancellation.md` | KS-07: signed weights can erase a contribution; positive weights alone do not prevent cancellation when residues are opposite. 14/14 exact symbolic checks. |
 | `16-experiment-seed8-window-blindness.md` | KS-08: two functions equal on every good window can grow differently between them; a window condition is not a global bound. 18/18 exact checks. Closes the KS-05–08 series. |
+| `17-experiment-seed9-chebyshev-principle.md` | KS-09: primes in (n, 2n] divide C(2n, n) and C(2n, n) < 4^n; divisibility against size bounds the prime sum. 5/5. |
+| `18-experiment-seed10-stepanov-ingredients.md` | KS-10: the four ingredients of Stepanov's method over 𝔽_p; Hasse bound on 173 curves. The method itself not run. |
+| `19-experiment-seed11-gain-cost.md` | KS-11: linear gain against quadratic cost gives the exponent ½; cost m³ gives −1/3. A cartoon model. |
+| `20-experiment-seed12-auxiliary-primes.md` | KS-12: the original's 43 prime pairs come down to Seed 3's four characters; the shortened proof's splitting claim held for 256 primes. |
 
 **The ladder series (02, 08, 09):** The seven abstraction rungs of primality, by
 a single generating rule — "what generates this object?" — from d(n) to

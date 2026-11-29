@@ -88,3 +88,56 @@ Yukarıdaki “çalıştırılmadı” ifadeleri tasarım anını kaydeder. [Son
 ## KS-08 ve seri kapanışı — 2026-11-29
 
 [Sonuç ve dört deneyin özeti](16-deney-tohum8-pencere-korlugu.md) — 18/18 kontrol geçti. KS-05–08 tamamlandı; önceki bekliyor ifadeleri tarihsel kayıt. Sonuçlar sonlu/sentetik/sembolik kapsamda, RH veya Lean doğrulaması değil.
+
+
+## Kısa ispattan sonra: KS-09–11
+
+2026-11-29 · [S] Spekülatif. Deneyler çalıştırılmadı. Kaynak: iki sürümün ortak altı fikri ([11. yazının eki](11-alpoge-ispati-ve-merdiven.md#kısa-ispattan-sonra--29-kasım-2026)).
+Makine kaydı: [YAML](../kiyas-seeds-2026-11-29-ks09-11.yaml). Dış literatür taranmadı; aşağıdaki klasik adlar belge dışı bilgidir.
+
+### KS-09 — Chebyshev ilkesi: bölünebilirlikten üst sınır `[S]`
+
+- **Operator:** O7
+- **Fikir:** 4 (boyut ile bölünebilirlik), en küçük örneği.
+- **İddia:** Çok asala bölünen ama büyük olmayan bir tamsayı, o asallar üzerindeki toplamı yukarıdan sınırlar. Merkezî binom katsayısı
+  C(2n, n), (n, 2n] aralığındaki her asalla bölünür ve 4^n'den küçüktür; buradan θ(2n) − θ(n) < 2n log 2 çıkar.
+- **Illet:** Bölünebilirlik log'da toplam verir (Σ log p ≤ log C(2n, n)); boyut log'da üst sınır verir (log C(2n, n) < 2n log 2). İki yönün çatışması toplamı sınırlar.
+- **Kırılma noktası:** Bu üst sınırdır; asal sayı teoremini ya da RH tipi bir hata terimini vermez. Bölünebilirlik bir asal kuvvetinde değil, yalnız ilk kuvvette kullanılır.
+- **En ucuz çürütme/kontrol:** n ≤ 10⁵ için Π_{n<p≤2n} p | C(2n, n) bölünebilirliğini ve θ(2n) − θ(n) < 2n log 2 eşitsizliğini tam sayılarla denetle. Bozuk kontroller: (n, 2n] yerine (n/2, n] (bölünebilirlik bozulmalı); 4^n yerine 3^n (sınır bir yerde aşılmalı).
+- **Prior art (belge dışı):** Chebyshev 1852; Erdős'ün Bertrand ispatı. Kısa sürümün literatür bölümü Pritsker 2005'i (Gelfond–Schnirelman yöntemi) anıyor [K].
+
+### KS-10 — Stepanov yöntemi, oyuncak ölçekte `[S]`
+
+- **Operator:** O6
+- **Fikir:** 3 ve 4 (zorunlu bölünebilirlik + boyut), sonlu cisimde.
+- **İddia:** 𝔽_p üzerinde y² = f(x) eğrisinin noktalarında yüksek mertebeden sıfırı olan, derecesi sınırlı bir yardımcı polinom, nokta sayısına
+  p + O(√p) türünden bir üst sınır verir.
+- **Illet:** Her noktada ℓ mertebeli sıfır, toplam sıfır sayısını ℓ·N yapar; polinomun derecesi D ise ℓ·N ≤ D. Derece ve mertebe parametreleri p'ye göre ayarlanınca sınır √p mertebesine iner.
+- **Kırılma noktası:** Yardımcı polinomun var olduğunu göstermek doğrusal cebir boyut sayımı ister; küçük p'de sabitler baskın olabilir. Bu oyuncak RH'nin ℚ'daki biçimini sınamaz.
+- **En ucuz çürütme/kontrol:** Önce p ≤ 200 için birkaç eliptik eğride N'yi say ve |N − (p + 1)| ≤ 2√p'yi (Hasse) denetle. Sonra küçük p ve sabit ℓ, D için koşulların doğrusal sistemini kur, sıfırdan farklı çözümün varlığını ve sıfır sayısı sınırını tam aritmetikle doğrula. Bozuk kontrol: mertebe koşulunu düşür, sınırın p'ye kaydığını gör.
+- **Prior art (belge dışı):** Stepanov 1969; Bombieri 1973 (kısa sürümün atıfı [K]); Schmidt'in ders notları.
+
+### KS-11 — Kazanç ve maliyet dengesi: neden ½ `[S]`
+
+- **Operator:** O3
+- **Fikir:** 5 (yineleme ve ½ üssü).
+- **İddia:** Kazancı m ile doğrusal, maliyeti m^k ile büyüyen bir hata modelinde en iyi m ve elde edilen üs k'ye bağlıdır. Model R(m) = (α m^k + β x) / (m x)
+  için m* ∝ x^(1/k) ve R* ∝ x^(−1/k); k = 2'de m* ∝ √x ve R* ∝ x^(−1/2).
+- **Illet:** Bölmedeki m doğrusal kazançtır; payda m^k biriken maliyet, β x yineleme olmadan kalan hata. Türev sıfırı en iyi dengeyi verir.
+- **Kırılma noktası:** Bu bir karikatürdür. Kısa sürümde m ∈ [√x, 2√x] ve R ≤ φ(q₀) log⁶ b / m + … [K]; gerçek hata terimleri, ölçekler ve sabitler modelde yok. Model yalnız "½ nereden gelebilir" sorusuna yön verir.
+- **En ucuz çürütme/kontrol:** k = 2, 3 ve x = 10³…10⁹ için m*'ı sayısal olarak bul; log R*'ın log x'e eğimini ölç ve −1/k ile karşılaştır. Bozuk kontrol: kazancı √m yap (m yerine) ve eğimin değiştiğini gör.
+- **Prior art:** Rubinstein'ın kısa ispat özeti, Adım 10 ("gain linear in m, costs quadratic") [K, dış kaynak]; klasik optimizasyon.
+
+### Çift kontrolü
+
+| A | B | İlişki |
+|---|---|---|
+| KS-09 | KS-10 | shared_illet (bölünebilirlik ↔ boyut çatışması) |
+| KS-09 | KS-11 | independent |
+| KS-10 | KS-11 | independent |
+
+İki bağımsız grup: KS-09/10 aynı ilkeyi iki ortamda (tamsayılar, sonlu cisim) sınar; KS-11 parametre dengesini. Sıra önerisi: KS-09 → KS-11 → KS-10 (en pahalısı).
+
+## KS-09–12 — 29 Kasım 2026
+
+KS-09–11 ve 11. yazının bekleyen önerisi KS-12 koşuldu: [KS-09](17-deney-tohum9-chebyshev-ilkesi.md) 5/5, [KS-10](18-deney-tohum10-stepanov-parcalari.md) dört parçanın dördü (yöntemin kendisi açık), [KS-11](19-deney-tohum11-kazanc-maliyet.md) 4/4, [KS-12](20-deney-tohum12-yardimci-asallar.md) 5/5. Yukarıdaki "çalıştırılmadı" ifadeleri tasarım anının kaydıdır.

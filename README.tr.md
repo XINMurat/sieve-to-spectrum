@@ -54,6 +54,10 @@ code/      doğrulama betikleri (dil-bağımsız; yorumlar Türkçe)
 | `14-deney-tohum6-frekans-buyume.md` | KS-06: sentetik sinyalde FFT tepesi frekansı buluyor, büyüme üssünü bulmuyor; ayrı bir zarf ölçümü buluyor. 48/48 örnek, 16/16 grup. |
 | `15-deney-tohum7-pozitiflik-iptal.md` | KS-07: işaretli ağırlıklar bir katkıyı silebilir; rezidüler zıtsa pozitif ağırlıklar da iptali önlemez. 14/14 tam sembolik kontrol. |
 | `16-deney-tohum8-pencere-korlugu.md` | KS-08: her iyi pencerede eşit iki fonksiyon aralarda farklı büyüyebilir; pencere koşulu küresel bir sınır değildir. 18/18 tam kontrol. KS-05–08 serisini kapatır. |
+| `17-deney-tohum9-chebyshev-ilkesi.md` | KS-09: (n, 2n] asalları C(2n, n)'yi böler ve C(2n, n) < 4^n; bölünebilirlik ile boyut çatışınca asal toplamı sınırlanır. 5/5. |
+| `18-deney-tohum10-stepanov-parcalari.md` | KS-10: Stepanov yönteminin dört parçası 𝔽_p'de; 173 eğride Hasse sınırı. Yöntemin kendisi koşulmadı. |
+| `19-deney-tohum11-kazanc-maliyet.md` | KS-11: doğrusal kazanç ve karesel maliyet ½ üssünü verir; maliyet m³ ise −1/3. Karikatür model. |
+| `20-deney-tohum12-yardimci-asallar.md` | KS-12: özgün sürümün 43 asal çifti Tohum 3'ün dört karakterine iner; kısa sürümün ayrışma iddiası 256 asalda tuttu. |
 
 **Merdiven serisi (02, 08, 09):** Asallığın yedi soyutlama basamağı, tek bir
 üretim kuralıyla — "bu nesneyi ne üretir?" — d(n)'den Langlands'a. Basamaklar:

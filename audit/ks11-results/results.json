@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-29T20:47:41.718885+00:00",
+  "mpmath": "1.3.0",
+  "dps": 50,
+  "protocol_sha256": "43383d2b8754bf7b3cebfb399b9f5667d0689c6ba837c7b226ed927158f3472f",
+  "script_sha256": "f53da17d71ce88fd35298242adea6edf0b9a2cb4567ae7661b5fc3dff69d0971",
+  "instrument_gate": {
+    "known_k2_x100": true,
+    "minimiser_matches_closed_form": true,
+    "minimiser_max_rel_error": "2.8677e-26",
+    "broken_control_slopes": {
+      "2": "-0.25",
+      "3": "-0.166666666667"
+    },
+    "broken_control_differs": true,
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "slope_k2",
+      "passed": true,
+      "slope": "-0.5",
+      "expected": "-0.5"
+    },
+    {
+      "name": "slope_k3",
+      "passed": true,
+      "slope": "-0.333333333333333",
+      "expected": "-0.333333333333333"
+    },
+    {
+      "name": "mstar_over_sqrt_x_constant",
+      "passed": true,
+      "ratio": "1.0",
+      "relative_spread": "5.0316e-26"
+    },
+    {
+      "name": "integer_m_slope_k2",
+      "passed": true,
+      "slope": "-0.500003275484868"
+    }
+  ],
+  "passed": true
+}
