@@ -1,6 +1,6 @@
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11. Skeleton with Sections 1–3 written. Target: American Mathematical Monthly / arXiv math.HO.*
+*Draft, 2026-12-11. Skeleton with Sections 1–4 written. Target: American Mathematical Monthly / arXiv math.HO.*
 
 **Author:** [name, affiliation]
 
@@ -156,7 +156,43 @@ the sum running over the nontrivial zeros ρ = β + iγ of ζ. Each zero contrib
 
 ---
 
-## 4–7. To be written
+## 4. The radical
+
+Section 3 read the primes, the gaps of the table, out of the multiplicative fibers. This section asks a second question of the same kind, one that will matter in Section 6: not *whether* n is a gap, but *which* gaps it is built from. The answer is the **radical** of n, the product of the distinct primes dividing it:
+
+$$\operatorname{rad}(n) = \prod_{p \mid n} p, \qquad \operatorname{rad}(72) = \operatorname{rad}(2^3 \cdot 3^2) = 6.$$
+
+The radical forgets exponents. It is the part of n that the gaps "see", and the abc conjecture compares c with rad(abc). Here we look at it on average.
+
+**The average radical.** Since rad is multiplicative and rad(p^k) = p, its Dirichlet series has an Euler product that can be compared with ζ(s − 1):
+
+$$\sum_{n \ge 1} \frac{\operatorname{rad}(n)}{n^{s}} = \prod_p \Big(1 + \frac{p^{1-s}}{1 - p^{-s}}\Big) = \zeta(s-1)\,G(s).$$
+
+The factor G(s) converges for Re s > 3/2, and at s = 2 its Euler factors are 1 − 1/(p(p + 1)). The pole of ζ(s − 1) at s = 2 then gives
+
+$$\sum_{n \le x} \operatorname{rad}(n) \sim \frac{C}{2}\,x^2, \qquad C = \prod_p \Big(1 - \frac{1}{p(p+1)}\Big) \approx 0.704442.$$
+
+Numerically the relative error at x = 10⁷ is 5·10⁻⁶. We found this derivation, with the same constant, in an online note but not in a peer-reviewed source; it follows by the standard method (see e.g. [Tenenbaum 2015, Ch. II.1]).
+
+**The zeros come back, at half height.** The next factor in G is 1/ζ(2s − 2): writing G(s) = H(s)/ζ(2s − 2), with H(s) converging further to the left, G has poles where 2s − 2 = ρ, that is at s = 1 + ρ/2. Under the Riemann hypothesis these are s = 5/4 + iγ/2, and the same argument as the explicit formula of Section 3 predicts that the error term
+
+$$E(x) = \sum_{n \le x} \operatorname{rad}(n) - \frac{C}{2}x^2$$
+
+carries waves x^{5/4} cos((γ/2) log x − φ). This is the radical counterpart of a known mechanism: for squarefree numbers the generating function is ζ(s)/ζ(2s), and their counting function carries the zeros of ζ(2s) in the same way [see e.g. Gorodetsky–Matomäki–Radziwiłł–Rodgers 2021].
+
+**Measurement.** Figure 3 shows the spectrum of E(x)/x^{5/4} in u = log x, for 10³ ≤ x ≤ 10⁸, computed exactly from the multiplication-table sieve. Its five largest peaks fall at 7.060, 10.505, 12.483, 16.474 and 18.793, within 0.022 of γ₁/2, γ₂/2, γ₃/2, γ₅/2 and γ₆/2. The lower panel is the control: the same computation after shuffling the ratios rad(n)/n at random, which keeps the mean and the x² growth and destroys the arithmetic. Among 200 such copies, none had more than three of its five largest peaks near a γ_k/2; the radical sum has five. This test was preregistered before the 10⁸ window and the copies were computed (experiment KS-14c in the repository).
+
+![Figure 3](../fig/figure3-en.png)
+
+*Figure 3.* Top: relative amplitude of the Fourier transform of E(x)/x^{5/4}, with E(x) = Σ_{n≤x} rad(n) − Cx²/2 and 10³ ≤ x ≤ 10⁸; dashed lines at γ₁/2, …, γ₆/2. Bottom: three copies with rad(n)/n shuffled, 10³ ≤ x ≤ 10⁷. Produced by `paper/fig/sekil3_radikal_spektrum.py`.
+
+**What this does and does not say.** The radicals, on average, carry the spectrum of the primes, at half the frequencies. This is the reason we put the section here: the quantity that abc is about is visible in the same table and through the same zeros. But an average says nothing about individual numbers. The spectrum of E(x) cannot tell whether a particular c is much larger than rad(abc), which is the whole content of abc. Two limits of the measurement should also be stated. The null copies fluctuate more than the signal (like x^{3/2} rather than x^{5/4}), so the control shows that arithmetic-free fluctuations do not line up with γ/2, not that any alternative of the same size would fail to. And γ₄/2 ≈ 15.21 is not among the five largest peaks; Figure 3 shows that it is there, as the sixth peak, at about a quarter of the height of the first. Why its amplitude is small we have not examined.
+
+**Reproducing Section 4.** `code/tohum14c_radikal_spektrum_kontrol.py`, with its preregistered protocol and results in `audit/ks14c-*`; the original run, with a control that failed for a design reason we record in the repository, is `code/tohum14a_radikal_toplam_spektrum.py`.
+
+---
+
+## 5–7. To be written
 
 ## A note on method (draft)
 
@@ -170,9 +206,11 @@ The computations behind this article were preregistered: predictions, thresholds
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
 - H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
+- G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., AMS, 2015.
 - C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69–83.
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), 41–49.
+- O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
 - A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Chapman & Hall/CRC, 2006.
 - K. Ford, The distribution of integers with a divisor in a given interval, *Annals of Math.* 168 (2008), 367–433.
