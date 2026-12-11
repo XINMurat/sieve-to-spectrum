@@ -1,0 +1,9 @@
+title: Sieve to Spectrum
+description: Çarpım tablosundan spektruma / From the multiplication table to the spectrum
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  math_engine: null
+exclude:
+  - "*.docx"
+  - audit/*-results
