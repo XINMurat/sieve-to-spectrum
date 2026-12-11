@@ -1,6 +1,6 @@
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–3. bölümler yazıldı.*
+*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–4. bölümler yazıldı.*
 
 ## Özet (taslak)
 
@@ -160,7 +160,43 @@ Toplam, ζ'nin aşikâr olmayan ρ = β + iγ sıfırları üzerindendir. Her s�
 
 ---
 
-## 4–7. Yazılacak
+## 4. Radikal
+
+3\. bölüm asalları, yani tablonun boşluklarını, çarpma liflerinin içinden okudu. Bu bölüm aynı türden ikinci bir soru soruyor, 6. bölümde önemli olacak bir soru: n'nin bir boşluk *olup olmadığı* değil, *hangi* boşluklardan yapıldığı. Cevap n'nin **radikali**, n'yi bölen farklı asalların çarpımı:
+
+$$\operatorname{rad}(n) = \prod_{p \mid n} p, \qquad \operatorname{rad}(72) = \operatorname{rad}(2^3 \cdot 3^2) = 6.$$
+
+Radikal üsleri unutur. n'nin boşlukların "gördüğü" kısmıdır, ve abc sanısı c'yi rad(abc) ile karşılaştırır. Burada ona ortalamada bakıyoruz.
+
+**Ortalama radikal.** rad çarpımsal olduğu ve rad(p^k) = p olduğu için, Dirichlet serisinin ζ(s − 1) ile karşılaştırılabilen bir Euler çarpımı var:
+
+$$\sum_{n \ge 1} \frac{\operatorname{rad}(n)}{n^{s}} = \prod_p \Big(1 + \frac{p^{1-s}}{1 - p^{-s}}\Big) = \zeta(s-1)\,G(s).$$
+
+G(s) çarpanı Re s > 3/2 için yakınsar, ve s = 2'de Euler çarpanları 1 − 1/(p(p + 1)) olur. ζ(s − 1)'in s = 2'deki kutbu o zaman şunu verir:
+
+$$\sum_{n \le x} \operatorname{rad}(n) \sim \frac{C}{2}\,x^2, \qquad C = \prod_p \Big(1 - \frac{1}{p(p+1)}\Big) \approx 0{,}704442.$$
+
+Sayısal olarak x = 10⁷'de göreli hata 5·10⁻⁶. Bu türetmeyi aynı sabitle bir çevrimiçi notta bulduk, hakemli bir kaynakta bulamadık; standart yöntemle elde ediliyor [örneğin Tenenbaum 2015, Bölüm II.1].
+
+**Sıfırlar yarı yükseklikte geri geliyor.** G'deki bir sonraki çarpan 1/ζ(2s − 2). G(s) = H(s)/ζ(2s − 2) yazınca, H(s) daha sola kadar yakınsadığı için, G'nin kutupları 2s − 2 = ρ olan yerlerde, yani s = 1 + ρ/2'de. Riemann hipotezi altında bunlar s = 5/4 + iγ/2, ve 3. bölümdeki açık formülle aynı akıl yürütme, şu hata teriminin
+
+$$E(x) = \sum_{n \le x} \operatorname{rad}(n) - \frac{C}{2}x^2$$
+
+x^{5/4} cos((γ/2) log x − φ) dalgaları taşıdığını öngörüyor. Bu, bilinen bir mekanizmanın radikal karşılığı: karesiz sayılarda üreteç fonksiyonu ζ(s)/ζ(2s), ve sayma fonksiyonları ζ(2s)'nin sıfırlarını aynı biçimde taşıyor [örneğin Gorodetsky–Matomäki–Radziwiłł–Rodgers 2021].
+
+**Ölçüm.** Şekil 3, E(x)/x^{5/4}'ün u = log x'teki spektrumunu gösteriyor; 10³ ≤ x ≤ 10⁸, çarpım tablosu eleğinden tam olarak hesaplandı. En büyük beş tepesi 7,060, 10,505, 12,483, 16,474 ve 18,793'te; γ₁/2, γ₂/2, γ₃/2, γ₅/2 ve γ₆/2'ye 0,022 içinde. Alttaki panel kontrol: rad(n)/n oranları rastgele karıştırıldıktan sonra aynı hesap. Bu, ortalamayı ve x² büyümesini koruyor, aritmetiği siliyor. Böyle 200 kopyanın hiçbirinde en büyük beş tepeden üçten fazlası bir γ_k/2'nin yakınında değildi; radikal toplamında beşi de yakınında. Bu sınama, 10⁸ penceresi ve kopyalar hesaplanmadan önce önkayda alındı (depodaki KS-14c deneyi).
+
+![Şekil 3](../fig/figure3-tr.png)
+
+*Şekil 3.* Üstte: E(x) = Σ_{n≤x} rad(n) − Cx²/2 olmak üzere E(x)/x^{5/4}'ün Fourier dönüşümünün göreli genliği, 10³ ≤ x ≤ 10⁸; kesikli çizgiler γ₁/2, …, γ₆/2'de. Altta: rad(n)/n karıştırılmış üç kopya, 10³ ≤ x ≤ 10⁷. `paper/fig/sekil3_radikal_spektrum.py` ile üretildi.
+
+**Ne söylüyor, ne söylemiyor.** Radikaller, ortalamada, asalların spektrumunu yarı frekanslarda taşıyor. Bölümü buraya koymamızın nedeni bu: abc'nin konusu olan nicelik aynı tabloda ve aynı sıfırlar üzerinden görünüyor. Ama bir ortalama tek tek sayılar hakkında hiçbir şey söylemez. E(x)'in spektrumu, belirli bir c'nin rad(abc)'den çok büyük olup olmadığını söyleyemez; abc'nin bütün içeriği ise bu. Ölçümün iki sınırını da belirtmek gerekiyor. Sıfır kopyaları sinyalden daha çok dalgalanıyor (x^{5/4} yerine x^{3/2} gibi); yani kontrol, aritmetiksiz dalgalanmaların γ/2 ile hizalanmadığını gösteriyor, aynı büyüklükteki her alternatifin başarısız olacağını değil. Ve γ₄/2 ≈ 15,21 en büyük beş tepe arasında değil; Şekil 3, onun da orada olduğunu gösteriyor: altıncı tepe, birincinin yaklaşık dörtte biri yüksekliğinde. Genliğinin neden küçük olduğunu incelemedik.
+
+**4. bölümü yeniden üretmek.** `code/tohum14c_radikal_spektrum_kontrol.py`; önkayıtlı protokolü ve sonuçları `audit/ks14c-*` altında. Kontrolü bir tasarım hatası yüzünden işlemeyen ilk koşu (depoda kayıtlı) `code/tohum14a_radikal_toplam_spektrum.py`.
+
+---
+
+## 5–7. Yazılacak
 
 ## Yöntem üzerine bir not (taslak)
 
