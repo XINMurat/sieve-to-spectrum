@@ -1,6 +1,6 @@
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–5. bölümler yazıldı.*
+*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–6. bölümler yazıldı.*
 
 ## Özet (taslak)
 
@@ -228,7 +228,47 @@ ve bu, birinci mertebede yalnızca i + j'ye bağlı. Yani tamsayıya yakın tabl
 
 ---
 
-## 6–7. Yazılacak
+## 6. Liflerin buluştuğu yer
+
+Şimdiye kadarki sorular lif ailelerinden yalnızca birini sordu. abc sanısı ikisini birden soruyor. a + b = c olan, aralarında asal üç pozitif tamsayı alın. O zaman (a, b), A_c toplama lifinin bir hücresi; a, b ve c'nin her birinin de kendi çarpma yapısı var, radikaliyle özetlenmiş. Sanı, iki tür yapının birden uç olamayacağını söylüyor: c, rad(abc)'yi ancak nadiren aşabilir, ve hiçbir zaman çok aşamaz.
+
+**Kalite.** Şunu yazın:
+
+$$q(a, b, c) = \frac{\log c}{\log \operatorname{rad}(abc)}.$$
+
+abc sanısı [Masser 1985; Oesterlé 1988], her ε > 0 için aralarında asal üçlülerden yalnızca sonlu tanesinin q > 1 + ε olduğunu söyler. Bilinen en yüksek kalite, q ≈ 1,6299, 2 + 3¹⁰·109 = 23⁵ üçlüsüne ait (Reyssat buldu). Deponun çarpım tablosu eleğiyle c ≤ 10⁴ olan 15.198.742 aralarında asal üçlünün hepsi incelendi: 121'inde q > 1, yani payları 8·10⁻⁶; en büyüğü q ≈ 1,568, 1 + 2·3⁷ = 5⁴·7 için. Yüksek kaliteli üçlüler kuvvetlerden yapılmış: bunlarda a, b, c'den en az ikisi çoğunlukla tekrarlanan asallardan oluşuyor. (Bu ifadenin önkayıtlı nicel bir biçimi, a = 1 olan üçlüler yüzünden %90 eşiğine karşı 22'de 19 ile kıl payı çürüdü; depo çürütmeyi saklıyor.)
+
+**Polinom durumu bir teorem.** Tamsayıların yerine bir cisim üzerindeki polinomları koyun. Mason–Stothers teoremi [Stothers 1981; Mason 1984] şunu söyler: a, b, c aralarında asal ve hepsinin türevi sıfır değilken a + b = c ise
+
+$$\max(\deg a, \deg b, \deg c) \le \deg \operatorname{rad}(abc) - 1.$$
+
+Kalite dilinde, istisnasız ve ε'suz her zaman q < 1. İspat birkaç satır [Snyder 2000]. W = a′b − ab′ koyun. c′ = a′ + b′ olduğu için aynı W, a′c − ac′'ye ve b′c − bc′'ye de eşit. Bir π^k asal kuvveti a'yı bölüyorsa, π^{k−1} hem a'yı hem a′'yü, dolayısıyla W'yu böler; aynısı b için, ve W'nun ikinci biçimi üzerinden c için de geçerli. Yani abc / rad(abc) "kuvvetli kısmı" W'yu böler, ve dereceleri karşılaştırmak sınırı verir. Türevin iki özelliği kullanılıyor: onu çarpma liflerini görür kılan **Leibniz kuralı**, ve tek bir W'nun a, b ve c'nin üçüne birden hizmet etmesini sağlayan **toplamsallık**.
+
+Şekil 5 farkı gösteriyor. 𝔽₂[t]'de, bütün dereceler 10'a kadar, türevi sıfır olmayan her aralarında asal üçlüde q < 1; en büyüğü 10/11. Teorem yalnızca kendi izin verdiği yerde bozuluyor: türevi karakteristik 2'de sıfır olan kare üçlülerinde. ℤ'de aynı niceliğin 1'in ötesine uzanan uzun bir kuyruğu var.
+
+![Şekil 5](../fig/figure5-tr.png)
+
+*Şekil 5.* Kalitenin dağılımı. Solda: c ≤ 10⁴ olan bütün aralarında asal a + b = c üçlüleri; kırmızı, q > 1 olan 121 üçlü. Sağda: 𝔽₂[t]'de derecesi en fazla 10 olan bütün aralarında asal a + b = c üçlüleri; mavi, türevi sıfır olmayanlar, hepsi 1'in altında; kırmızı, q = 4'e kadar çıkan kare üçlüleri. `paper/fig/sekil5_kalite.py` ile üretildi.
+
+**Tablonun türev olarak sunduğu.** ℤ'de Leibniz kuralına uyan dönüşüm sıkıntısı yok. Her asala bir sayı olmak üzere c_p'lerin herhangi bir seçimi bir tane veriyor:
+
+$$D(n) = n \sum_p v_p(n)\, c_p, \qquad D(mn) = D(m)\,n + m\,D(n).$$
+
+1\. bölümün logaritmik koordinatlarında bu çok basit: D(n)/n, (v_p(n)) üs vektörünün, yani n'nin çarpma lifleri arasındaki konumunun doğrusal bir fonksiyonu. c_p = 1/p ile bu aritmetik türev, n′ = n Σ v_p(n)/p [Barbeau 1961; Ufnarovski–Åhlander 2003]. Hiçbirinde olmayan şey toplamsallık: ℤ'de Leibniz kuralına uyan tek toplamsal dönüşüm sıfır, çünkü toplamsallık D(n) = n·D(1) = 0'ı zorluyor. Yani ispatın c′ = a′ + b′'yü kullanan adımı kırılıyor, ve ölçülebilir bir miktarla kırılıyor. Δ = c′ − a′ − b′ yazın. O zaman
+
+$$(a′b − ab′) − (a′c − ac′) = a\,\Delta,$$
+
+ve c'nin kuvvetli kısmı ikinci Wronskian'ı bölüyor, ama genelde birinciyi bölmüyor. Depodaki deneyde c ≤ 10⁴ olan üçlülerin %99,993'ünde Δ ≠ 0, ve c'nin kuvvetli kısmının birinci Wronskian tarafından yakalanan payının ortancası 0 (𝔽₂[t]'de, pozitif kontrol olarak, aynı ölçüm 24.124 üçlünün hepsinde 1 veriyor). Kusur tam olarak yüksek kaliteli üçlülerde yoğunlaşıyor. Kalitesi 1,568 olan 1 + 4374 = 4375'te, c = 5⁴·7'nin 5³ çarpanı Wronskian'a hiç girmiyor.
+
+**Pasten'in türevleri.** Sabit bir türev işe yaramaz, ama her üçlü için ayrı seçilebilir. Pasten [Pasten 2022], c_p'lerin üçlüye bağlı olmasına ve değerlerini sabit sonlu bir kümeden almasına izin veriyor, toplamsallığı da yalnızca o üçlü için istiyor: değerler üzerinde tek bir doğrusal koşul. Böyle türevler Siegel lemmasıyla var, ve Pasten bunların büyüklüğüne c cinsinden bir sınırın abc'ye denk olduğunu gösteriyor: onun ifadesiyle bir "küçük türevler sanısı" abc'yi gerektiriyor ve tersi de doğru. Laniewski ve Müller [Laniewski–Müller 2026], beş yüksek kaliteli üçlü için en küçük böyle türevi kaba kuvvetle hesapladı (Reyssat üçlüsü için büyüklüğü 601), ve a, b ya da c'nin türevinin her zaman c/rad(abc)'yi aştığını, dolayısıyla eşitsizliğin ek bir tahmin olmadan kaliteyi sınırlamadığını gösterdi. Beş değerin beşini de yeniden ürettik (depoda `code/pasten_turev.py`). Deponun aritmetik türev için toplamsallık kusuru ölçümü, Pasten'in sorusunun sabit türevli, saf bir hali çıktı; literatür oradaki yenilik iddiamızı düzeltti.
+
+**Bu, iki lifi nerede bırakıyor.** Polinomlardaki ispat, iki life birden saygı gösteren tek bir nesne kullanıyor, türevi: Leibniz üzerinden çarpımsal, tanım gereği toplamsal. ℤ'de her aday çarpma liflerine saygı gösteriyor, ve eksik toplamsallığın bedeli tam olarak aΔ terimi. Bu, 2. bölümdeki temanın, indirgenemezlerin asal olduğunun ispatının çıkarmaya ihtiyaç duyduğu yerdeki temanın, en keskin biçimi. abc sanısı, böyle bir türevi olmayan tamsayıların yine de varmış gibi davranıp davranmadığını soruyor.
+
+**6. bölümü yeniden üretmek.** ℤ'de kalite: `code/tohum13_abc_kalite.py` (KS-13); 𝔽₂[t] ve 𝔽₃[t]'de Mason–Stothers: `code/tohum14b_mason_stothers.py` (KS-14b); toplamsallık kusuru ve yakalama oranı: `code/tohum15_tablo_turevi.py` (KS-15); Pasten türevleri: `code/pasten_turev.py`. Her deneyin önkayıtlı protokolü `audit/` altında.
+
+---
+
+## 7. Yazılacak
 
 ## Yöntem üzerine bir not (taslak)
 

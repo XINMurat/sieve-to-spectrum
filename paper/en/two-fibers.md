@@ -1,6 +1,6 @@
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11. Skeleton with Sections 1–5 written. Target: American Mathematical Monthly / arXiv math.HO.*
+*Draft, 2026-12-11. Skeleton with Sections 1–6 written. Target: American Mathematical Monthly / arXiv math.HO.*
 
 **Author:** [name, affiliation]
 
@@ -224,7 +224,47 @@ which at first order depends only on i + j. So the near-integer table, viewed th
 
 ---
 
-## 6–7. To be written
+## 6. Where the fibers meet
+
+The questions so far asked about one family of fibers at a time. The abc conjecture asks about both at once. Take three coprime positive integers with a + b = c. Then (a, b) is a cell of the additive fiber A_c, and each of a, b, c has its own multiplicative structure, summarized by its radical. The conjecture says that the two kinds of structure cannot both be extreme: c can exceed rad(abc) only rarely, and never by much.
+
+**Quality.** Write
+
+$$q(a, b, c) = \frac{\log c}{\log \operatorname{rad}(abc)}.$$
+
+The abc conjecture [Masser 1985; Oesterlé 1988] states that for every ε > 0 only finitely many coprime triples have q > 1 + ε. The largest known quality, q ≈ 1.6299, belongs to 2 + 3¹⁰·109 = 23⁵ (found by Reyssat). In the multiplication-table sieve of the repository, all 15,198,742 coprime triples with c ≤ 10⁴ were examined: 121 have q > 1, a share of 8·10⁻⁶, and the largest is q ≈ 1.568 for 1 + 2·3⁷ = 5⁴·7. The high-quality triples are built from powers: in them, at least two of a, b, c are mostly made of repeated primes. (A preregistered quantitative form of this statement failed narrowly, 19 of 22 against a threshold of 90 %, because of the triples with a = 1; the repository keeps the refutation.)
+
+**The polynomial case is a theorem.** Replace the integers by polynomials over a field. The Mason–Stothers theorem [Stothers 1981; Mason 1984] says: if a + b = c with a, b, c coprime and not all with zero derivative, then
+
+$$\max(\deg a, \deg b, \deg c) \le \deg \operatorname{rad}(abc) - 1.$$
+
+In the language of quality, q < 1 always, with no exceptions and no ε. The proof is a few lines [Snyder 2000]. Put W = a′b − ab′. Since c′ = a′ + b′, the same W is also a′c − ac′ and b′c − bc′. If a prime power π^k divides a, then π^{k−1} divides both a and a′, hence W; the same holds for b and, through the second form of W, for c. So the "powerful part" abc / rad(abc) divides W, and comparing degrees gives the bound. Two properties of the derivative are used: the **Leibniz rule**, which makes it see the multiplicative fibers, and **additivity**, which lets one W serve all three of a, b and c.
+
+Figure 5 shows the difference. Over 𝔽₂[t], with all degrees up to 10, every coprime triple with nonzero derivative has q < 1; the largest is 10/11. The theorem fails only where it says it may, for triples of squares, whose derivative vanishes in characteristic 2. Over ℤ, the same quantity has a long tail past 1.
+
+![Figure 5](../fig/figure5-en.png)
+
+*Figure 5.* Distribution of quality. Left: all coprime a + b = c with c ≤ 10⁴; red, the 121 triples with q > 1. Right: all coprime a + b = c in 𝔽₂[t] of degree at most 10; blue, triples with nonzero derivative, all below 1; red, triples of squares, which reach q = 4. Produced by `paper/fig/sekil5_kalite.py`.
+
+**What the table offers as a derivative.** Over ℤ there is no shortage of maps with the Leibniz rule. Any choice of numbers c_p, one per prime, gives one:
+
+$$D(n) = n \sum_p v_p(n)\, c_p, \qquad D(mn) = D(m)\,n + m\,D(n).$$
+
+In the logarithmic coordinates of Section 1 this is very simple: D(n)/n is a linear function of the exponent vector (v_p(n)), that is, of the position of n among the multiplicative fibers. With c_p = 1/p it is the arithmetic derivative, n′ = n Σ v_p(n)/p [Barbeau 1961; Ufnarovski–Åhlander 2003]. What none of them has is additivity: over ℤ the only additive map with the Leibniz rule is zero, since additivity forces D(n) = n·D(1) = 0. So the step of the proof that uses c′ = a′ + b′ breaks, and it breaks by a measurable amount. Write Δ = c′ − a′ − b′. Then
+
+$$(a′b − ab′) − (a′c − ac′) = a\,\Delta,$$
+
+and the powerful part of c divides the second Wronskian but in general not the first. In the repository's experiment, Δ ≠ 0 in 99.993 % of the triples with c ≤ 10⁴, and the share of the powerful part of c captured by the first Wronskian has median 0 (in 𝔽₂[t], as a positive control, the same measurement gives 1 in all 24,124 triples). The defect is concentrated exactly in the high-quality triples. In 1 + 4374 = 4375, the triple of quality 1.568, the factor 5³ of c = 5⁴·7 does not enter the Wronskian at all.
+
+**Pasten's derivations.** A fixed derivative cannot work, but one can choose it for each triple. Pasten [Pasten 2022] lets c_p depend on the triple, with values in a fixed finite set, and asks for additivity on that one triple only, a single linear condition on the values. Such derivations exist by Siegel's lemma, and he shows that a bound on their size in terms of c is equivalent to abc: in his formulation, a "small derivatives conjecture" implies abc and conversely. Laniewski and Müller [Laniewski–Müller 2026] computed, by exhaustive search, the smallest such derivation for five high-quality triples (for Reyssat's triple its size is 601) and showed that the derivative of a, b or c always exceeds c/rad(abc), so the inequality does not bound quality without a further estimate. We reproduced all five of their values (`code/pasten_turev.py` in the repository). The repository's own measurement of the additivity defect for the arithmetic derivative turned out to be a naive, fixed-derivative version of Pasten's question; the literature corrected our claim to novelty there.
+
+**Where this leaves the two fibers.** The proof over polynomials uses one object, the derivative, that respects both fibers at once: multiplicative through Leibniz, additive by definition. Over ℤ every candidate respects the multiplicative fibers, and the price of the missing additivity is exactly the term aΔ. This is the sharpest form of the theme of Section 2, where the proof that irreducibles are prime needed subtraction. The abc conjecture asks whether the integers, which have no such derivative, nevertheless behave as if they had one.
+
+**Reproducing Section 6.** Quality over ℤ: `code/tohum13_abc_kalite.py` (KS-13); Mason–Stothers over 𝔽₂[t] and 𝔽₃[t]: `code/tohum14b_mason_stothers.py` (KS-14b); the additivity defect and the capture ratio: `code/tohum15_tablo_turevi.py` (KS-15); Pasten derivations: `code/pasten_turev.py`. Each experiment has its preregistered protocol under `audit/`.
+
+---
+
+## 7. To be written
 
 ## A note on method (draft)
 
@@ -236,17 +276,26 @@ The computations behind this article were preregistered: predictions, thresholds
 - P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.
 - J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
 - X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height (2004), preprint.
+- R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
+- R. C. Mason, *Diophantine Equations over Function Fields*, LMS Lecture Note Series 96, Cambridge University Press, 1984.
+- D. W. Masser, Open problems, in *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
 - G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
 - H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
 - T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
+- J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
+- H. Pasten, [title to be checked], *Canad. Math. Bull.* 65 (2022), 906–923; arXiv:2106.16165.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
+- N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
+- W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., AMS, 2015.
+- V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
 - C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69–83.
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), 41–49.
+- E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
 - O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
 - A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Chapman & Hall/CRC, 2006.
 - K. Ford, The distribution of integers with a divisor in a given interval, *Annals of Math.* 168 (2008), 367–433.
