@@ -1,3 +1,11 @@
+---
+layout: paper
+lang: en
+other: ../tr/iki-lif.html
+title: "Two Fibers of the Multiplication Table"
+description: "A map of classical prime number theory built from one multiplication table."
+---
+
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
 *Draft, 2026-12-11. All seven sections written; references checked against web sources on 2026-12-12. Target: American Mathematical Monthly / arXiv math.HO.*
@@ -6,19 +14,19 @@
 
 ## Abstract (draft)
 
-The multiplication table carries two families of level sets: the *multiplicative fibers* {(i, j) : ij = n} and the *additive fibers* {(i, j) : i + j = s}. We show how a large part of classical prime number theory can be organized as questions about these two fibers: the primes are the gaps of the multiplicative fibers; counting those fibers leads to the divisor function, the Erdős multiplication-table problem, Möbius inversion, the Euler product and the zeros of the zeta function; the additive fibers lead to Goldbach and the Hardy–Littlewood singular series; and the hard problems sit where the two fibers meet, from the abc conjecture to Mason–Stothers and Pasten's arithmetic derivatives. **No result in this article is new.** What we offer is a single object from which these results can be derived, with short computations that the reader can run.
+The multiplication table carries two families of level sets: the *multiplicative fibers* {(i, j) : ij = n} and the *additive fibers* {(i, j) : i + j = s}. We show how a large part of classical prime number theory can be organized as questions about these two fibers. The primes are the gaps of the multiplicative fibers; counting those fibers leads to the divisor function, the Erdős multiplication-table problem, Möbius inversion, the Euler product and the zeros of the zeta function, which reappear at half height in the average of the radical. The additive fibers lead to Goldbach and the Hardy–Littlewood singular series. The hard problems sit where the two fibers meet: the abc conjecture, its polynomial analogue Mason–Stothers, and Pasten's arithmetic derivatives. We end with the reason the proofs exist only over function fields: there the multiplication table is a surface, and over ℤ it is not. **No result in this article is new.** What we offer is a single object from which these results can be derived, with short computations that the reader can run.
 
 ## Plan of the paper
 
 | § | Title | Main classical results | Figure | Repository source |
 |---|---|---|---|---|
-| 1 | The table and its two fibers | d(n), primes as gaps, squares on the diagonal, the hyperbola ij = N, Erdős–Ford | Fig. 1: table with gaps and fibers | 01 §1 |
+| 1 | The table and its two fibers | d(n), primes as gaps, squares on the diagonal, the hyperbola ij = N and Dirichlet's divisor problem, logarithms, Erdős–Ford | Figs. 1, 1b: the table in two coordinates | 01 §1, §4 |
 | 2 | Multiplicative fibers, elementary | Sundaram's sieve; only the ratio a/d matters; irreducible ≠ prime (Hilbert monoid) | — | 01 §2 and addendum |
-| 3 | Multiplicative fibers, analytic | Dirichlet divisor problem; Möbius inversion; Euler product; zeros of ζ in the spectrum of π(x) − li(x) | Fig. 2: spectrum with γ_k | 01 §4–7 |
+| 3 | Multiplicative fibers, analytic | Möbius inversion; Euler product; the explicit formula; zeros of ζ in the spectrum of ψ(x) − x | Fig. 2: spectrum with γ_k | 01 §5–7 |
 | 4 | The radical | Σ rad(n) ~ C x²/2; error term carries γ/2 | Fig. 3: spectrum with γ_k/2 and null copies | 22 (KS-14a/c) |
-| 5 | Additive fibers | Goldbach fiber; spectrum and moiré bands carry nothing beyond Hardy–Littlewood | Fig. 4: moiré bands as r → 1 | 04, 24 |
-| 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽_p[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽_p[t] | 21–23 |
-| 7 | Why: the missing dimension | Weil and C × C; 𝔽₁ and blueprints; the sum–product phenomenon | — | 01 §8–9, 09 |
+| 5 | Additive fibers | Goldbach fiber; Hardy–Littlewood; no zeros in the pointwise remainder (Fujii's average does carry them); moiré bands; Erdős–Szemerédi | Fig. 4: comet, comet / HL, moiré bands | 04, 24 |
+| 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
+| 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -27,7 +35,7 @@ Every section follows one pattern: **a question asked on the table → the known
 
 ## 1. The table and its two fibers
 
-Write the positive integers along the top and down the side of a square, and fill cell (i, j) with the product ij. Every schoolchild has seen this table. It is less often noticed that it carries, at once, both operations of arithmetic: each cell has a *value* ij, and each cell lies on an *anti-diagonal* i + j. We call the set of cells with a given value a **multiplicative fiber**, and the set of cells on a given anti-diagonal an **additive fiber**:
+Write the positive integers along the top and down the side of a square, and fill cell (i, j) with the product ij. Every schoolchild has seen this table (Figure 1). It is less often noticed that it carries, at once, both operations of arithmetic: each cell has a *value* ij, and each cell lies on an *anti-diagonal* i + j. We call the set of cells with a given value a **multiplicative fiber**, and the set of cells on a given anti-diagonal an **additive fiber**:
 
 $$M_n = \{(i,j) : ij = n\}, \qquad A_s = \{(i,j) : i + j = s\}.$$
 
@@ -41,21 +49,25 @@ This is, of course, only the definition of a prime in another language, and comp
 
 **Squares sit on the diagonal.** The table is symmetric: cells (i, j) and (j, i) carry the same value. So divisors of n pair off into two cells, except for a divisor i with i² = n, whose cell lies on the diagonal and pairs with itself. Hence d(n) is odd exactly when n is a perfect square, which is read directly off the picture.
 
+![Figure 1](../fig/figure1-en.png)
+
+*Figure 1.* The table with the first row and column removed (rows and columns 2…16). Red: the four cells of the fiber M₁₂. Blue: the cells of the anti-diagonal A₁₄. Green: the hyperbola ij = 30; the cells inside it hold every value up to 30. Bottom strip: the numbers 2…30, with the primes in orange; none of them is a cell value. Produced by `paper/fig/sekil1_tablo.py`.
+
 **The hyperbola.** Fix N and look at which cells hold a value at most N. They are the cells with ij ≤ N, and the boundary between them and the larger values is the hyperbola ij = N. Every number up to N appears below it, and every value above it is too large to matter. Counting the cells below the hyperbola counts every multiplicative fiber M_n with n ≤ N at once:
 
 $$\sum_{n \le N} d(n) = \#\{(i,j) : ij \le N\} = \sum_{i \le N} \Big\lfloor \frac{N}{i} \Big\rfloor.$$
 
 The hyperbola is symmetric about the diagonal and meets it at i = j = √N. So the region below it is two copies of the strip i ≤ √N, overlapping in a √N × √N square:
 
-$$\sum_{n \le N} d(n) = 2\sum_{i \le \sqrt N} \Big\lfloor \frac{N}{i} \Big\rfloor - \lfloor \sqrt N \rfloor^2 = N \log N + (2\gamma - 1)N + O(\sqrt N).$$
+$$\sum_{n \le N} d(n) = 2\sum_{i \le \sqrt N} \Big\lfloor \frac{N}{i} \Big\rfloor - \lfloor \sqrt N \rfloor^2 = N \log N + (2\gamma_E - 1)N + O(\sqrt N).$$
 
-This is Dirichlet's hyperbola method [Dirichlet 1849], and the size of the error term (Dirichlet's √N, improved since but still not known to be N^{1/4+ε}) is the Dirichlet divisor problem. The same square explains a fact every reader knows from the sieve: to find the gaps up to N it is enough to cross out rows i ≤ √N, because every cell below the hyperbola with i, j ≥ 2 has its smaller coordinate at most √N. Section 3 starts from this count.
+Here γ_E ≈ 0.5772 is Euler's constant. This is Dirichlet's hyperbola method [Dirichlet 1849], and the size of the error term (Dirichlet's √N, improved since but still not known to be N^{1/4+ε}) is the Dirichlet divisor problem. The same square explains a fact every reader knows from the sieve: to find the gaps up to N it is enough to cross out rows i ≤ √N, because every cell below the hyperbola with i, j ≥ 2 has its smaller coordinate at most √N. Section 3 starts from this count.
 
-**Logarithms: one fiber turned into the other.** Label the rows and columns not by i and j but by u = log i and v = log j. Then ij = n becomes u + v = log n: every multiplicative fiber becomes an additive fiber, and the hyperbola ij = N becomes the straight line u + v = log N. The multiplication table has become an addition table. This is the idea behind logarithm tables and the slide rule, and it is the reason the analytic sections below work in the variable u = log x.
+**Logarithms: one fiber turned into the other.** Place the columns not at j but at u = log j, and the rows not at i but at v = log i (Figure 1b). Then ij = n becomes u + v = log n: every multiplicative fiber becomes an additive fiber, and the hyperbola ij = N becomes the straight line u + v = log N. The multiplication table has become an addition table. This is the idea behind logarithm tables and the slide rule, and it is the reason the analytic sections below work in the variable u = log x.
 
 It would seem that the two fibers are the same thing seen in two coordinate systems. They are not, and the reason is the thread of the whole paper. In the new coordinates the rows sit at log 1, log 2, log 3, …, which are not equally spaced: the gaps log(n + 1) − log n shrink like 1/n. The irregularity of the multiplicative fibers has not gone away; it has moved into the positions of the rows. The integers are evenly spaced for addition, and their logarithms are not; no change of coordinates makes one set of points evenly spaced for both operations at once. So one may straighten either the additive fibers or the multiplicative ones, but not both. Every question in which both operations appear together, Goldbach and abc above all, sits exactly in this mismatch.
 
-The mismatch is also where the zeros of the zeta function come from. A function of the positions log n is studied by its Fourier transform in u, and the Fourier transform of the points log n is the sum of n^{−it}, that is, ζ evaluated on a vertical line. Sections 3 and 4 measure spectra in u = log x for this reason.
+The mismatch is also where the zeros of the zeta function enter. Functions of the positions log n are naturally studied by Fourier analysis in the variable u, and Dirichlet series such as Σ Λ(n) n^{−s} = −ζ′(s)/ζ(s) are exactly such transforms. Sections 3 and 4 measure spectra in u = log x for this reason.
 
 ![Figure 1b](../fig/figure1b-en.png)
 
@@ -65,20 +77,16 @@ The mismatch is also where the zeros of the zeta function come from. A function 
 
 $$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{\delta}(\log\log N)^{3/2}}, \qquad \delta = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0.086.$$
 
-So almost every value in the table is repeated: the multiplicative fibers are not only irregular but heavily concentrated. Behind Ford's exponent is the Erdős–Kac picture of how many prime factors a typical integer has; we will meet the same theme in Section 3.
+So almost every value in the table is repeated: the multiplicative fibers are not only irregular but heavily concentrated. Behind Ford's exponent is the Erdős–Kac picture of how many prime factors a typical integer has.
 
 **Two questions.** The rest of the paper asks two kinds of questions of the table.
 
-- *Along the multiplicative fibers:* how are the gaps (the primes) distributed, and how large are the fibers on average? This leads, through Möbius inversion and the Euler product, to the zeros of the zeta function (Sections 2–4).
+- *Along the multiplicative fibers:* how are the gaps (the primes) distributed, and how large are the fibers on average? This leads, through Möbius inversion and the Euler product, to the zeros of the zeta function (Sections 3–4).
 - *Along the additive fibers:* how do the gaps meet a given anti-diagonal? The number of cells of A_s with both coordinates prime is the Goldbach count of s (Section 5).
 
 The deepest open problems sit where the two kinds of question meet: how the multiplicative structure of a, b and c = a + b can look when a and b lie on one additive fiber. That is the abc conjecture, and it is the subject of Section 6.
 
 **Reproducing Section 1.** The prime-gap statement and the diagonal statement can be checked in a few lines; see `code/s01_carpim_tablosu_asallik.py` in the accompanying repository.
-
-![Figure 1](../fig/figure1-en.png)
-
-*Figure 1.* The table with the first row and column removed (rows and columns 2…16). Red: the four cells of the fiber M₁₂. Blue: the cells of the anti-diagonal A₁₄. Green: the hyperbola ij = 30; the cells inside it hold every value up to 30. Bottom strip: the numbers 2…30, with the primes in orange; none of them is a cell value. Produced by `paper/fig/sekil1_tablo.py`.
 
 ---
 
@@ -90,7 +98,7 @@ The first question one can ask of the multiplicative fibers is what happens when
 
 $$(a + ud)(a + vd) = a + md \iff m = \frac{a(a-1)}{d} + a(u+v) + duv,$$
 
-so the table closes on itself exactly when **d divides a(a − 1)**, and then the composite terms are those with index m + 1 for some u, v ≥ 0 (with the first row and column removed, as in Section 1). For a = 1, d = 2, the progression is the odd numbers and the condition reads m = u + v + 2uv. Throwing away every index of this form leaves exactly the indices of the odd primes. This is the sieve of Sundaram [Aiyar 1934]. The general formula is a closed-form version of the well-known extension of Sundaram's construction to other moduli.
+so the table closes on itself exactly when **d divides a(a − 1)**, and then the composite terms are the products of two terms other than the first (when a = 1 the first term is the unit, and is removed as in Section 1), that is, the terms with index m + 1 for some u, v ≥ 1. For a = 1, d = 2, the progression is the odd numbers and the condition reads m = u + v + 2uv. Throwing away every index of this form leaves exactly the indices of the odd primes. This is the sieve of Sundaram [Aiyar 1934]. The general formula is a closed-form version of the well-known extension of Sundaram's construction to other moduli.
 
 **Only the ratio matters.** Now let the step d be any real number, say 0.001, and measure products in units of d, that is, use x ⋆ y = xy/d. Every term can be written d·(r + n − 1) with r = a/d, and d cancels:
 
@@ -106,7 +114,7 @@ with all four factors gaps of the table. This is the phenomenon of Hilbert's mon
 
 The word "prime" has quietly split in two. An element is **irreducible** if it is not a product of two other elements: this is the gap of the table, and every such table has gaps. It is **prime** if whenever it divides a product it divides one of the factors: this is what makes factorization unique. In the full table of positive integers the two notions coincide, and the standard proof of that fact is Euclid's lemma, which runs through the Euclidean algorithm, that is, through **subtraction**. In the table starting at 10, subtraction leaves the set and the proof has nowhere to run.
 
-This is the first appearance of the theme of the whole paper. The multiplicative fibers on their own determine *where* the gaps are. That the gaps behave as primes, with unique factorization, already needs the additive structure of the integers. Section 6 will meet the same dependence in a much sharper form.
+This is a first concrete instance of the theme of the whole paper. The multiplicative fibers on their own determine *where* the gaps are. That the gaps behave as primes, with unique factorization, already needs the additive structure of the integers. Section 6 will meet the same dependence in a much sharper form.
 
 **Reproducing Section 2.** The closure condition and the composite-index formula are checked against brute force for eight pairs (a, d) in `code/s02_aritmetik_dizi_genelleme.py`. The real-step and shifted-table statements are worked out with exact fractions in the addendum to §2 of article 01 in the repository.
 
@@ -116,7 +124,7 @@ This is the first appearance of the theme of the whole paper. The multiplicative
 
 Section 1 counted the multiplicative fibers *with multiplicity*: the cells under the hyperbola. That count is smooth and well understood. The primes, however, are the fibers with exactly two cells, and the question of this section is how to read them out of counts of this kind. The answer is classical and runs from Möbius to Riemann. Seen from the table it has a simple shape: a sum of fiber sizes cannot see the primes, a signed combination of fibers can, and the signed combination leads to the zeros of the zeta function.
 
-**Sums do not see fibers.** A natural first attempt is to subtract one easily computed sum from another and hope that the primes are what remains. It cannot work, and the reason is a matter of orders of growth. Sums over the table, such as Σ_{n≤N} n·d(n) ~ ½N² log N, or polynomials in N, grow like N^a (log N)^b with b ≥ 0. The sum of the primes up to N grows like N²/(2 log N): it carries a factor 1/log N that none of the inputs carries, and no linear combination of them can create it. The size of each fiber is visible in a sum; *which* fibers have exactly two cells is not.
+**Sums do not see fibers.** The following is a heuristic about orders of growth, not a theorem. A natural first attempt is to subtract one easily computed sum from another and hope that the primes are what remains. It cannot work, and the reason is a matter of orders of growth. Sums over the table, such as Σ_{n≤N} n·d(n) ~ ½N² log N, or polynomials in N, grow like N^a (log N)^b with b ≥ 0. The sum of the primes up to N grows like N²/(2 log N): it carries a factor 1/log N that none of the inputs carries, and no linear combination of them can create it. The size of each fiber is visible in a sum; *which* fibers have exactly two cells is not.
 
 **Signed combinations do: Möbius inversion.** The operation that turns "count with multiplicity" into "count once" is Möbius inversion. On the divisors of n it is the identity
 
@@ -142,7 +150,7 @@ This formula goes back to Glaisher [Glaisher 1891]. In the language of the table
 
 $$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right),$$
 
-the sum running over the nontrivial zeros ρ = β + iγ of ζ. Each zero contributes a wave 2x^β cos(γ log x − φ)/|ρ|. In the variable u = log x of Section 1 this is a sum of cosines with frequencies γ. So the irregularity of the primes is, exactly, a superposition of waves whose frequencies are the heights of the zeta zeros.
+the sum running over the nontrivial zeros ρ = β + iγ of ζ. Each pair of zeros ρ, ρ̄ contributes a wave 2x^β cos(γ log x − φ)/|ρ|. In the variable u = log x of Section 1 this is a sum of cosines with frequencies γ. So the irregularity of the primes is, exactly, a superposition of waves whose frequencies are the heights of the zeta zeros.
 
 **Reading the zeros off the table.** The formula can be run backwards. Compute ψ(x) from a sieve up to 10⁷, subtract x, divide by √x, and take the Fourier transform in u = log x. Figure 2 shows the result: the spectrum has peaks at the first ten zeros γ₁ = 14.13, …, γ₁₀ = 49.77, with no complex analysis used anywhere. That a computation starting from a multiplication table carries the zeros of ζ is not a discovery; it is the explicit formula made visible. It is, however, the clearest picture we know of the claim in the title of this paper: the spectrum is already in the table.
 
@@ -150,9 +158,9 @@ the sum running over the nontrivial zeros ρ = β + iγ of ζ. Each zero contrib
 
 *Figure 2.* Top: (ψ(x) − x)/√x for 100 ≤ x ≤ 10⁷, plotted against u = log x. Bottom: the amplitude of its Fourier transform in u; dashed lines are the first ten zeros of ζ. Produced by `paper/fig/sekil2_psi_spektrum.py`.
 
-**What the picture does not show.** The Riemann hypothesis says β = ½ for every zero. The spectrum is blind to this. Dividing the same data by x^θ instead of √x, for any θ between 0.3 and 0.99, moves none of the peaks by more than a few hundredths: a Fourier transform in u reads frequencies, not the exponent of the amplitude. Worse, dividing by √x already *assumes* β = ½. A finite computation can show that the zeros are there and where they are on the vertical axis; it cannot show on which vertical line they sit, because that is a statement about cancellation in ψ(x) − x for all x, and a finite range is consistent with a zero off the line appearing much later. The first 10¹³ zeros have been checked numerically [Gourdon 2004], and this proves nothing about the rest.
+**What the picture does not show.** The Riemann hypothesis says β = ½ for every zero. The spectrum is blind to this. Dividing the same data by x^θ instead of √x, for any θ between 0.3 and 0.99, moves none of the peaks by more than a few hundredths: a Fourier transform in u reads frequencies, not the exponent of the amplitude. Worse, dividing by √x already *assumes* β = ½. A finite computation can show that the zeros are there and where they are on the vertical axis; it cannot show on which vertical line they sit, because that is a statement about cancellation in ψ(x) − x for all x, and a finite range is consistent with a zero off the line appearing much later. The first 10¹³ zeros have been checked numerically [Gourdon 2004], and this proves nothing about the rest. Over finite fields, by contrast, the analogue of the Riemann hypothesis is a theorem, and its proof comes from geometry rather than measurement [Weil 1948]; Section 7 returns to it.
 
-**Reproducing Section 3.** The identities Λ = μ ∗ log and the Möbius formula for P(s) are checked numerically (to 10⁻¹⁵) in `code/s06_mobius_tersi.py` and `code/s06_asal_zeta.py`; the spectrum, with six of the first six zeros recovered to within 0.05, in `code/s07_zeta_sifir_spektrum.py`; the blindness to β in `code/s07_theta_korlugu.py`.
+**Reproducing Section 3.** The identities Λ = μ ∗ log and the Möbius formula for P(s) are checked numerically (to 10⁻¹⁵) in `code/s06_mobius_tersi.py` and `code/s06_asal_zeta.py`; the spectrum in `code/s07_zeta_sifir_spektrum.py` (which reports the first six zeros to within 0.05) and in `paper/fig/sekil2_psi_spektrum.py` (Figure 2, ten zeros); the blindness to β in `code/s07_theta_korlugu.py`.
 
 ---
 
@@ -180,7 +188,7 @@ $$E(x) = \sum_{n \le x} \operatorname{rad}(n) - \frac{C}{2}x^2$$
 
 carries waves x^{5/4} cos((γ/2) log x − φ). This is the radical counterpart of a known mechanism: for squarefree numbers the generating function is ζ(s)/ζ(2s), and their counting function carries the zeros of ζ(2s) in the same way [see e.g. Gorodetsky–Matomäki–Radziwiłł–Rodgers 2021].
 
-**Measurement.** Figure 3 shows the spectrum of E(x)/x^{5/4} in u = log x, for 10³ ≤ x ≤ 10⁸, computed exactly from the multiplication-table sieve. Its five largest peaks fall at 7.060, 10.505, 12.483, 16.474 and 18.793, within 0.022 of γ₁/2, γ₂/2, γ₃/2, γ₅/2 and γ₆/2. The lower panel is the control: the same computation after shuffling the ratios rad(n)/n at random, which keeps the mean and the x² growth and destroys the arithmetic. Among 200 such copies, none had more than three of its five largest peaks near a γ_k/2; the radical sum has five. This test was preregistered before the 10⁸ window and the copies were computed (experiment KS-14c in the repository).
+**Measurement.** Figure 3 shows the spectrum of E(x)/x^{5/4} in u = log x, for 10³ ≤ x ≤ 10⁸, computed exactly from the multiplication-table sieve. Its five largest peaks fall at 7.060, 10.505, 12.483, 16.474 and 18.793, within 0.022 of γ₁/2, γ₂/2, γ₃/2, γ₅/2 and γ₆/2. The lower panel is the control: the same computation, on the shorter range x ≤ 10⁷ for cost, after shuffling the ratios rad(n)/n at random, which keeps the mean and the x² growth and destroys the arithmetic. Among 200 such copies, none had more than three of its five largest peaks near a γ_k/2; the radical sum has five. This test was preregistered before the 10⁸ window and the copies were computed (experiment KS-14c in the repository).
 
 ![Figure 3](../fig/figure3-en.png)
 
@@ -196,29 +204,29 @@ carries waves x^{5/4} cos((γ/2) log x − φ). This is the radical counterpart 
 
 Sections 2–4 stayed on the multiplicative fibers. We now turn to the other family, the anti-diagonals A_s = {(i, j) : i + j = s}, and ask the question of Section 1: how do the gaps meet them? The number of cells of A_s with both coordinates prime is
 
-$$r(s) = \#\{(p, q) : p + q = s,\ p, q \text{ prime}\},$$
+$$G(s) = \#\{(p, p') : p + p' = s,\ p, p' \text{ prime}\},$$
 
-and Goldbach's conjecture is the statement that r(s) > 0 for every even s ≥ 4. It has been checked up to 4·10¹⁸ [Oliveira e Silva–Herzog–Pardi 2014] and is open. This section is mostly about why the methods of Sections 3–4 do not reach it.
+and Goldbach's conjecture is the statement that G(s) > 0 for every even s ≥ 4. It has been checked up to 4·10¹⁸ [Oliveira e Silva–Herzog–Pardi 2014] and is open. This section is mostly about why the methods of Sections 3–4 do not reach it.
 
-**The comet and its explanation.** Plotted against s, r(s) does not form one curve but several bands, the "Goldbach comet" (Figure 4a). Hardy and Littlewood [Hardy–Littlewood 1923] predicted both the size and the bands:
+**The comet and its explanation.** Plotted against s, G(s) does not form one curve but several bands, the "Goldbach comet" (Figure 4a). Hardy and Littlewood [Hardy–Littlewood 1923] predicted both the size and the bands:
 
-$$r(s) \approx 2C_2 \prod_{\substack{p \mid s \\ p > 2}} \frac{p-1}{p-2} \int_2^{s-2} \frac{dt}{\log t \,\log(s-t)}, \qquad C_2 = \prod_{p > 2}\Big(1 - \frac{1}{(p-1)^2}\Big) \approx 0.6602.$$
+$$G(s) \approx 2C_2 \prod_{\substack{p \mid s \\ p > 2}} \frac{p-1}{p-2} \int_2^{s-2} \frac{dt}{\log t \,\log(s-t)}, \qquad C_2 = \prod_{p > 2}\Big(1 - \frac{1}{(p-1)^2}\Big) \approx 0.6602.$$
 
-The product over the odd primes dividing s, the singular series, is what makes the bands: an s divisible by 3 gets a factor 2, one divisible by 3 and 5 a factor 8/3, and so on. Dividing r(s) by this prediction collapses the comet into a single horizontal cloud (Figure 4b). For 1000 < s ≤ 20000 the ratio has median 0.955, and 98 % of the values lie between 0.83 and 1.06; the systematic 4 % shortfall comes from lower-order terms that the formula leaves out. The prediction is a conjecture, unproved for any single s, but numerically it accounts for everything visible in the comet.
+The product over the odd primes dividing s, the singular series, is what makes the bands: an s divisible by 3 gets a factor 2, one divisible by 3 and 5 a factor 8/3, and so on. Dividing G(s) by this prediction collapses the comet into a single horizontal cloud (Figure 4b). For 1000 < s ≤ 20000 the ratio has median 0.955, and 98 % of the values lie between 0.83 and 1.06; we have not examined where the systematic 4 % shortfall comes from (lower-order terms, the counting convention or the integral's limits are all candidates). We write HL(s) for the prediction. The prediction is a conjecture, unproved for any single s, but numerically it accounts for everything visible in the comet.
 
 ![Figure 4](../fig/figure4-en.png)
 
-*Figure 4.* (a) r(s) for even s ≤ 20000. (b) The same divided by the Hardy–Littlewood prediction; the line is 1. (c) The table with rows and columns 1 + ε, 2 + ε, … (ε = 0.01), measured in the same unit: each cell's distance from the nearest grid value ε(i + j − 1) + ε² mod 1. The dark bands are anti-diagonals. Produced by `paper/fig/sekil4_toplama_lifi.py`.
+*Figure 4.* (a) G(s) for even s ≤ 20000. (b) The same divided by the Hardy–Littlewood prediction; the line is 1. (c) The table with rows and columns 1 + η, 2 + η, … (η = 0.01), measured in the same unit: each cell's distance from the nearest grid value, η(i + j − 1) + η² mod 1. The dark bands are anti-diagonals. Produced by `paper/fig/sekil4_toplama_lifi.py`.
 
-**No zeros in the additive fiber.** Section 3 found the zeros of ζ by passing the prime count through a Fourier transform in u = log x. Passing the remainder r(s) − HL(s) through the same pipeline gives a flat spectrum. In the repository's experiment (up to 2·10⁶) the ratio of the highest peak to the median was 11.1 for the multiplicative fiber and 1.9 for the additive one, and none of the additive peaks lined up with the zeros. The reason is structural: the zeros come from the Euler product, and the Euler product is a statement about multiplication. The additive fiber adds primes; nothing in its definition factors over primes, and so nothing in it produces the waves of the explicit formula.
+**No zeros in the pointwise remainder.** Section 3 found the zeros of ζ by passing the prime count through a Fourier transform in u = log x. Passing the remainder G(s) − HL(s) through the same pipeline gives a flat spectrum. In the repository's experiment (up to 2·10⁶) the ratio of the highest peak to the median was 11.1 for the multiplicative fiber and 1.9 for the additive one, and none of the additive peaks lined up with the zeros. This should not be read as saying that the additive fiber knows nothing of the zeros. Fujii showed, assuming the Riemann hypothesis, that the *average* Σ_{s≤N} G(s) has a secondary term given by a sum over the zeros [Fujii 1991], and an unconditional version is now known. The zeros enter through the primes themselves, which are defined multiplicatively; what our measurement shows is only that they are not visible in the pointwise remainder at this range.
 
-**The additive fiber hidden in the multiplicative one.** Section 2 showed that the shifted table with rows r, r + 1, r + 2, … closes on itself exactly when r is an integer. Take r = 1 + ε with ε small. The product of two entries misses the grid by
+**The additive fiber hidden in the multiplicative one.** Section 2 showed that the shifted table with rows r, r + 1, r + 2, … closes on itself exactly when r is an integer. Take r = 1 + η with η small. The product of two entries misses the grid by
 
-$$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \varepsilon(i + j - 1) + \varepsilon^2 \pmod 1,$$
+$$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \eta(i + j - 1) + \eta^2 \pmod 1,$$
 
-which at first order depends only on i + j. So the near-integer table, viewed through how far its products miss the grid, is the addition table: the cells where products almost land on the grid form bands along the anti-diagonals, spaced 1/ε apart (Figure 4c). It is tempting to hope that this new view of the additive fiber shows something about prime pairs that the comet does not. It does not. Because band membership depends only on s, the number of prime pairs on a band is the sum of r(s) over the band's values of s, and in a preregistered test with five values of ε the bands carried nothing beyond what the Hardy–Littlewood formula already predicts for those s (experiment KS-16 in the repository). The one apparent excess, 9 % at ε = 0.01, came from the bands landing on s ≈ 100k, where the singular series is large because 100 = 2²·5².
+which at first order depends only on i + j. So the near-integer table, viewed through how far its products miss the grid, is the addition table: the cells where products almost land on the grid form bands along the anti-diagonals, spaced 1/η apart (Figure 4c). It is tempting to hope that this new view of the additive fiber shows something about prime pairs that the comet does not. It does not. Because band membership depends only on s, the number of prime pairs on a band is the sum of G(s) over the band's values of s, and in a preregistered test with five values of η the bands carried nothing beyond what the Hardy–Littlewood formula already predicts for those s (experiment KS-16 in the repository). At η = 0.01 the raw share of prime pairs on the bands was 9 % above the table average; this excess disappears once each s is compared with its own Hardy–Littlewood prediction, because the bands land on s ≈ 100k, which are divisible by 5 and so have a larger singular series.
 
-**Why the two fibers do not mix.** Section 1 ended with the observation that logarithms straighten the multiplicative fibers but bend the additive ones, and that no change of coordinates makes a set of points evenly spaced for both. A theorem of Erdős and Szemerédi makes this quantitative: for a finite set A of positive integers, at least one of A + A and A · A has size at least |A|^{1+δ} for some fixed δ > 0 [Erdős–Szemerédi 1983]. A set cannot be closed-looking under both operations at once. Goldbach asks for a fact about the additive fiber of a set, the primes, that is defined multiplicatively. The analytic machinery of Section 3 lives on the multiplicative side; sieve methods, which work on the additive side, run into a known barrier, the parity problem, that stops them from separating numbers with one prime factor from numbers with two. Chen's theorem [Chen 1973], that every large even number is p + q with q a prime or a product of two primes, is the closest the sieve comes.
+**Why the two fibers do not mix.** As noted in Section 1, no change of coordinates makes a set of points evenly spaced for both operations. A theorem of Erdős and Szemerédi makes this quantitative: for a finite set A of positive integers, at least one of A + A and A · A has size at least |A|^{1+c₀} for some fixed c₀ > 0 [Erdős–Szemerédi 1983]. Goldbach asks for a fact about the additive fiber of a set, the primes, that is defined multiplicatively. The analytic machinery of Section 3 lives on the multiplicative side. Sieve methods, the main tool for additive questions about primes, run into a known barrier, the parity problem, that stops them from separating numbers with one prime factor from numbers with two. Chen's theorem [Chen 1973], that every large even number is p + p′ with p′ a prime or a product of two primes, is the closest the sieve comes.
 
 **Reproducing Section 5.** The spectrum comparison is in `code/tohum4_goldbach_spektrum.py` (article 04 in the repository); the moiré bands, with their preregistered protocol and control, in `code/tohum16_moire_bantlari.py` and `audit/ks16-*`.
 
@@ -246,21 +254,21 @@ Figure 5 shows the difference. Over 𝔽₂[t], with all degrees up to 10, every
 
 *Figure 5.* Distribution of quality. Left: all coprime a + b = c with c ≤ 10⁴; red, the 121 triples with q > 1. Right: all coprime a + b = c in 𝔽₂[t] of degree at most 10; blue, triples with nonzero derivative, all below 1; red, triples of squares, which reach q = 4. Produced by `paper/fig/sekil5_kalite.py`.
 
-**What the table offers as a derivative.** Over ℤ there is no shortage of maps with the Leibniz rule. Any choice of numbers c_p, one per prime, gives one:
+**What the table offers as a derivative.** Over ℤ there is no shortage of maps with the Leibniz rule. Any choice of numbers w_p, one per prime, gives one:
 
-$$D(n) = n \sum_p v_p(n)\, c_p, \qquad D(mn) = D(m)\,n + m\,D(n).$$
+$$D(n) = n \sum_p v_p(n)\, w_p, \qquad D(mn) = D(m)\,n + m\,D(n).$$
 
-In the logarithmic coordinates of Section 1 this is very simple: D(n)/n is a linear function of the exponent vector (v_p(n)), that is, of the position of n among the multiplicative fibers. With c_p = 1/p it is the arithmetic derivative, n′ = n Σ v_p(n)/p [Barbeau 1961; Ufnarovski–Åhlander 2003]. What none of them has is additivity: over ℤ the only additive map with the Leibniz rule is zero, since additivity forces D(n) = n·D(1) = 0. So the step of the proof that uses c′ = a′ + b′ breaks, and it breaks by a measurable amount. Write Δ = c′ − a′ − b′. Then
+In the logarithmic coordinates of Section 1 this is very simple: D(n)/n is a linear function of the exponent vector (v_p(n)), that is, of the position of n among the multiplicative fibers. With w_p = 1/p it is the arithmetic derivative, n′ = n Σ v_p(n)/p [Barbeau 1961; Ufnarovski–Åhlander 2003]. What none of them has is additivity: over ℤ the only additive map with the Leibniz rule is zero, since additivity forces D(n) = n·D(1) = 0. So the step of the proof that uses c′ = a′ + b′ breaks, and it breaks by a measurable amount. Write Δ = c′ − a′ − b′. Then
 
 $$(a′b − ab′) − (a′c − ac′) = a\,\Delta,$$
 
 and the powerful part of c divides the second Wronskian but in general not the first. In the repository's experiment, Δ ≠ 0 in 99.993 % of the triples with c ≤ 10⁴, and the share of the powerful part of c captured by the first Wronskian has median 0 (in 𝔽₂[t], as a positive control, the same measurement gives 1 in all 24,124 triples). The defect is concentrated exactly in the high-quality triples. In 1 + 4374 = 4375, the triple of quality 1.568, the factor 5³ of c = 5⁴·7 does not enter the Wronskian at all.
 
-**Pasten's derivations.** A fixed derivative cannot work, but one can choose it for each triple. Pasten [Pasten 2022] lets c_p depend on the triple, with values in a fixed finite set, and asks for additivity on that one triple only, a single linear condition on the values. Such derivations exist by Siegel's lemma, and he shows that a bound on their size in terms of c is equivalent to abc: in his formulation, a "small derivatives conjecture" implies abc and conversely. Laniewski and Müller [Laniewski–Müller 2026] computed, by exhaustive search, the smallest such derivation for five high-quality triples (for Reyssat's triple its size is 601) and showed that the derivative of a, b or c always exceeds c/rad(abc), so the inequality does not bound quality without a further estimate. We reproduced all five of their values (`code/pasten_turev.py` in the repository). The repository's own measurement of the additivity defect for the arithmetic derivative turned out to be a naive, fixed-derivative version of Pasten's question; the literature corrected our claim to novelty there.
+**Pasten's derivations.** A fixed derivative cannot work, but one can choose it for each triple. Pasten [Pasten 2022] lets w_p depend on the triple, with values in a fixed finite set, and asks for additivity on that one triple only, a single linear condition on the values. Such derivations exist by Siegel's lemma, and Pasten relates their size to abc: in his formulation, a "small derivatives conjecture" implies abc. Laniewski and Müller [Laniewski–Müller 2026, not peer reviewed] computed, by exhaustive search, the smallest such derivation for five high-quality triples (for Reyssat's triple its size is 601), and proved that the derivative of a, b or c always exceeds c/rad(abc), so the inequality does not bound quality without a further estimate. We reproduced all five of their values (`code/pasten_turev.py` in the repository).
 
 **Where this leaves the two fibers.** The proof over polynomials uses one object, the derivative, that respects both fibers at once: multiplicative through Leibniz, additive by definition. Over ℤ every candidate respects the multiplicative fibers, and the price of the missing additivity is exactly the term aΔ. This is the sharpest form of the theme of Section 2, where the proof that irreducibles are prime needed subtraction. The abc conjecture asks whether the integers, which have no such derivative, nevertheless behave as if they had one.
 
-**Reproducing Section 6.** Quality over ℤ: `code/tohum13_abc_kalite.py` (KS-13); Mason–Stothers over 𝔽₂[t] and 𝔽₃[t]: `code/tohum14b_mason_stothers.py` (KS-14b); the additivity defect and the capture ratio: `code/tohum15_tablo_turevi.py` (KS-15); Pasten derivations: `code/pasten_turev.py`. Each experiment has its preregistered protocol under `audit/`.
+**Reproducing Section 6.** Quality over ℤ: `code/tohum13_abc_kalite.py` (KS-13); Mason–Stothers over 𝔽₂[t] (and, in the repository, 𝔽₃[t]): `code/tohum14b_mason_stothers.py` (KS-14b); the additivity defect and the capture ratio: `code/tohum15_tablo_turevi.py` (KS-15); Pasten derivations: `code/pasten_turev.py`. Each experiment has its preregistered protocol under `audit/`.
 
 ---
 
@@ -276,7 +284,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 
 The product does not add a dimension. There is no surface, no diagonal inside it and no intersection theory to do. The same lack appeared in Section 6 in another form. Mason–Stothers needs a derivative d/dt, which exists because a function field has a base field k below it, and derivations over k are additive. The integers have nothing below them: ℤ is the initial ring, and a derivation "over the base" would have to be a derivation of ℤ over ℤ, which is zero. That is why every Leibniz map the table offers fails to be additive. The missing surface and the missing derivative are the same missing base.
 
-**The field with one element.** The idea that ℤ should nevertheless be a curve over some deeper base, a "field with one element" 𝔽₁, goes back to Tits [Tits 1957] and was developed into a program by Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes and Consani [Connes–Consani 2016] and others. Two features of these theories match the picture of this paper. First, many of them start from the multiplicative monoid alone: Deitmar's schemes over 𝔽₁ are built from monoids, and the "arithmetic site" of Connes and Consani is built on the multiplicative semigroup ℕ^× with a tropical structure. In our terms, they keep the multiplicative fibers and set the additive ones aside, and then must find a way to bring addition back. Lorscheid's blueprints do this by recording, next to the monoid, which additive relations hold. Second, the operation that turned "count with multiplicity" into "count once" in Section 3 has an idempotent version in which 1 + 1 = 1; the Boolean semiring {0, 1} and the tropical semirings of these theories live in that world, "characteristic one". There nothing cancels, because there is no subtraction, and the statement of the Riemann hypothesis, a statement about cancellation, cannot be written directly. The structures exist and carry the data; the theorem has not followed.
+**The field with one element.** The idea that ℤ should nevertheless be a curve over some deeper base, a "field with one element" 𝔽₁, goes back to Tits [Tits 1957] and was developed into a program by Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes and Consani [Connes–Consani 2016] and others. Two features of these theories match the picture of this paper. First, many of them start from the multiplicative monoid alone: Deitmar's schemes over 𝔽₁ are built from monoids, and the "arithmetic site" of Connes and Consani is built on the multiplicative semigroup ℕ^× with a tropical structure. In our terms, they keep the multiplicative fibers and set the additive ones aside, and then must find a way to bring addition back. Lorscheid's blueprints do this by recording, next to the monoid, which additive relations hold. Second, "count once" has an idempotent form that needs no Möbius signs at all, the union, in which 1 + 1 = 1; the Boolean semiring {0, 1} and the tropical semirings of these theories live in that world, "characteristic one". There nothing cancels, because there is no subtraction, and the statement of the Riemann hypothesis, a statement about cancellation, cannot be written directly. The structures exist and carry the data; the theorem has not followed.
 
 **The absolute shtuka.** Over function fields there is a further tool. Drinfeld's shtukas [Drinfeld 1974, 1987] are objects on products like C × C in which the Frobenius acts on one factor only. They are the engine of the Langlands correspondence for function fields [L. Lafforgue 2002; V. Lafforgue 2018]. An "absolute" version for ℤ, a shtuka over Spec ℤ ×_{𝔽₁} Spec ℤ, would need the product that collapses above to have a second dimension when taken over 𝔽₁. This is a hope rather than a construction, and we do not try to survey the proposals. It is, however, the precise form of the question that started the work behind this paper: whether the integers are the "shadow" of a richer two-dimensional object, in which the two fibers of the multiplication table would be two coordinates instead of two incompatible structures on one line.
 
@@ -292,12 +300,12 @@ The product does not add a dimension. There is no surface, no diagonal inside it
 | How do both fibers constrain one triple? | abc; Mason–Stothers over function fields; Pasten | 6 |
 | Why do the proofs exist only over function fields? | C × C and the derivative; Spec ℤ has no second dimension; 𝔽₁ | 7 |
 
-Every row is classical. What the table adds is that all of them are questions about the same object, and that the hard ones are hard for the same reason: the integers carry two structures, and no single coordinate makes both of them simple.
+Every row is classical. What the table adds is that all of them are questions about the same object, and that the hard ones are hard for the same reason: the integers carry two structures, and no single coordinate makes both of them simple. That is the whole map; the open problems are the places where it has no road.
 
 
 ## A note on method (draft)
 
-The computations behind this article were preregistered: predictions, thresholds and refutation conditions were written before each run, and refuted hypotheses were kept. The protocols, code and results are in the accompanying repository, bound by hashes. The derivations, code and audit were carried out with the assistance of an AI model (Claude, Anthropic); the questions, the direction and the responsibility for every statement are the author's.
+The computations behind this article were preregistered: predictions, thresholds and refutation conditions were written before each run, and refuted hypotheses were kept. The protocols, code and results are in the accompanying repository, bound by hashes. The derivations, code and audit were carried out with the assistance of an AI model (Claude, Anthropic); the questions, the direction and the responsibility for every statement are the author's. The literature search corrected two claims of novelty made during the work: the additivity defect of Section 6 turned out to be a naive, fixed-derivative version of Pasten's question, and Pasten derivations had already been computed by Laniewski and Müller. Both corrections are kept in the repository.
 
 ## References
 
@@ -313,6 +321,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.
 - K. Ford, The distribution of integers with a divisor in a given interval, *Ann. of Math.* (2) 168 (2008), 367–433.
+- A. Fujii, An additive problem of prime numbers, *Acta Arith.* 58 (1991), 173–179.
 - A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Pure and Applied Mathematics 278, Chapman & Hall/CRC, 2006.
 - J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
 - O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
@@ -328,13 +337,13 @@ The computations behind this article were preregistered: predictions, thresholds
 - R. C. Mason, *Diophantine Equations over Function Fields*, LMS Lecture Note Series 96, Cambridge University Press, 1984.
 - D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
-- T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
 - H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
+- T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
 - N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
 - W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
 - J. Tits, Sur les analogues algébriques des groupes semi-simples complexes, in *Colloque d'algèbre supérieure*, Bruxelles 1956, Centre Belge de Recherches Mathématiques, Louvain, 1957.
 - V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
-- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.

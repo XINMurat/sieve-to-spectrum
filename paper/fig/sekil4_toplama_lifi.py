@@ -39,12 +39,12 @@ I, J = np.meshgrid(np.arange(1, M + 1), np.arange(1, M + 1), indexing="ij")
 dev = eps * (I + J - 1) + eps**2
 dist = np.abs(dev - np.rint(dev))
 
-T = {"en": ("(a) The Goldbach fiber: r(s) = #{(p, q) : p + q = s}", "even s", "r(s)", "r(s), counted",
-            "Hardy–Littlewood prediction", f"(c) Moiré bands at r = 1 + ε, ε = {eps}", "j", "i",
-            "distance of (r+i−1)(r+j−1) − r from the grid", "(b) The same, divided by the Hardy–Littlewood prediction", "r(s) / HL(s)"),
-     "tr": ("(a) Goldbach lifi: r(s) = #{(p, q) : p + q = s}", "çift s", "r(s)", "r(s), sayılan",
-            "Hardy–Littlewood tahmini", f"(c) r = 1 + ε'da moiré bantları, ε = {eps}", "j", "i",
-            "(r+i−1)(r+j−1) − r'nin ızgaraya uzaklığı", "(b) Aynısı, Hardy–Littlewood tahminine bölünmüş", "r(s) / HL(s)")}
+T = {"en": ("(a) The Goldbach fiber: G(s) = #{(p, p′) : p + p′ = s}", "even s", "G(s)", "G(s), counted",
+            "Hardy–Littlewood prediction", f"(c) Moiré bands at r = 1 + η, η = {eps}", "j", "i",
+            "distance of (r+i−1)(r+j−1) − r from the grid", "(b) The same, divided by the Hardy–Littlewood prediction", "G(s) / HL(s)"),
+     "tr": ("(a) Goldbach lifi: G(s) = #{(p, p′) : p + p′ = s}", "çift s", "G(s)", "G(s), sayılan",
+            "Hardy–Littlewood tahmini", f"(c) r = 1 + η'da moiré bantları, η = {eps}", "j", "i",
+            "(r+i−1)(r+j−1) − r'nin ızgaraya uzaklığı", "(b) Aynısı, Hardy–Littlewood tahminine bölünmüş", "G(s) / HL(s)")}
 for lang in (sys.argv[1:] or ["en", "tr"]):
     t = T[lang]
     fig, (a, c, b) = plt.subplots(1, 3, figsize=(18, 5.8), gridspec_kw={"width_ratios": [1, 1, 0.95]})

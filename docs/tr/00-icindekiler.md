@@ -126,6 +126,8 @@ deneyin özetiyle kapatır.
 
 **`24-deney-tohum16-moire-bantlari.md`** — KS-16. r → 1 limitinin moiré bantları toplama lifleri; asal çiftler hakkında r(s) ve Hardy–Littlewood'un ötesinde bilgi taşımıyor (Tohum 4 ile aynı negatif sonuç).
 
+**[Makale: Çarpım Tablosunun İki Lifi](../../paper/tr/iki-lif.md)** — Deponun sonuçlarını tek bir anlatı makalesinde topluyor (İngilizce asıl metin: [`paper/en/two-fibers.md`](../../paper/en/two-fibers.md)).
+
 **`25-yontem-vaka-calismasi.md`** — Taslak. Yöntemsel katkı: keşif matematiğinde önkayıt, kayıttaki altı olay (çürüyen iddia, işlemeyen kontrol, kapı hatası, hash sorunu, literatürün düzelttiği iddialar).
 
 ---
