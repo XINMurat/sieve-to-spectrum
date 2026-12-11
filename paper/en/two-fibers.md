@@ -1,0 +1,124 @@
+# Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
+
+*Draft, 2026-12-11. Skeleton with Sections 1–2 written. Target: American Mathematical Monthly / arXiv math.HO.*
+
+**Author:** [name, affiliation]
+
+## Abstract (draft)
+
+The multiplication table carries two families of level sets: the *multiplicative fibers* {(i, j) : ij = n} and the *additive fibers* {(i, j) : i + j = s}. We show how a large part of classical prime number theory can be organized as questions about these two fibers: the primes are the gaps of the multiplicative fibers; counting those fibers leads to the divisor function, the Erdős multiplication-table problem, Möbius inversion, the Euler product and the zeros of the zeta function; the additive fibers lead to Goldbach and the Hardy–Littlewood singular series; and the hard problems sit where the two fibers meet, from the abc conjecture to Mason–Stothers and Pasten's arithmetic derivatives. **No result in this article is new.** What we offer is a single object from which these results can be derived, with short computations that the reader can run.
+
+## Plan of the paper
+
+| § | Title | Main classical results | Figure | Repository source |
+|---|---|---|---|---|
+| 1 | The table and its two fibers | d(n), primes as gaps, squares on the diagonal, the hyperbola ij = N, Erdős–Ford | Fig. 1: table with gaps and fibers | 01 §1 |
+| 2 | Multiplicative fibers, elementary | Sundaram's sieve; only the ratio a/d matters; irreducible ≠ prime (Hilbert monoid) | — | 01 §2 and addendum |
+| 3 | Multiplicative fibers, analytic | Dirichlet divisor problem; Möbius inversion; Euler product; zeros of ζ in the spectrum of π(x) − li(x) | Fig. 2: spectrum with γ_k | 01 §4–7 |
+| 4 | The radical | Σ rad(n) ~ C x²/2; error term carries γ/2 | Fig. 3: spectrum with γ_k/2 and null copies | 22 (KS-14a/c) |
+| 5 | Additive fibers | Goldbach fiber; spectrum and moiré bands carry nothing beyond Hardy–Littlewood | Fig. 4: moiré bands as r → 1 | 04, 24 |
+| 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽_p[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽_p[t] | 21–23 |
+| 7 | Why: the missing dimension | Weil and C × C; 𝔽₁ and blueprints; the sum–product phenomenon | — | 01 §8–9, 09 |
+| — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
+
+Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
+
+---
+
+## 1. The table and its two fibers
+
+Write the positive integers along the top and down the side of a square, and fill cell (i, j) with the product ij. Every schoolchild has seen this table. It is less often noticed that it carries, at once, both operations of arithmetic: each cell has a *value* ij, and each cell lies on an *anti-diagonal* i + j. We call the set of cells with a given value a **multiplicative fiber**, and the set of cells on a given anti-diagonal an **additive fiber**:
+
+$$M_n = \{(i,j) : ij = n\}, \qquad A_s = \{(i,j) : i + j = s\}.$$
+
+The two families behave very differently. The additive fibers are as regular as possible: A_s has exactly s − 1 cells, one in each row up to s − 1. The multiplicative fibers are not: M_n has d(n) cells, where d is the number of divisors of n, and d(n) jumps from 2 at a prime to 240 at n = 720720 = 2⁴·3²·5·7·11·13 and back to 2 at the next prime. Almost everything that follows is an attempt to understand the irregular family, and then to understand how it sits against the regular one.
+
+**Primes are the gaps.** Remove the first row and the first column, so that the factor 1 is no longer allowed. A number n ≥ 2 now appears d(n) − 2 times, since the two writings 1·n and n·1 are gone. It does not appear at all exactly when d(n) = 2, that is, when n is prime:
+
+$$\{2, \dots, N\} \setminus \{ij : 2 \le i, j \le N\} = \{\text{primes} \le N\}.$$
+
+This is, of course, only the definition of a prime in another language, and computing the count is no cheaper than trial division. It is also, in effect, the sieve of Eratosthenes: crossing out the multiples of each i is crossing out row i of the reduced table. Its value is the point of view it gives. A prime is not a number with a special property; it is a *place where the table leaves a gap*.
+
+**Squares sit on the diagonal.** The table is symmetric: cells (i, j) and (j, i) carry the same value. So divisors of n pair off into two cells, except for a divisor i with i² = n, whose cell lies on the diagonal and pairs with itself. Hence d(n) is odd exactly when n is a perfect square, which is read directly off the picture.
+
+**The hyperbola.** Fix N and look at which cells hold a value at most N. They are the cells with ij ≤ N, and the boundary between them and the larger values is the hyperbola ij = N. Every number up to N appears below it, and every value above it is too large to matter. Counting the cells below the hyperbola counts every multiplicative fiber M_n with n ≤ N at once:
+
+$$\sum_{n \le N} d(n) = \#\{(i,j) : ij \le N\} = \sum_{i \le N} \Big\lfloor \frac{N}{i} \Big\rfloor.$$
+
+The hyperbola is symmetric about the diagonal and meets it at i = j = √N. So the region below it is two copies of the strip i ≤ √N, overlapping in a √N × √N square:
+
+$$\sum_{n \le N} d(n) = 2\sum_{i \le \sqrt N} \Big\lfloor \frac{N}{i} \Big\rfloor - \lfloor \sqrt N \rfloor^2 = N \log N + (2\gamma - 1)N + O(\sqrt N).$$
+
+This is Dirichlet's hyperbola method [Dirichlet 1849], and the size of the error term (Dirichlet's √N, improved since but still not known to be N^{1/4+ε}) is the Dirichlet divisor problem. The same square explains a fact every reader knows from the sieve: to find the gaps up to N it is enough to cross out rows i ≤ √N, because every cell below the hyperbola with i, j ≥ 2 has its smaller coordinate at most √N. Section 3 starts from this count.
+
+**Logarithms: one fiber turned into the other.** Label the rows and columns not by i and j but by u = log i and v = log j. Then ij = n becomes u + v = log n: every multiplicative fiber becomes an additive fiber, and the hyperbola ij = N becomes the straight line u + v = log N. The multiplication table has become an addition table. This is the idea behind logarithm tables and the slide rule, and it is the reason the analytic sections below work in the variable u = log x.
+
+It would seem that the two fibers are the same thing seen in two coordinate systems. They are not, and the reason is the thread of the whole paper. In the new coordinates the rows sit at log 1, log 2, log 3, …, which are not equally spaced: the gaps log(n + 1) − log n shrink like 1/n. The irregularity of the multiplicative fibers has not gone away; it has moved into the positions of the rows. The integers are evenly spaced for addition, and their logarithms are not; no change of coordinates makes one set of points evenly spaced for both operations at once. So one may straighten either the additive fibers or the multiplicative ones, but not both. Every question in which both operations appear together, Goldbach and abc above all, sits exactly in this mismatch.
+
+The mismatch is also where the zeros of the zeta function come from. A function of the positions log n is studied by its Fourier transform in u, and the Fourier transform of the points log n is the sum of n^{−it}, that is, ζ evaluated on a vertical line. Sections 3 and 4 measure spectra in u = log x for this reason.
+
+**How many values does the table hold?** The N × N table has N² cells, but far fewer distinct values. Erdős asked how many, and showed that the proportion of distinct values tends to 0 [Erdős 1955, 1960]. The exact order was found by Ford [Ford 2008]:
+
+$$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{c}(\log\log N)^{3/2}}, \qquad c = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0.086.$$
+
+So almost every value in the table is repeated: the multiplicative fibers are not only irregular but heavily concentrated. Behind Ford's exponent is the Erdős–Kac picture of how many prime factors a typical integer has; we will meet the same theme in Section 3.
+
+**Two questions.** The rest of the paper asks two kinds of questions of the table.
+
+- *Along the multiplicative fibers:* how are the gaps (the primes) distributed, and how large are the fibers on average? This leads, through Möbius inversion and the Euler product, to the zeros of the zeta function (Sections 2–4).
+- *Along the additive fibers:* how do the gaps meet a given anti-diagonal? The number of cells of A_s with both coordinates prime is the Goldbach count of s (Section 5).
+
+The deepest open problems sit where the two kinds of question meet: how the multiplicative structure of a, b and c = a + b can look when a and b lie on one additive fiber. That is the abc conjecture, and it is the subject of Section 6.
+
+**Reproducing Section 1.** The prime-gap statement and the diagonal statement can be checked in a few lines; see `code/s01_carpim_tablosu_asallik.py` in the accompanying repository.
+
+![Figure 1](../fig/figure1-en.png)
+
+*Figure 1.* The table with the first row and column removed (rows and columns 2…30). Red: the fiber M₁₂. Blue: the anti-diagonal A₁₄. Green: the hyperbola ij = 30. Bottom strip: the primes up to 30, none of which is a cell value. Produced by `paper/fig/sekil1_tablo.py`.
+
+---
+
+## 2. Multiplicative fibers, elementary
+
+The first question one can ask of the multiplicative fibers is what happens when the rows and columns are not 1, 2, 3, … but another arithmetic progression. The answers in this section are all elementary, and one of them is old. Together they show that the "gaps" of Section 1 are a property of *position* in a multiplicative structure, and they give a first glimpse of why that is not the whole story.
+
+**Arithmetic progressions and Sundaram's sieve.** Put the progression a_n = a + (n − 1)d on both edges of the table. When is the product of two terms again a term of the same progression, and which one? Writing u = i − 1, v = j − 1,
+
+$$(a + ud)(a + vd) = a + md \iff m = \frac{a(a-1)}{d} + a(u+v) + duv,$$
+
+so the table closes on itself exactly when **d divides a(a − 1)**, and then the composite terms are those with index m + 1 for some u, v ≥ 0 (with the first row and column removed, as in Section 1). For a = 1, d = 2, the progression is the odd numbers and the condition reads m = u + v + 2uv. Throwing away every index of this form leaves exactly the indices of the odd primes. This is the sieve of Sundaram [Aiyar 1934]. The general formula is a closed-form version of the well-known extension of Sundaram's construction to other moduli.
+
+**Only the ratio matters.** Now let the step d be any real number, say 0.001, and measure products in units of d, that is, use x ⋆ y = xy/d. Every term can be written d·(r + n − 1) with r = a/d, and d cancels:
+
+$$\frac{d(r+u)\cdot d(r+v)}{d} = d\,(r+m) \iff m = r(r-1) + r(u+v) + uv.$$
+
+For every u and v this is an integer exactly when r is an integer. So whatever d is, the table is the multiplication table of the integers from r on, written in another unit. With r = 1 the gaps sit at the prime indices for d = 0.001, for d = √2 or for d = π. For r = 2 they sit at the indices n with n + 1 prime. For r = 3/2 no product lands in the progression at all. The condition d | a(a − 1) above is this statement written in integer units. A gap, then, is a property of the place a number occupies in the multiplicative structure, not of the number's size or of the units it is written in.
+
+**Irreducible is not prime.** The same computation gives a less familiar table. Take r = 10: the rows and columns are 10, 11, 12, …, and the product of two entries is again an entry. The gaps of this table are the entries that are not a product of two entries. Every entry from 10 to 99 is a gap, because the smallest product is 100. Many composites beyond 100 are gaps too: 102 = 6 · 17, but 6 is not in the table. And factorization into gaps is not unique:
+
+$$180 = 10 \cdot 18 = 12 \cdot 15,$$
+
+with all four factors gaps of the table. This is the phenomenon of Hilbert's monoid {1, 5, 9, 13, …} of numbers ≡ 1 (mod 4), where 441 = 9 · 49 = 21 · 21 with 9, 21 and 49 all irreducible. Such failures of unique factorization are the subject of a whole theory [Geroldinger–Halter-Koch 2006].
+
+The word "prime" has quietly split in two. An element is **irreducible** if it is not a product of two other elements: this is the gap of the table, and every such table has gaps. It is **prime** if whenever it divides a product it divides one of the factors: this is what makes factorization unique. In the full table of positive integers the two notions coincide, and the standard proof of that fact is Euclid's lemma, which runs through the Euclidean algorithm, that is, through **subtraction**. In the table starting at 10, subtraction leaves the set and the proof has nowhere to run.
+
+This is the first appearance of the theme of the whole paper. The multiplicative fibers on their own determine *where* the gaps are. That the gaps behave as primes, with unique factorization, already needs the additive structure of the integers. Section 6 will meet the same dependence in a much sharper form.
+
+**Reproducing Section 2.** The closure condition and the composite-index formula are checked against brute force for eight pairs (a, d) in `code/s02_aritmetik_dizi_genelleme.py`. The real-step and shifted-table statements are worked out with exact fractions in the addendum to §2 of article 01 in the repository.
+
+---
+
+## 3–7. To be written
+
+## A note on method (draft)
+
+The computations behind this article were preregistered: predictions, thresholds and refutation conditions were written before each run, and refuted hypotheses were kept. The protocols, code and results are in the accompanying repository, bound by hashes. The derivations, code and audit were carried out with the assistance of an AI model (Claude, Anthropic); the questions, the direction and the responsibility for every statement are the author's.
+
+## References (to be completed)
+
+- V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
+- P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69–83.
+- P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
+- P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), 41–49.
+- A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Chapman & Hall/CRC, 2006.
+- K. Ford, The distribution of integers with a divisor in a given interval, *Annals of Math.* 168 (2008), 367–433.
