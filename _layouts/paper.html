@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
+  <script>
+    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"], ["$$", "$$"]] },
+                       chtml: { scale: 1.02 } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="home" href="{{ '/' | relative_url }}">sieve-to-spectrum</a>
+      <nav class="lang">
+        {% if page.lang == 'tr' %}<span class="on">Türkçe</span> · <a href="{{ page.other }}">English</a>
+        {% else %}<span class="on">English</span> · <a href="{{ page.other }}">Türkçe</a>{% endif %}
+      </nav>
+    </div>
+  </header>
+  <div class="page">
+    <aside class="toc" aria-label="{% if page.lang == 'tr' %}İçindekiler{% else %}Contents{% endif %}">
+      <p class="toc-title">{% if page.lang == 'tr' %}İçindekiler{% else %}Contents{% endif %}</p>
+      <ol id="toc"></ol>
+    </aside>
+    <article class="paper">
+      {{ content }}
+      <footer class="paper-foot">
+        {% if page.lang == 'tr' %}Kaynak, kod ve şekiller:{% else %}Source, code and figures:{% endif %}
+        <a href="https://github.com/XINMurat/sieve-to-spectrum">github.com/XINMurat/sieve-to-spectrum</a>
+      </footer>
+    </article>
+  </div>
+  <script>
+    (function () {
+      var art = document.querySelector(".paper");
+      // Başlık altı durum satırı / status line under the title
+      var h1 = art.querySelector("h1");
+      if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === "P") h1.nextElementSibling.classList.add("status");
+      // Şekiller: resim paragrafı + ardından gelen "*Figure*" paragrafı -> figure/figcaption
+      art.querySelectorAll("p > img").forEach(function (img) {
+        var p = img.parentElement, fig = document.createElement("figure");
+        p.replaceWith(fig); fig.appendChild(img);
+        var next = fig.nextElementSibling;
+        if (next && next.tagName === "P" && next.firstElementChild && next.firstElementChild.tagName === "EM" &&
+            /^(Figure|Şekil)/.test(next.textContent.trim())) {
+          var cap = document.createElement("figcaption"); cap.innerHTML = next.innerHTML; next.remove(); fig.appendChild(cap);
+        }
+        img.loading = "lazy";
+      });
+      // Tabloları kaydırılabilir kaba sar / wrap tables
+      art.querySelectorAll("table").forEach(function (t) {
+        var w = document.createElement("div"); w.className = "table-wrap"; t.replaceWith(w); w.appendChild(t);
+      });
+      // İçindekiler / table of contents
+      var toc = document.getElementById("toc");
+      art.querySelectorAll("h2").forEach(function (h) {
+        if (!h.id) return;
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+      });
+      var links = toc.querySelectorAll("a");
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id); });
+        });
+      }, { rootMargin: "0px 0px -70% 0px" });
+      art.querySelectorAll("h2[id]").forEach(function (h) { obs.observe(h); });
+    })();
+  </script>
+</body>
+</html>

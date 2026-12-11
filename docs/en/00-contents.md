@@ -132,6 +132,8 @@ series with a four-experiment summary.
 
 **`24-experiment-seed16-moire-bands.md`** — KS-16. The moiré bands of the r → 1 limit are addition fibers; they carry no information about prime pairs beyond r(s) and Hardy–Littlewood (the same negative result as Seed 4).
 
+**[Paper: Two Fibers of the Multiplication Table](../../paper/en/two-fibers.md)** — Collects the repository's results into one expository article (Turkish reading version: [`paper/tr/iki-lif.md`](../../paper/tr/iki-lif.md)).
+
 **`25-method-case-study.md`** — Draft. The methodological contribution: preregistration in exploratory mathematics, six incidents on the record (a refuted claim, a failed control, a gate error, a hash problem, claims the literature corrected).
 
 ---

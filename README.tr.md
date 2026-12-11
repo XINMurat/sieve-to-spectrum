@@ -2,6 +2,10 @@
 
 > 🌐 **Dil / Language:** **Türkçe** · [English](README.md)
 
+## Makale
+
+**[Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası](https://xinmurat.github.io/sieve-to-spectrum/paper/tr/iki-lif.html)** ([Markdown](paper/tr/iki-lif.md) · [İngilizce asıl metin](paper/en/two-fibers.md)). Bu deponun sonuçları, tek bir anlatı makalesi olarak: yedi bölüm, beş şekil; her şekil `paper/fig/` altındaki bir betikle üretiliyor. Taslak; yeni bir teorem iddia edilmiyor.
+
 ## Bir Çarpım Tablosundan Riemann'ın Sıfırlarına
 
 *Eratosthenes eleğinden zeta spektrumuna: bir çarpım tablosunun asallar

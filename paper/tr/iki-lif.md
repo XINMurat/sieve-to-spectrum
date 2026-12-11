@@ -1,6 +1,16 @@
+---
+layout: paper
+lang: tr
+other: ../en/two-fibers.html
+title: "Çarpım Tablosunun İki Lifi"
+description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramının bir haritası."
+---
+
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Yedi bölümün hepsi yazıldı; kaynakça doğrulandı.*
+*Türkçe okuma sürümü. Taslak, 2026-12-11; kaynakça 2026-12-12'de doğrulandı. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Hedef: American Mathematical Monthly ya da depoda yayın.*
+
+**Yazar:** [ad, kurum]
 
 ## Özet (taslak)
 
@@ -8,7 +18,9 @@
 - asallar çarpma liflerinin boşluklarıdır;
 - bu lifleri saymak bölen fonksiyonuna, Erdős'ün çarpım tablosu problemine, Möbius tersine, Euler çarpımına ve zeta fonksiyonunun sıfırlarına götürür;
 - toplama lifleri Goldbach'a ve Hardy–Littlewood tekil serisine götürür;
-- zor problemler iki lifin buluştuğu yerde durur: abc sanısından Mason–Stothers'a ve Pasten'in aritmetik türevlerine kadar.
+- radikallerin ortalaması aynı sıfırları yarı yükseklikte taşır;
+- zor problemler iki lifin buluştuğu yerde durur: abc sanısı, onun polinom karşılığı Mason–Stothers, ve Pasten'in aritmetik türevleri;
+- ispatların neden yalnızca fonksiyon cisimlerinde var olduğu: orada çarpım tablosu bir yüzey, ℤ'de değil.
 
 **Bu yazıdaki hiçbir sonuç yeni değildir.** Sunulan şey, bu sonuçların türetilebildiği tek bir nesne ve okurun kendisinin koşturabileceği kısa hesaplardır.
 
@@ -16,13 +28,13 @@
 
 | § | Başlık | Ana klasik sonuçlar | Şekil | Depodaki kaynak |
 |---|---|---|---|---|
-| 1 | Tablo ve iki lifi | d(n), boşluk olarak asallar, köşegende kareler, ij = N hiperbolü, Erdős–Ford | Şekil 1: boşluklar ve liflerle tablo | 01 §1 |
+| 1 | Tablo ve iki lifi | d(n), boşluk olarak asallar, köşegende kareler, ij = N hiperbolü ve Dirichlet bölen problemi, logaritma, Erdős–Ford | Şekil 1, 1b: iki koordinatta tablo | 01 §1, §4 |
 | 2 | Çarpma lifleri, elementer | Sundaram eleği; yalnızca a/d oranı önemli; indirgenemez ≠ asal (Hilbert monoidi) | — | 01 §2 ve eki |
-| 3 | Çarpma lifleri, analitik | Dirichlet bölen problemi; Möbius tersi; Euler çarpımı; π(x) − li(x) spektrumunda ζ'nin sıfırları | Şekil 2: γ_k ile spektrum | 01 §4–7 |
+| 3 | Çarpma lifleri, analitik | Möbius tersi; Euler çarpımı; açık formül; ψ(x) − x spektrumunda ζ'nin sıfırları | Şekil 2: γ_k ile spektrum | 01 §5–7 |
 | 4 | Radikal | Σ rad(n) ~ C x²/2; hata terimi γ/2'yi taşır | Şekil 3: γ_k/2 ile spektrum ve sıfır kopyaları | 22 (KS-14a/c) |
-| 5 | Toplama lifleri | Goldbach lifi; spektrum ve moiré bantları Hardy–Littlewood'un ötesinde bilgi taşımaz | Şekil 4: r → 1'de moiré bantları | 04, 24 |
-| 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽_p[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽_p[t] | 21–23 |
-| 7 | Neden: eksik boyut | Weil ve C × C; 𝔽₁ ve blueprint'ler; toplam–çarpım olgusu | — | 01 §8–9, 09 |
+| 5 | Toplama lifleri | Goldbach lifi; Hardy–Littlewood; noktasal kalanda sıfır yok (Fujii'nin ortalaması taşıyor); moiré bantları; Erdős–Szemerédi | Şekil 4: kuyruklu yıldız, yıldız / HL, moiré bantları | 04, 24 |
+| 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
+| 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -31,7 +43,7 @@ Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (
 
 ## 1. Tablo ve iki lifi
 
-Pozitif tamsayıları bir karenin üst kenarına ve sol kenarına yazın, (i, j) hücresine de ij çarpımını koyun. Bu tabloyu her öğrenci görmüştür. Daha az fark edilen şey, tablonun aritmetiğin iki işlemini birden taşıdığıdır: her hücrenin bir *değeri* (ij) vardır, ve her hücre bir *ters köşegen* (i + j) üzerinde durur. Aynı değeri taşıyan hücrelerin kümesine **çarpma lifi**, aynı ters köşegendeki hücrelerin kümesine **toplama lifi** diyoruz:
+Pozitif tamsayıları bir karenin üst kenarına ve sol kenarına yazın, (i, j) hücresine de ij çarpımını koyun. Bu tabloyu her öğrenci görmüştür (Şekil 1). Daha az fark edilen şey, tablonun aritmetiğin iki işlemini birden taşıdığıdır: her hücrenin bir *değeri* (ij) vardır, ve her hücre bir *ters köşegen* (i + j) üzerinde durur. Aynı değeri taşıyan hücrelerin kümesine **çarpma lifi**, aynı ters köşegendeki hücrelerin kümesine **toplama lifi** diyoruz:
 
 $$M_n = \{(i,j) : ij = n\}, \qquad A_s = \{(i,j) : i + j = s\}.$$
 
@@ -45,21 +57,25 @@ Bu elbette asalın tanımının başka bir dille söylenişi, ve sayımı hesapl
 
 **Kareler köşegendedir.** Tablo simetriktir: (i, j) ve (j, i) hücreleri aynı değeri taşır. Bu yüzden n'nin bölenleri ikişer hücre halinde eşleşir. Tek istisna i² = n olan bölen: onun hücresi köşegende durur ve kendisiyle eşleşir. Dolayısıyla d(n), tam olarak n bir tam kare olduğunda tektir. Bu sonuç doğrudan resimden okunur.
 
+![Şekil 1](../fig/figure1-tr.png)
+
+*Şekil 1.* İlk satırı ve sütunu silinmiş tablo (satır ve sütunlar 2…16). Kırmızı: M₁₂ lifinin dört hücresi. Mavi: A₁₄ ters köşegeninin hücreleri. Yeşil: ij = 30 hiperbolü; içindeki hücreler 30'a kadarki bütün değerleri taşıyor. Alt şerit: 2…30 arası sayılar, asallar turuncu; hiçbiri bir hücrenin değeri değil. `paper/fig/sekil1_tablo.py` ile üretildi.
+
 **Hiperbol.** N'yi sabitleyin ve hangi hücrelerin en fazla N değerini taşıdığına bakın. Bunlar ij ≤ N olan hücrelerdir; onları daha büyük değerlerden ayıran sınır ij = N hiperbolüdür. N'ye kadar her sayı bu hiperbolün altında görünür, üstündeki her değer ise işe yaramayacak kadar büyüktür. Hiperbolün altındaki hücreleri saymak, n ≤ N olan bütün M_n çarpma liflerini birden saymaktır:
 
 $$\sum_{n \le N} d(n) = \#\{(i,j) : ij \le N\} = \sum_{i \le N} \Big\lfloor \frac{N}{i} \Big\rfloor.$$
 
 Hiperbol köşegene göre simetriktir ve köşegeni i = j = √N'de keser. Bu yüzden altındaki bölge, i ≤ √N şeridinin iki kopyasıdır; iki kopya √N × √N'lik bir karede çakışır:
 
-$$\sum_{n \le N} d(n) = 2\sum_{i \le \sqrt N} \Big\lfloor \frac{N}{i} \Big\rfloor - \lfloor \sqrt N \rfloor^2 = N \log N + (2\gamma - 1)N + O(\sqrt N).$$
+$$\sum_{n \le N} d(n) = 2\sum_{i \le \sqrt N} \Big\lfloor \frac{N}{i} \Big\rfloor - \lfloor \sqrt N \rfloor^2 = N \log N + (2\gamma_E - 1)N + O(\sqrt N).$$
 
-Bu, Dirichlet'nin hiperbol yöntemidir [Dirichlet 1849]. Hata teriminin büyüklüğü (Dirichlet'de √N; o günden beri iyileştirildi ama N^{1/4+ε} olduğu hâlâ bilinmiyor) Dirichlet bölen problemidir. Aynı kare, elekten herkesin bildiği bir olguyu da açıklıyor: N'ye kadarki boşlukları bulmak için i ≤ √N satırlarını silmek yeter, çünkü hiperbolün altında i, j ≥ 2 olan her hücrenin küçük koordinatı en fazla √N'dir. 3. bölüm bu sayımdan başlıyor.
+Burada γ_E ≈ 0,5772 Euler sabiti. Bu, Dirichlet'nin hiperbol yöntemidir [Dirichlet 1849]. Hata teriminin büyüklüğü (Dirichlet'de √N; o günden beri iyileştirildi ama N^{1/4+ε} olduğu hâlâ bilinmiyor) Dirichlet bölen problemidir. Aynı kare, elekten herkesin bildiği bir olguyu da açıklıyor: N'ye kadarki boşlukları bulmak için i ≤ √N satırlarını silmek yeter, çünkü hiperbolün altında i, j ≥ 2 olan her hücrenin küçük koordinatı en fazla √N'dir. 3. bölüm bu sayımdan başlıyor.
 
-**Logaritma: bir lif ötekine dönüşüyor.** Satır ve sütunları i ve j ile değil, u = log i ve v = log j ile etiketleyin. O zaman ij = n, u + v = log n olur: her çarpma lifi bir toplama lifine dönüşür, ij = N hiperbolü de u + v = log N doğrusuna. Çarpım tablosu bir toplama tablosu olmuştur. Logaritma cetvellerinin ve hesap cetvelinin arkasındaki fikir budur. Aşağıdaki analitik bölümlerin u = log x değişkeninde çalışmasının nedeni de budur.
+**Logaritma: bir lif ötekine dönüşüyor.** Sütunları j'ye değil u = log j'ye, satırları i'ye değil v = log i'ye yerleştirin (Şekil 1b). O zaman ij = n, u + v = log n olur: her çarpma lifi bir toplama lifine dönüşür, ij = N hiperbolü de u + v = log N doğrusuna. Çarpım tablosu bir toplama tablosu olmuştur. Logaritma cetvellerinin ve hesap cetvelinin arkasındaki fikir budur. Aşağıdaki analitik bölümlerin u = log x değişkeninde çalışmasının nedeni de budur.
 
 Öyleyse iki lif, iki ayrı koordinat sisteminde görülen aynı şeymiş gibi görünüyor. Değil, ve nedeni bütün yazının ipliği. Yeni koordinatlarda satırlar log 1, log 2, log 3, … noktalarında durur ve bu noktalar eşit aralıklı değildir: log(n + 1) − log n aralıkları 1/n gibi küçülür. Çarpma liflerinin düzensizliği ortadan kalkmamış, satırların konumlarına taşınmıştır. Tamsayılar toplama için eşit aralıklıdır, logaritmaları değildir; hiçbir koordinat değişikliği bir nokta kümesini iki işlem için birden eşit aralıklı yapmaz. Yani toplama liflerini ya da çarpma liflerini düzleştirebilirsiniz, ikisini birden değil. İki işlemin bir arada göründüğü her soru, başta Goldbach ve abc, tam olarak bu uyumsuzlukta durur.
 
-Zeta fonksiyonunun sıfırları da bu uyumsuzluktan gelir. log n konumlarının bir fonksiyonu, u'daki Fourier dönüşümüyle incelenir; log n noktalarının Fourier dönüşümü ise n^{−it} toplamı, yani dikey bir doğru üzerinde ζ'dir. 3. ve 4. bölümler spektrumları bu yüzden u = log x'te ölçüyor.
+Zeta fonksiyonunun sıfırları da bu uyumsuzluğun içinden giriyor. log n konumlarının fonksiyonları doğal olarak u değişkeninde Fourier analiziyle incelenir, ve Σ Λ(n) n^{−s} = −ζ′(s)/ζ(s) gibi Dirichlet serileri tam olarak böyle dönüşümlerdir. 3. ve 4. bölümler spektrumları bu yüzden u = log x'te ölçüyor.
 
 ![Şekil 1b](../fig/figure1b-tr.png)
 
@@ -69,20 +85,16 @@ Zeta fonksiyonunun sıfırları da bu uyumsuzluktan gelir. log n konumlarının 
 
 $$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{\delta}(\log\log N)^{3/2}}, \qquad \delta = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0{,}086.$$
 
-Yani tablodaki değerlerin neredeyse hepsi tekrar ediyor: çarpma lifleri yalnızca düzensiz değil, aynı zamanda yoğun biçimde kümelenmiş. Ford'un üssünün arkasında, tipik bir tamsayının kaç asal çarpanı olduğuna dair Erdős–Kac resmi var; aynı temayla 3. bölümde karşılaşacağız.
+Yani tablodaki değerlerin neredeyse hepsi tekrar ediyor: çarpma lifleri yalnızca düzensiz değil, aynı zamanda yoğun biçimde kümelenmiş. Ford'un üssünün arkasında, tipik bir tamsayının kaç asal çarpanı olduğuna dair Erdős–Kac resmi var.
 
 **İki soru.** Yazının geri kalanı tabloya iki tür soru soruyor.
 
-- *Çarpma lifleri boyunca:* boşluklar (asallar) nasıl dağılır, lifler ortalamada ne kadar büyüktür? Bu soru Möbius tersi ve Euler çarpımı üzerinden zeta fonksiyonunun sıfırlarına götürür (2–4. bölümler).
+- *Çarpma lifleri boyunca:* boşluklar (asallar) nasıl dağılır, lifler ortalamada ne kadar büyüktür? Bu soru Möbius tersi ve Euler çarpımı üzerinden zeta fonksiyonunun sıfırlarına götürür (3–4. bölümler).
 - *Toplama lifleri boyunca:* boşluklar belli bir ters köşegenle nasıl kesişir? A_s'nin iki koordinatı da asal olan hücrelerinin sayısı, s'nin Goldbach sayısıdır (5. bölüm).
 
 En derin açık problemler bu iki soru türünün buluştuğu yerde duruyor: a ile b aynı toplama lifindeyken, a, b ve c = a + b'nin çarpma yapısı nasıl olabilir? Bu abc sanısıdır ve 6. bölümün konusudur.
 
 **1. bölümü yeniden üretmek.** Boşluk ve köşegen ifadeleri birkaç satırla kontrol edilebilir; depodaki `code/s01_carpim_tablosu_asallik.py` dosyasına bakın.
-
-![Şekil 1](../fig/figure1-tr.png)
-
-*Şekil 1.* İlk satırı ve sütunu silinmiş tablo (satır ve sütunlar 2…16). Kırmızı: M₁₂ lifinin dört hücresi. Mavi: A₁₄ ters köşegeninin hücreleri. Yeşil: ij = 30 hiperbolü; içindeki hücreler 30'a kadarki bütün değerleri taşıyor. Alt şerit: 2…30 arası sayılar, asallar turuncu; hiçbiri bir hücrenin değeri değil. `paper/fig/sekil1_tablo.py` ile üretildi.
 
 ---
 
@@ -94,7 +106,7 @@ En derin açık problemler bu iki soru türünün buluştuğu yerde duruyor: a i
 
 $$(a + ud)(a + vd) = a + md \iff m = \frac{a(a-1)}{d} + a(u+v) + duv.$$
 
-Dolayısıyla tablo tam olarak **d, a(a − 1)'i böldüğünde** kendi üzerine kapanır. O zaman bileşik terimler, bazı u, v ≥ 0 için indisi m + 1 olanlardır (1. bölümdeki gibi ilk satır ve sütun silinmiş olarak). a = 1, d = 2 için dizi tek sayılardır ve koşul m = u + v + 2uv olur. Bu biçimdeki bütün indisleri atınca geriye tam olarak tek asalların indisleri kalır. Bu, Sundaram eleğidir [Aiyar 1934]. Genel formül, Sundaram yapısının başka modüllere bilinen genellemesinin kapalı biçimde yazılmış halidir.
+Dolayısıyla tablo tam olarak **d, a(a − 1)'i böldüğünde** kendi üzerine kapanır. O zaman bileşik terimler, ilki dışındaki iki terimin çarpımlarıdır (a = 1 olduğunda ilk terim birimdir ve 1. bölümdeki gibi silinir), yani bazı u, v ≥ 1 için indisi m + 1 olan terimler. a = 1, d = 2 için dizi tek sayılardır ve koşul m = u + v + 2uv olur. Bu biçimdeki bütün indisleri atınca geriye tam olarak tek asalların indisleri kalır. Bu, Sundaram eleğidir [Aiyar 1934]. Genel formül, Sundaram yapısının başka modüllere bilinen genellemesinin kapalı biçimde yazılmış halidir.
 
 **Yalnızca oran önemli.** Şimdi adım d herhangi bir reel sayı olsun, örneğin 0,001, ve çarpımları d biriminde ölçelim: x ⋆ y = xy/d. Her terim d·(r + n − 1) biçiminde yazılabilir, r = a/d, ve d sadeleşir:
 
@@ -110,7 +122,7 @@ dört çarpanın dördü de tablonun boşlukları. Bu, Hilbert'in 4'e bölümün
 
 "Asal" sözcüğü sessizce ikiye ayrılmış oldu. Bir eleman, başka iki elemanın çarpımı değilse **indirgenemezdir**: bu tablonun boşluğudur, ve her böyle tablonun boşlukları vardır. Bir çarpımı böldüğünde mutlaka çarpanlardan birini bölüyorsa **asaldır**: çarpanlara ayırmayı tek yapan budur. Pozitif tamsayıların tam tablosunda iki kavram çakışır. Bunun standart ispatı Öklid lemmasıdır; o da Öklid algoritmasından, yani **çıkarmadan** geçer. 10'dan başlayan tabloda çıkarma kümenin dışına taşar ve ispatın yürüyeceği yer kalmaz.
 
-Bütün yazının teması ilk kez burada görünüyor. Çarpma lifleri tek başlarına boşlukların *nerede* olduğunu belirler. Boşlukların asal gibi davranması, yani ayrışmanın tek olması, tamsayıların toplama yapısını zaten gerektirir. 6. bölüm aynı bağımlılıkla çok daha keskin bir biçimde karşılaşacak.
+Bütün yazının temasının ilk somut örneği burada. Çarpma lifleri tek başlarına boşlukların *nerede* olduğunu belirler. Boşlukların asal gibi davranması, yani ayrışmanın tek olması, tamsayıların toplama yapısını zaten gerektirir. 6. bölüm aynı bağımlılıkla çok daha keskin bir biçimde karşılaşacak.
 
 **2. bölümü yeniden üretmek.** Kapanış koşulu ve bileşik indis formülü, sekiz (a, d) çifti için kaba kuvvetle karşılaştırılıyor: `code/s02_aritmetik_dizi_genelleme.py`. Reel adım ve kaydırılmış tablo ifadeleri, depodaki 01. yazının §2 ekinde tam kesirli aritmetikle hesaplanıyor.
 
@@ -120,7 +132,7 @@ Bütün yazının teması ilk kez burada görünüyor. Çarpma lifleri tek başl
 
 1\. bölüm çarpma liflerini *tekrarlarıyla* saydı: hiperbolün altındaki hücreler. Bu sayım pürüzsüz ve iyi anlaşılmış. Oysa asallar tam iki hücreli liflerdir, ve bu bölümün sorusu onları bu türden sayımların içinden nasıl okuyacağımız. Cevap klasik ve Möbius'tan Riemann'a uzanıyor. Tablodan bakınca şekli basit: lif büyüklüklerinin bir toplamı asalları göremez, liflerin işaretli bir birleşimi görebilir, ve bu işaretli birleşim zeta fonksiyonunun sıfırlarına götürür.
 
-**Toplamlar lifleri görmez.** Akla gelen ilk deneme, kolay hesaplanan bir toplamı bir başkasından çıkarıp geriye asalların kalmasını ummak. Bu işe yaramaz, ve nedeni büyüme mertebeleri. Σ_{n≤N} n·d(n) ~ ½N² log N gibi tablo toplamları, ya da N'nin polinomları, b ≥ 0 olmak üzere N^a (log N)^b gibi büyür. N'ye kadarki asalların toplamı ise N²/(2 log N) gibi büyür: girdilerin hiçbirinde olmayan bir 1/log N çarpanı taşır, ve onların hiçbir doğrusal birleşimi bu çarpanı yaratamaz. Her lifin büyüklüğü bir toplamda görünür; *hangi* liflerin tam iki hücreli olduğu görünmez.
+**Toplamlar lifleri görmez.** Aşağıdaki, büyüme mertebeleri üzerine bir sezgi, bir teorem değil. Akla gelen ilk deneme, kolay hesaplanan bir toplamı bir başkasından çıkarıp geriye asalların kalmasını ummak. Bu işe yaramaz, ve nedeni büyüme mertebeleri. Σ_{n≤N} n·d(n) ~ ½N² log N gibi tablo toplamları, ya da N'nin polinomları, b ≥ 0 olmak üzere N^a (log N)^b gibi büyür. N'ye kadarki asalların toplamı ise N²/(2 log N) gibi büyür: girdilerin hiçbirinde olmayan bir 1/log N çarpanı taşır, ve onların hiçbir doğrusal birleşimi bu çarpanı yaratamaz. Her lifin büyüklüğü bir toplamda görünür; *hangi* liflerin tam iki hücreli olduğu görünmez.
 
 **İşaretli birleşimler görür: Möbius tersi.** "Tekrarıyla say"ı "bir kez say"a çeviren işlem Möbius tersidir. n'nin bölenleri üzerinde şu özdeşliktir:
 
@@ -146,7 +158,7 @@ Bu formül Glaisher'e uzanır [Glaisher 1891]. Tablonun dilinde, 1. bölümdeki 
 
 $$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).$$
 
-Toplam, ζ'nin aşikâr olmayan ρ = β + iγ sıfırları üzerindendir. Her sıfır 2x^β cos(γ log x − φ)/|ρ| biçiminde bir dalga katar. 1. bölümün u = log x değişkeninde bu, frekansları γ olan kosinüslerin toplamıdır. Yani asalların düzensizliği, tam olarak, frekansları zeta sıfırlarının yükseklikleri olan dalgaların üst üste binmesidir.
+Toplam, ζ'nin aşikâr olmayan ρ = β + iγ sıfırları üzerindendir. Her ρ, ρ̄ sıfır çifti 2x^β cos(γ log x − φ)/|ρ| biçiminde bir dalga katar. 1. bölümün u = log x değişkeninde bu, frekansları γ olan kosinüslerin toplamıdır. Yani asalların düzensizliği, tam olarak, frekansları zeta sıfırlarının yükseklikleri olan dalgaların üst üste binmesidir.
 
 **Sıfırları tablodan okumak.** Formül tersine de işletilebilir. ψ(x)'i 10⁷'ye kadar bir elekle hesaplayın, x'i çıkarın, √x'e bölün, ve u = log x'te Fourier dönüşümünü alın. Şekil 2 sonucu gösteriyor: spektrumun tepeleri ilk on sıfırda, γ₁ = 14,13'ten γ₁₀ = 49,77'ye kadar; hiçbir yerde karmaşık analiz kullanılmadı. Bir çarpım tablosundan başlayan bir hesabın ζ'nin sıfırlarını taşıması bir keşif değil; açık formülün görünür hale gelmesi. Ama yazının başlığındaki iddianın bildiğimiz en açık resmi: spektrum zaten tablonun içinde.
 
@@ -154,9 +166,9 @@ Toplam, ζ'nin aşikâr olmayan ρ = β + iγ sıfırları üzerindendir. Her s�
 
 *Şekil 2.* Üstte: 100 ≤ x ≤ 10⁷ için (ψ(x) − x)/√x, u = log x'e göre. Altta: u'daki Fourier dönüşümünün genliği; kesikli çizgiler ζ'nin ilk on sıfırı. `paper/fig/sekil2_psi_spektrum.py` ile üretildi.
 
-**Resmin göstermediği.** Riemann hipotezi her sıfır için β = ½ der. Spektrum buna kördür. Aynı veriyi √x yerine x^θ'ya, 0,3 ile 0,99 arasında herhangi bir θ için bölmek, tepelerin hiçbirini yüzde birkaçtan fazla kaydırmıyor: u'daki bir Fourier dönüşümü frekansları okur, genliğin üssünü değil. Daha kötüsü, √x'e bölmek β = ½'yi zaten *varsayıyor*. Sonlu bir hesap sıfırların var olduğunu ve dikey eksende nerede olduklarını gösterebilir; hangi dikey doğru üzerinde durduklarını gösteremez. Çünkü bu, ψ(x) − x'teki iptal hakkında bütün x'ler için bir ifadedir, ve sonlu bir aralık, doğrunun dışındaki bir sıfırın çok sonra ortaya çıkmasıyla tutarlıdır. İlk 10¹³ sıfır sayısal olarak kontrol edildi [Gourdon 2004], ve bu geri kalanlar hakkında hiçbir şey kanıtlamıyor.
+**Resmin göstermediği.** Riemann hipotezi her sıfır için β = ½ der. Spektrum buna kördür. Aynı veriyi √x yerine x^θ'ya, 0,3 ile 0,99 arasında herhangi bir θ için bölmek, tepelerin hiçbirini birkaç yüzdelikten (0,0x) fazla kaydırmıyor: u'daki bir Fourier dönüşümü frekansları okur, genliğin üssünü değil. Daha kötüsü, √x'e bölmek β = ½'yi zaten *varsayıyor*. Sonlu bir hesap sıfırların var olduğunu ve dikey eksende nerede olduklarını gösterebilir; hangi dikey doğru üzerinde durduklarını gösteremez. Çünkü bu, ψ(x) − x'teki iptal hakkında bütün x'ler için bir ifadedir, ve sonlu bir aralık, doğrunun dışındaki bir sıfırın çok sonra ortaya çıkmasıyla tutarlıdır. İlk 10¹³ sıfır sayısal olarak kontrol edildi [Gourdon 2004], ve bu geri kalanlar hakkında hiçbir şey kanıtlamıyor. Sonlu cisimlerde ise Riemann hipotezinin karşılığı bir teorem, ve ispatı ölçümden değil geometriden geliyor [Weil 1948]; 7. bölüm buna dönüyor.
 
-**3. bölümü yeniden üretmek.** Λ = μ ∗ log özdeşliği ve P(s) için Möbius formülü `code/s06_mobius_tersi.py` ile `code/s06_asal_zeta.py` dosyalarında sayısal olarak (10⁻¹⁵'e kadar) kontrol ediliyor; ilk altı sıfırın altısının da 0,05 içinde bulunduğu spektrum `code/s07_zeta_sifir_spektrum.py` dosyasında; β'ya körlük `code/s07_theta_korlugu.py` dosyasında.
+**3. bölümü yeniden üretmek.** Λ = μ ∗ log özdeşliği ve P(s) için Möbius formülü `code/s06_mobius_tersi.py` ile `code/s06_asal_zeta.py` dosyalarında sayısal olarak (10⁻¹⁵'e kadar) kontrol ediliyor; spektrum `code/s07_zeta_sifir_spektrum.py` (ilk altı sıfırı 0,05 içinde veriyor) ve `paper/fig/sekil2_psi_spektrum.py` (Şekil 2, on sıfır) dosyalarında; β'ya körlük `code/s07_theta_korlugu.py` dosyasında.
 
 ---
 
@@ -184,7 +196,7 @@ $$E(x) = \sum_{n \le x} \operatorname{rad}(n) - \frac{C}{2}x^2$$
 
 x^{5/4} cos((γ/2) log x − φ) dalgaları taşıdığını öngörüyor. Bu, bilinen bir mekanizmanın radikal karşılığı: karesiz sayılarda üreteç fonksiyonu ζ(s)/ζ(2s), ve sayma fonksiyonları ζ(2s)'nin sıfırlarını aynı biçimde taşıyor [örneğin Gorodetsky–Matomäki–Radziwiłł–Rodgers 2021].
 
-**Ölçüm.** Şekil 3, E(x)/x^{5/4}'ün u = log x'teki spektrumunu gösteriyor; 10³ ≤ x ≤ 10⁸, çarpım tablosu eleğinden tam olarak hesaplandı. En büyük beş tepesi 7,060, 10,505, 12,483, 16,474 ve 18,793'te; γ₁/2, γ₂/2, γ₃/2, γ₅/2 ve γ₆/2'ye 0,022 içinde. Alttaki panel kontrol: rad(n)/n oranları rastgele karıştırıldıktan sonra aynı hesap. Bu, ortalamayı ve x² büyümesini koruyor, aritmetiği siliyor. Böyle 200 kopyanın hiçbirinde en büyük beş tepeden üçten fazlası bir γ_k/2'nin yakınında değildi; radikal toplamında beşi de yakınında. Bu sınama, 10⁸ penceresi ve kopyalar hesaplanmadan önce önkayda alındı (depodaki KS-14c deneyi).
+**Ölçüm.** Şekil 3, E(x)/x^{5/4}'ün u = log x'teki spektrumunu gösteriyor; 10³ ≤ x ≤ 10⁸, çarpım tablosu eleğinden tam olarak hesaplandı. En büyük beş tepesi 7,060, 10,505, 12,483, 16,474 ve 18,793'te; γ₁/2, γ₂/2, γ₃/2, γ₅/2 ve γ₆/2'ye 0,022 içinde. Alttaki panel kontrol: rad(n)/n oranları rastgele karıştırıldıktan sonra, maliyet nedeniyle daha kısa x ≤ 10⁷ aralığında, aynı hesap. Bu, ortalamayı ve x² büyümesini koruyor, aritmetiği siliyor. Böyle 200 kopyanın hiçbirinde en büyük beş tepeden üçten fazlası bir γ_k/2'nin yakınında değildi; radikal toplamında beşi de yakınında. Bu sınama, 10⁸ penceresi ve kopyalar hesaplanmadan önce önkayda alındı (depodaki KS-14c deneyi).
 
 ![Şekil 3](../fig/figure3-tr.png)
 
@@ -192,7 +204,7 @@ x^{5/4} cos((γ/2) log x − φ) dalgaları taşıdığını öngörüyor. Bu, b
 
 **Ne söylüyor, ne söylemiyor.** Radikaller, ortalamada, asalların spektrumunu yarı frekanslarda taşıyor. Bölümü buraya koymamızın nedeni bu: abc'nin konusu olan nicelik aynı tabloda ve aynı sıfırlar üzerinden görünüyor. Ama bir ortalama tek tek sayılar hakkında hiçbir şey söylemez. E(x)'in spektrumu, belirli bir c'nin rad(abc)'den çok büyük olup olmadığını söyleyemez; abc'nin bütün içeriği ise bu. Ölçümün iki sınırını da belirtmek gerekiyor. Sıfır kopyaları sinyalden daha çok dalgalanıyor (x^{5/4} yerine x^{3/2} gibi); yani kontrol, aritmetiksiz dalgalanmaların γ/2 ile hizalanmadığını gösteriyor, aynı büyüklükteki her alternatifin başarısız olacağını değil. Ve γ₄/2 ≈ 15,21 en büyük beş tepe arasında değil; Şekil 3, onun da orada olduğunu gösteriyor: altıncı tepe, birincinin yaklaşık dörtte biri yüksekliğinde. Genliğinin neden küçük olduğunu incelemedik.
 
-**4. bölümü yeniden üretmek.** `code/tohum14c_radikal_spektrum_kontrol.py`; önkayıtlı protokolü ve sonuçları `audit/ks14c-*` altında. Kontrolü bir tasarım hatası yüzünden işlemeyen ilk koşu (depoda kayıtlı) `code/tohum14a_radikal_toplam_spektrum.py`.
+**4. bölümü yeniden üretmek.** `code/tohum14c_radikal_spektrum_kontrol.py`; önkayıtlı protokolü ve sonuçları `audit/ks14c-*` altında. Kontrolü bir tasarım nedeniyle işlemeyen ilk koşu (depoda kayıtlı) `code/tohum14a_radikal_toplam_spektrum.py`.
 
 ---
 
@@ -200,29 +212,29 @@ x^{5/4} cos((γ/2) log x − φ) dalgaları taşıdığını öngörüyor. Bu, b
 
 2–4\. bölümler çarpma liflerinde kaldı. Şimdi öteki aileye, A_s = {(i, j) : i + j = s} ters köşegenlerine dönüp 1. bölümün sorusunu soruyoruz: boşluklar onlarla nasıl kesişiyor? A_s'nin iki koordinatı da asal olan hücrelerinin sayısı
 
-$$r(s) = \#\{(p, q) : p + q = s,\ p, q \text{ asal}\},$$
+$$G(s) = \#\{(p, p') : p + p' = s,\ p, p' \text{ asal}\},$$
 
-ve Goldbach sanısı, her çift s ≥ 4 için r(s) > 0 olduğu ifadesi. 4·10¹⁸'e kadar kontrol edildi [Oliveira e Silva–Herzog–Pardi 2014] ve açık. Bu bölüm çoğunlukla 3–4. bölümlerin yöntemlerinin neden ona ulaşmadığı hakkında.
+ve Goldbach sanısı, her çift s ≥ 4 için G(s) > 0 olduğu ifadesi. 4·10¹⁸'e kadar kontrol edildi [Oliveira e Silva–Herzog–Pardi 2014] ve açık. Bu bölüm çoğunlukla 3–4. bölümlerin yöntemlerinin neden ona ulaşmadığı hakkında.
 
-**Kuyruklu yıldız ve açıklaması.** s'ye karşı çizildiğinde r(s) tek bir eğri değil, birkaç bant oluşturuyor: "Goldbach kuyruklu yıldızı" (Şekil 4a). Hardy ve Littlewood [Hardy–Littlewood 1923] hem büyüklüğü hem bantları öngördü:
+**Kuyruklu yıldız ve açıklaması.** s'ye karşı çizildiğinde G(s) tek bir eğri değil, birkaç bant oluşturuyor: "Goldbach kuyruklu yıldızı" (Şekil 4a). Hardy ve Littlewood [Hardy–Littlewood 1923] hem büyüklüğü hem bantları öngördü:
 
-$$r(s) \approx 2C_2 \prod_{\substack{p \mid s \\ p > 2}} \frac{p-1}{p-2} \int_2^{s-2} \frac{dt}{\log t \,\log(s-t)}, \qquad C_2 = \prod_{p > 2}\Big(1 - \frac{1}{(p-1)^2}\Big) \approx 0{,}6602.$$
+$$G(s) \approx 2C_2 \prod_{\substack{p \mid s \\ p > 2}} \frac{p-1}{p-2} \int_2^{s-2} \frac{dt}{\log t \,\log(s-t)}, \qquad C_2 = \prod_{p > 2}\Big(1 - \frac{1}{(p-1)^2}\Big) \approx 0{,}6602.$$
 
-s'yi bölen tek asallar üzerindeki çarpım, yani tekil seri, bantları yapan şey: 3'e bölünen bir s 2 çarpanı alır, 3'e ve 5'e bölünen 8/3, ve böyle devam eder. r(s)'yi bu tahmine bölmek kuyruklu yıldızı tek bir yatay buluta indiriyor (Şekil 4b). 1000 < s ≤ 20000 için oranın ortancası 0,955, ve değerlerin %98'i 0,83 ile 1,06 arasında; sistematik %4'lük eksik, formülün dışarıda bıraktığı alt mertebe terimlerden geliyor. Tahmin bir sanı, tek bir s için bile kanıtlanmadı; ama sayısal olarak kuyruklu yıldızda görünen her şeyi açıklıyor.
+s'yi bölen tek asallar üzerindeki çarpım, yani tekil seri, bantları yapan şey: 3'e bölünen bir s 2 çarpanı alır, 3'e ve 5'e bölünen 8/3, ve böyle devam eder. G(s)'yi bu tahmine bölmek kuyruklu yıldızı tek bir yatay buluta indiriyor (Şekil 4b). 1000 < s ≤ 20000 için oranın ortancası 0,955, ve değerlerin %98'i 0,83 ile 1,06 arasında; sistematik %4'lük eksiğin nereden geldiğini incelemedik (alt mertebe terimler, sayma kuralı ya da integralin sınırları adaylar). Tahmini HL(s) ile gösteriyoruz. Tahmin bir sanı, tek bir s için bile kanıtlanmadı; ama sayısal olarak kuyruklu yıldızda görünen her şeyi açıklıyor.
 
 ![Şekil 4](../fig/figure4-tr.png)
 
-*Şekil 4.* (a) s ≤ 20000 çift sayıları için r(s). (b) Aynısı, Hardy–Littlewood tahminine bölünmüş; çizgi 1. (c) Satır ve sütunları 1 + ε, 2 + ε, … (ε = 0,01) olan tablo, aynı birimle ölçülmüş: her hücrenin en yakın ızgara değerine uzaklığı, ε(i + j − 1) + ε² mod 1. Koyu bantlar ters köşegenler. `paper/fig/sekil4_toplama_lifi.py` ile üretildi.
+*Şekil 4.* (a) s ≤ 20000 çift sayıları için G(s). (b) Aynısı, Hardy–Littlewood tahminine bölünmüş; çizgi 1. (c) Satır ve sütunları 1 + η, 2 + η, … (η = 0,01) olan tablo, aynı birimle ölçülmüş: her hücrenin en yakın ızgara değerine uzaklığı, η(i + j − 1) + η² mod 1. Koyu bantlar ters köşegenler. `paper/fig/sekil4_toplama_lifi.py` ile üretildi.
 
-**Toplama lifinde sıfır yok.** 3. bölüm ζ'nin sıfırlarını, asal sayımını u = log x'te bir Fourier dönüşümünden geçirerek buldu. r(s) − HL(s) kalanını aynı boru hattından geçirmek düz bir spektrum veriyor. Depodaki deneyde (2·10⁶'ya kadar) en yüksek tepenin ortancaya oranı çarpma lifinde 11,1, toplama lifinde 1,9 çıktı, ve toplama lifinin tepelerinin hiçbiri sıfırlarla hizalanmadı. Nedeni yapısal: sıfırlar Euler çarpımından geliyor, Euler çarpımı da çarpma hakkında bir ifade. Toplama lifi asalları topluyor; tanımında hiçbir şey asallar üzerinden çarpanlara ayrılmıyor, ve bu yüzden içinde hiçbir şey açık formülün dalgalarını üretmiyor.
+**Noktasal kalanda sıfır yok.** 3. bölüm ζ'nin sıfırlarını, asal sayımını u = log x'te bir Fourier dönüşümünden geçirerek buldu. G(s) − HL(s) kalanını aynı boru hattından geçirmek düz bir spektrum veriyor. Depodaki deneyde (2·10⁶'ya kadar) en yüksek tepenin ortancaya oranı çarpma lifinde 11,1, toplama lifinde 1,9 çıktı, ve toplama lifinin tepelerinin hiçbiri sıfırlarla hizalanmadı. Bu, toplama lifinin sıfırlar hakkında hiçbir şey bilmediği biçiminde okunmamalı. Fujii, Riemann hipotezini varsayarak, Σ_{s≤N} G(s) *ortalamasının* sıfırlar üzerinden bir toplamla verilen ikincil bir terimi olduğunu gösterdi [Fujii 1991]; koşulsuz bir versiyonu da artık biliniyor. Sıfırlar, çarpma yoluyla tanımlanmış olan asalların kendileri üzerinden giriyor; ölçümümüzün gösterdiği yalnızca, bu aralıkta noktasal kalanda görünmedikleri.
 
-**Çarpma lifinin içinde saklı toplama lifi.** 2\. bölüm, r, r + 1, r + 2, … satırlı kaydırılmış tablonun tam olarak r tamsayı olduğunda kendi üzerine kapandığını gösterdi. ε küçük olmak üzere r = 1 + ε alın. İki elemanın çarpımı ızgarayı şu kadar ıskalıyor:
+**Çarpma lifinin içinde saklı toplama lifi.** 2\. bölüm, r, r + 1, r + 2, … satırlı kaydırılmış tablonun tam olarak r tamsayı olduğunda kendi üzerine kapandığını gösterdi. η küçük olmak üzere r = 1 + η alın. İki elemanın çarpımı ızgarayı şu kadar ıskalıyor:
 
-$$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \varepsilon(i + j - 1) + \varepsilon^2 \pmod 1,$$
+$$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \eta(i + j - 1) + \eta^2 \pmod 1,$$
 
-ve bu, birinci mertebede yalnızca i + j'ye bağlı. Yani tamsayıya yakın tablo, çarpımlarının ızgarayı ne kadar ıskaladığı üzerinden bakıldığında, toplama tablosu: çarpımların ızgaraya neredeyse düştüğü hücreler ters köşegenler boyunca, 1/ε aralıklı bantlar oluşturuyor (Şekil 4c). Toplama lifine bu yeni bakışın, asal çiftleri hakkında kuyruklu yıldızın göstermediği bir şey göstermesini ummak cazip. Göstermiyor. Bant üyeliği yalnızca s'ye bağlı olduğu için, bir bant üzerindeki asal çiftlerin sayısı, bandın s değerleri üzerinden r(s)'lerin toplamı; ve beş ε değeriyle yapılan önkayıtlı bir sınamada bantlar, Hardy–Littlewood formülünün o s'ler için zaten öngördüğünün ötesinde hiçbir şey taşımadı (depodaki KS-16 deneyi). Görünen tek fazlalık, ε = 0,01'de %9, bantların s ≈ 100k üzerine düşmesinden geliyordu; orada tekil seri büyük, çünkü 100 = 2²·5².
+ve bu, birinci mertebede yalnızca i + j'ye bağlı. Yani tamsayıya yakın tablo, çarpımlarının ızgarayı ne kadar ıskaladığı üzerinden bakıldığında, toplama tablosu: çarpımların ızgaraya neredeyse düştüğü hücreler ters köşegenler boyunca, 1/η aralıklı bantlar oluşturuyor (Şekil 4c). Toplama lifine bu yeni bakışın, asal çiftleri hakkında kuyruklu yıldızın göstermediği bir şey göstermesini ummak cazip. Göstermiyor. Bant üyeliği yalnızca s'ye bağlı olduğu için, bir bant üzerindeki asal çiftlerin sayısı, bandın s değerleri üzerinden G(s)'lerin toplamı; ve beş η değeriyle yapılan önkayıtlı bir sınamada bantlar, Hardy–Littlewood formülünün o s'ler için zaten öngördüğünün ötesinde hiçbir şey taşımadı (depodaki KS-16 deneyi). η = 0,01'de bantlar üzerindeki asal çiftlerin ham payı tablo ortalamasından %9 yüksekti; her s kendi Hardy–Littlewood tahminiyle karşılaştırılınca bu fazlalık kayboluyor, çünkü bantlar 5'e bölünen, dolayısıyla tekil serisi daha büyük olan s ≈ 100k değerlerine düşüyor.
 
-**İki lif neden karışmıyor.** 1\. bölüm, logaritmanın çarpma liflerini düzleştirip toplama liflerini büktüğü, ve hiçbir koordinat değişikliğinin bir nokta kümesini iki işlem için birden eşit aralıklı yapamadığı gözlemiyle bitmişti. Erdős ve Szemerédi'nin bir teoremi bunu nicel hale getiriyor: sonlu bir A pozitif tamsayı kümesi için, sabit bir δ > 0 ile, A + A ve A · A'dan en az biri |A|^{1+δ} büyüklüğünde [Erdős–Szemerédi 1983]. Bir küme iki işlem altında birden kapalıymış gibi görünemez. Goldbach, çarpma yoluyla tanımlanmış bir kümenin, asalların, toplama lifi hakkında bir şey soruyor. 3. bölümün analitik makinesi çarpma tarafında yaşıyor; toplama tarafında çalışan elek yöntemleri ise bilinen bir engele, parite problemine çarpıyor: tek asal çarpanlı sayıları iki asal çarpanlı sayılardan ayıramıyorlar. Her büyük çift sayının, q bir asal ya da iki asalın çarpımı olmak üzere p + q biçiminde yazılabildiğini söyleyen Chen teoremi [Chen 1973], eleğin ulaşabildiği en yakın nokta.
+**İki lif neden karışmıyor.** 1\. bölümde belirtildiği gibi, hiçbir koordinat değişikliği bir nokta kümesini iki işlem için birden eşit aralıklı yapmaz. Erdős ve Szemerédi'nin bir teoremi bunu nicel hale getiriyor: sonlu bir A pozitif tamsayı kümesi için, sabit bir c₀ > 0 ile, A + A ve A · A'dan en az biri |A|^{1+c₀} büyüklüğünde [Erdős–Szemerédi 1983]. Goldbach, çarpma yoluyla tanımlanmış bir kümenin, asalların, toplama lifi hakkında bir şey soruyor. 3. bölümün analitik makinesi çarpma tarafında yaşıyor. Asallar hakkındaki toplama sorularının ana aracı olan elek yöntemleri ise bilinen bir engele, parite problemine çarpıyor: tek asal çarpanlı sayıları iki asal çarpanlı sayılardan ayıramıyorlar. Her büyük çift sayının, p′ bir asal ya da iki asalın çarpımı olmak üzere p + p′ biçiminde yazılabildiğini söyleyen Chen teoremi [Chen 1973], eleğin ulaşabildiği en yakın nokta.
 
 **5. bölümü yeniden üretmek.** Spektrum karşılaştırması `code/tohum4_goldbach_spektrum.py` dosyasında (depodaki 04. yazı); moiré bantları, önkayıtlı protokolü ve kontrolüyle, `code/tohum16_moire_bantlari.py` ve `audit/ks16-*` altında.
 
@@ -238,7 +250,7 @@ $$q(a, b, c) = \frac{\log c}{\log \operatorname{rad}(abc)}.$$
 
 abc sanısı [Masser 1985; Oesterlé 1988], her ε > 0 için aralarında asal üçlülerden yalnızca sonlu tanesinin q > 1 + ε olduğunu söyler. Bilinen en yüksek kalite, q ≈ 1,6299, 2 + 3¹⁰·109 = 23⁵ üçlüsüne ait (Reyssat buldu). Deponun çarpım tablosu eleğiyle c ≤ 10⁴ olan 15.198.742 aralarında asal üçlünün hepsi incelendi: 121'inde q > 1, yani payları 8·10⁻⁶; en büyüğü q ≈ 1,568, 1 + 2·3⁷ = 5⁴·7 için. Yüksek kaliteli üçlüler kuvvetlerden yapılmış: bunlarda a, b, c'den en az ikisi çoğunlukla tekrarlanan asallardan oluşuyor. (Bu ifadenin önkayıtlı nicel bir biçimi, a = 1 olan üçlüler yüzünden %90 eşiğine karşı 22'de 19 ile kıl payı çürüdü; depo çürütmeyi saklıyor.)
 
-**Polinom durumu bir teorem.** Tamsayıların yerine bir cisim üzerindeki polinomları koyun. Mason–Stothers teoremi [Stothers 1981; Mason 1984] şunu söyler: a, b, c aralarında asal ve hepsinin türevi sıfır değilken a + b = c ise
+**Polinom durumu bir teorem.** Tamsayıların yerine bir cisim üzerindeki polinomları koyun. Mason–Stothers teoremi [Stothers 1981; Mason 1984] şunu söyler: a, b, c aralarında asal ve türevlerinin hepsi birden sıfır değilken a + b = c ise
 
 $$\max(\deg a, \deg b, \deg c) \le \deg \operatorname{rad}(abc) - 1.$$
 
@@ -250,21 +262,21 @@ Kalite dilinde, istisnasız ve ε'suz her zaman q < 1. İspat birkaç satır [Sn
 
 *Şekil 5.* Kalitenin dağılımı. Solda: c ≤ 10⁴ olan bütün aralarında asal a + b = c üçlüleri; kırmızı, q > 1 olan 121 üçlü. Sağda: 𝔽₂[t]'de derecesi en fazla 10 olan bütün aralarında asal a + b = c üçlüleri; mavi, türevi sıfır olmayanlar, hepsi 1'in altında; kırmızı, q = 4'e kadar çıkan kare üçlüleri. `paper/fig/sekil5_kalite.py` ile üretildi.
 
-**Tablonun türev olarak sunduğu.** ℤ'de Leibniz kuralına uyan dönüşüm sıkıntısı yok. Her asala bir sayı olmak üzere c_p'lerin herhangi bir seçimi bir tane veriyor:
+**Tablonun türev olarak sunduğu.** ℤ'de Leibniz kuralına uyan dönüşüm sıkıntısı yok. Her asala bir sayı olmak üzere w_p'lerin herhangi bir seçimi bir tane veriyor:
 
-$$D(n) = n \sum_p v_p(n)\, c_p, \qquad D(mn) = D(m)\,n + m\,D(n).$$
+$$D(n) = n \sum_p v_p(n)\, w_p, \qquad D(mn) = D(m)\,n + m\,D(n).$$
 
-1\. bölümün logaritmik koordinatlarında bu çok basit: D(n)/n, (v_p(n)) üs vektörünün, yani n'nin çarpma lifleri arasındaki konumunun doğrusal bir fonksiyonu. c_p = 1/p ile bu aritmetik türev, n′ = n Σ v_p(n)/p [Barbeau 1961; Ufnarovski–Åhlander 2003]. Hiçbirinde olmayan şey toplamsallık: ℤ'de Leibniz kuralına uyan tek toplamsal dönüşüm sıfır, çünkü toplamsallık D(n) = n·D(1) = 0'ı zorluyor. Yani ispatın c′ = a′ + b′'yü kullanan adımı kırılıyor, ve ölçülebilir bir miktarla kırılıyor. Δ = c′ − a′ − b′ yazın. O zaman
+1\. bölümün logaritmik koordinatlarında bu çok basit: D(n)/n, (v_p(n)) üs vektörünün, yani n'nin çarpma lifleri arasındaki konumunun doğrusal bir fonksiyonu. w_p = 1/p ile bu aritmetik türev, n′ = n Σ v_p(n)/p [Barbeau 1961; Ufnarovski–Åhlander 2003]. Hiçbirinde olmayan şey toplamsallık: ℤ'de Leibniz kuralına uyan tek toplamsal dönüşüm sıfır, çünkü toplamsallık D(n) = n·D(1) = 0'ı zorluyor. Yani ispatın c′ = a′ + b′'yü kullanan adımı kırılıyor, ve ölçülebilir bir miktarla kırılıyor. Δ = c′ − a′ − b′ yazın. O zaman
 
 $$(a′b − ab′) − (a′c − ac′) = a\,\Delta,$$
 
 ve c'nin kuvvetli kısmı ikinci Wronskian'ı bölüyor, ama genelde birinciyi bölmüyor. Depodaki deneyde c ≤ 10⁴ olan üçlülerin %99,993'ünde Δ ≠ 0, ve c'nin kuvvetli kısmının birinci Wronskian tarafından yakalanan payının ortancası 0 (𝔽₂[t]'de, pozitif kontrol olarak, aynı ölçüm 24.124 üçlünün hepsinde 1 veriyor). Kusur tam olarak yüksek kaliteli üçlülerde yoğunlaşıyor. Kalitesi 1,568 olan 1 + 4374 = 4375'te, c = 5⁴·7'nin 5³ çarpanı Wronskian'a hiç girmiyor.
 
-**Pasten'in türevleri.** Sabit bir türev işe yaramaz, ama her üçlü için ayrı seçilebilir. Pasten [Pasten 2022], c_p'lerin üçlüye bağlı olmasına ve değerlerini sabit sonlu bir kümeden almasına izin veriyor, toplamsallığı da yalnızca o üçlü için istiyor: değerler üzerinde tek bir doğrusal koşul. Böyle türevler Siegel lemmasıyla var, ve Pasten bunların büyüklüğüne c cinsinden bir sınırın abc'ye denk olduğunu gösteriyor: onun ifadesiyle bir "küçük türevler sanısı" abc'yi gerektiriyor ve tersi de doğru. Laniewski ve Müller [Laniewski–Müller 2026], beş yüksek kaliteli üçlü için en küçük böyle türevi kaba kuvvetle hesapladı (Reyssat üçlüsü için büyüklüğü 601), ve a, b ya da c'nin türevinin her zaman c/rad(abc)'yi aştığını, dolayısıyla eşitsizliğin ek bir tahmin olmadan kaliteyi sınırlamadığını gösterdi. Beş değerin beşini de yeniden ürettik (depoda `code/pasten_turev.py`). Deponun aritmetik türev için toplamsallık kusuru ölçümü, Pasten'in sorusunun sabit türevli, saf bir hali çıktı; literatür oradaki yenilik iddiamızı düzeltti.
+**Pasten'in türevleri.** Sabit bir türev işe yaramaz, ama her üçlü için ayrı seçilebilir. Pasten [Pasten 2022], w_p'lerin üçlüye bağlı olmasına ve değerlerini sabit sonlu bir kümeden almasına izin veriyor, toplamsallığı da yalnızca o üçlü için istiyor: değerler üzerinde tek bir doğrusal koşul. Böyle türevler Siegel lemmasıyla var, ve Pasten bunların büyüklüğünü abc'ye bağlıyor: onun ifadesiyle bir "küçük türevler sanısı" abc'yi gerektiriyor. Laniewski ve Müller [Laniewski–Müller 2026, hakemsiz], beş yüksek kaliteli üçlü için en küçük böyle türevi kaba kuvvetle hesapladı (Reyssat üçlüsü için büyüklüğü 601), ve a, b ya da c'nin türevinin her zaman c/rad(abc)'yi aştığını kanıtladı; dolayısıyla eşitsizlik ek bir tahmin olmadan kaliteyi sınırlamıyor. Beş değerin beşini de yeniden ürettik (depoda `code/pasten_turev.py`).
 
 **Bu, iki lifi nerede bırakıyor.** Polinomlardaki ispat, iki life birden saygı gösteren tek bir nesne kullanıyor, türevi: Leibniz üzerinden çarpımsal, tanım gereği toplamsal. ℤ'de her aday çarpma liflerine saygı gösteriyor, ve eksik toplamsallığın bedeli tam olarak aΔ terimi. Bu, 2. bölümdeki temanın, indirgenemezlerin asal olduğunun ispatının çıkarmaya ihtiyaç duyduğu yerdeki temanın, en keskin biçimi. abc sanısı, böyle bir türevi olmayan tamsayıların yine de varmış gibi davranıp davranmadığını soruyor.
 
-**6. bölümü yeniden üretmek.** ℤ'de kalite: `code/tohum13_abc_kalite.py` (KS-13); 𝔽₂[t] ve 𝔽₃[t]'de Mason–Stothers: `code/tohum14b_mason_stothers.py` (KS-14b); toplamsallık kusuru ve yakalama oranı: `code/tohum15_tablo_turevi.py` (KS-15); Pasten türevleri: `code/pasten_turev.py`. Her deneyin önkayıtlı protokolü `audit/` altında.
+**6. bölümü yeniden üretmek.** ℤ'de kalite: `code/tohum13_abc_kalite.py` (KS-13); 𝔽₂[t]'de (depoda 𝔽₃[t]'de de) Mason–Stothers: `code/tohum14b_mason_stothers.py` (KS-14b); toplamsallık kusuru ve yakalama oranı: `code/tohum15_tablo_turevi.py` (KS-15); Pasten türevleri: `code/pasten_turev.py`. Her deneyin önkayıtlı protokolü `audit/` altında.
 
 ---
 
@@ -280,7 +292,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 
 Çarpım bir boyut eklemiyor. Ortada ne bir yüzey var, ne içinde bir köşegen, ne de yapılacak bir kesişim kuramı. Aynı eksiklik 6. bölümde başka bir biçimde görünmüştü. Mason–Stothers bir d/dt türevine ihtiyaç duyuyor; bu türev var, çünkü bir fonksiyon cisminin altında bir k taban cismi var, ve k üzerindeki türevler toplamsal. Tamsayıların altında hiçbir şey yok: ℤ başlangıç halkası, ve "taban üzerinden" bir türev, ℤ'nin ℤ üzerinden bir türevi olmak zorunda, ki o da sıfır. Tablonun sunduğu her Leibniz dönüşümünün toplamsal olamamasının nedeni bu. Eksik yüzey ile eksik türev, aynı eksik tabanın iki yüzü.
 
-**Tek elemanlı cisim.** ℤ'nin yine de daha derin bir taban, bir "tek elemanlı cisim" 𝔽₁ üzerinde bir eğri olması gerektiği fikri Tits'e uzanıyor [Tits 1957], ve Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes ve Consani [Connes–Consani 2016] ve başkaları tarafından bir programa dönüştürüldü. Bu kuramların iki özelliği bu yazının resmiyle örtüşüyor. Birincisi, birçoğu yalnızca çarpma monoidinden başlıyor: Deitmar'ın 𝔽₁ üzerindeki şemaları monoidlerden kuruluyor, Connes ve Consani'nin "aritmetik site"si de tropik bir yapıyla ℕ^× çarpma yarıgrubu üzerine kuruluyor. Bizim dilimizle, çarpma liflerini tutup toplama liflerini bir kenara koyuyorlar, ve sonra toplamayı geri getirmenin bir yolunu bulmak zorunda kalıyorlar. Lorscheid'in blueprint'leri bunu, monoidin yanına hangi toplama ilişkilerinin geçerli olduğunu kaydederek yapıyor. İkincisi, 3. bölümde "tekrarıyla say"ı "bir kez say"a çeviren işlemin 1 + 1 = 1 olan, idempotent bir versiyonu var; Boole yarıhalkası {0, 1} ve bu kuramların tropik yarıhalkaları o dünyada, "karakteristik bir"de yaşıyor. Orada hiçbir şey birbirini götürmüyor, çünkü çıkarma yok, ve bir iptal ifadesi olan Riemann hipotezi doğrudan yazılamıyor. Yapılar var ve veriyi taşıyorlar; teorem gelmedi.
+**Tek elemanlı cisim.** ℤ'nin yine de daha derin bir taban, bir "tek elemanlı cisim" 𝔽₁ üzerinde bir eğri olması gerektiği fikri Tits'e uzanıyor [Tits 1957], ve Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes ve Consani [Connes–Consani 2016] ve başkaları tarafından bir programa dönüştürüldü. Bu kuramların iki özelliği bu yazının resmiyle örtüşüyor. Birincisi, birçoğu yalnızca çarpma monoidinden başlıyor: Deitmar'ın 𝔽₁ üzerindeki şemaları monoidlerden kuruluyor, Connes ve Consani'nin "aritmetik site"si de tropik bir yapıyla ℕ^× çarpma yarıgrubu üzerine kuruluyor. Bizim dilimizle, çarpma liflerini tutup toplama liflerini bir kenara koyuyorlar, ve sonra toplamayı geri getirmenin bir yolunu bulmak zorunda kalıyorlar. Lorscheid'in blueprint'leri bunu, monoidin yanına hangi toplama ilişkilerinin geçerli olduğunu kaydederek yapıyor. İkincisi, "bir kez say"ın Möbius işaretlerine hiç ihtiyaç duymayan idempotent bir biçimi var, birleşim: orada 1 + 1 = 1; Boole yarıhalkası {0, 1} ve bu kuramların tropik yarıhalkaları o dünyada, "karakteristik bir"de yaşıyor. Orada hiçbir şey birbirini götürmüyor, çünkü çıkarma yok, ve bir iptal ifadesi olan Riemann hipotezi doğrudan yazılamıyor. Yapılar var ve veriyi taşıyorlar; teorem gelmedi.
 
 **Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi?
 
@@ -296,13 +308,52 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 | İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
 | İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
 
-Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden basit yapmıyor.
+Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden basit yapmıyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
 
 ## Yöntem üzerine bir not (taslak)
 
-Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve çürütme koşulları her koşudan önce yazıldı, çürüyen hipotezler saklandı. Protokoller, kod ve sonuçlar, hash'lerle birbirine bağlı olarak eşlik eden depoda duruyor. Türetmeler, kod ve denetim bir yapay zekâ modelinin (Claude, Anthropic) desteğiyle yapıldı; sorular, yön ve her ifadenin sorumluluğu yazara aittir.
+Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve çürütme koşulları her koşudan önce yazıldı, çürüyen hipotezler saklandı. Protokoller, kod ve sonuçlar, hash'lerle birbirine bağlı olarak eşlik eden depoda duruyor. Türetmeler, kod ve denetim bir yapay zekâ modelinin (Claude, Anthropic) desteğiyle yapıldı; sorular, yön ve her ifadenin sorumluluğu yazara aittir. Literatür taraması, çalışma sırasında yapılan iki yenilik iddiasını düzeltti: 6. bölümdeki toplamsallık kusuru Pasten'in sorusunun sabit türevli, saf bir hali çıktı, ve Pasten türevleri Laniewski ve Müller tarafından zaten hesaplanmıştı. İki düzeltme de depoda saklanıyor.
 
-## Kaynaklar (tamamlanacak)
+## Kaynaklar
 
-İngilizce metindeki kaynak listesiyle aynı (alfabetik, 2026-12-12'de web kaynaklarıyla doğrulandı).
+*Alfabetik; 2026-12-12'de web kaynaklarıyla doğrulandı. İngilizce metindeki listeyle aynı.*
+
+- V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
+- E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
+- J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
+- A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
+- P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
+- V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
+- V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
+- P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), no. 13, 41–49.
+- P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
+- P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.
+- K. Ford, The distribution of integers with a divisor in a given interval, *Ann. of Math.* (2) 168 (2008), 367–433.
+- A. Fujii, An additive problem of prime numbers, *Acta Arith.* 58 (1991), 173–179.
+- A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Pure and Applied Mathematics 278, Chapman & Hall/CRC, 2006.
+- J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
+- O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
+- X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height, preprint, 2004, http://numbers.computation.free.fr/Constants/Miscellaneous/zetazeros1e13-1e24.pdf
+- J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
+- G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
+- Laurent Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, *Invent. Math.* 147 (2002), 1–241.
+- Vincent Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale, *J. Amer. Math. Soc.* 31 (2018), 719–891.
+- R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
+- O. Lorscheid, The geometry of blueprints. Part I: Algebraic background and scheme theory, *Adv. Math.* 229 (2012), 1804–1846.
+- H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
+- Yu. I. Manin, Lectures on zeta functions and motives (according to Deninger and Kurokawa), *Astérisque* 228 (1995), 121–163.
+- R. C. Mason, *Diophantine Equations over Function Fields*, LMS Lecture Note Series 96, Cambridge University Press, 1984.
+- D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
+- J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
+- H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
+- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
+- T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
+- N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
+- W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370.
+- G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
+- J. Tits, Sur les analogues algébriques des groupes semi-simples complexes, in *Colloque d'algèbre supérieure*, Bruxelles 1956, Centre Belge de Recherches Mathématiques, Louvain, 1957.
+- V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
+- A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.
