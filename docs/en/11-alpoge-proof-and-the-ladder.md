@@ -335,3 +335,18 @@ None of them tests the proof.
 ## KS-09–12 — 29 November 2026
 
 KS-09–11 and article 11's pending proposal KS-12 were run: [KS-09](17-experiment-seed9-chebyshev-principle.md) 5/5, [KS-10](18-experiment-seed10-stepanov-ingredients.md) four of four ingredients (the method itself open), [KS-11](19-experiment-seed11-gain-cost.md) 4/4, [KS-12](20-experiment-seed12-auxiliary-primes.md) 5/5. The "not run" statements above record the design moment.
+
+## Update — 11 December 2026: build, axioms and `anyGeometry`
+
+**Source caveat:** None of the findings in this section was run in this project. They are relayed from a secondary preliminary review note, which relies on an independent audit, *arXiv 2611.37492* (Independent build and dependency audit of the Alpöge RH Lean archive). The tags record how each finding is stated in that source. Until the paper itself has been read and the results confirmed, none of them counts as this project's own [K] measurement.
+
+- **Build [K, relayed]:** The archive builds without errors under Lean 4.33.1. The "no full build" statements above are a historical record.
+- **`#print axioms` [K, relayed]:** The main theorem has Mathlib's `RiemannHypothesis` type. It reaches only the three standard axioms: `propext`, `Classical.choice`, `Quot.sound`. This answers the point deferred above with "the final word is in `#print axioms`". There is no `sorryAx` and no project-specific axiom.
+- **Nielsen's finding [K, relayed]:** The predicate `anyGeometry`, whose value is `True`, lies in the proof's dependency closure. The meaningful `geoOf`, which carries the geometric data, does not.
+- **The audit's verdict [H]:** The kernel accepted the archive, but the archive is not understood. Nielsen's criticism does not show that the proof is invalid either. One check is still open: is the geometry certificate actually used, or does the `True` predicate make that step vacuous? This check has not been run yet. If it is run, the result bears directly on point 3 of [Four effects on the ladder](#four-effects-on-the-ladder). The load of rung 7 (Galois/geometry) in the proof was already read as light; a vacuous step would strengthen that reading.
+
+### Effect on the ladder
+
+- [H] The "note for 09" and "claim to add to the audit" proposals above no longer wait on the build and axiom conditions. The expert-review condition is still open. Kernel acceptance alone is not enough to downgrade the claim that "every upper rung hits the same cliff".
+- [S] The same "statement fidelity" check can be applied to `Statements.lean`. The risk looks low because all five statements rest on Mathlib definitions; even so, whether the hypotheses are vacuously true should be checked separately.
+- The 7 December abc announcement (41 files, every proof a `sorry`) is outside the scope of this piece. Among the announced results, the "second approach to Dirichlet GRH" is a candidate for comparison with the Seed 3 line once its statement is published.

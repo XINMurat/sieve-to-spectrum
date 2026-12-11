@@ -339,3 +339,18 @@ Hiçbiri ispatı sınamaz.
 ## KS-09–12 — 29 Kasım 2026
 
 KS-09–11 ve 11. yazının bekleyen önerisi KS-12 koşuldu: [KS-09](17-deney-tohum9-chebyshev-ilkesi.md) 5/5, [KS-10](18-deney-tohum10-stepanov-parcalari.md) dört parçanın dördü (yöntemin kendisi açık), [KS-11](19-deney-tohum11-kazanc-maliyet.md) 4/4, [KS-12](20-deney-tohum12-yardimci-asallar.md) 5/5. Yukarıdaki "çalıştırılmadı" ifadeleri tasarım anının kaydıdır.
+
+## Güncelleme — 11 Aralık 2026: derleme, aksiyomlar ve `anyGeometry`
+
+**Kaynak uyarısı:** Bu bölümdeki bulgular bu projede koşulmadı. İkincil bir ön inceleme notundan aktarılıyor. O notun dayandığı bağımsız denetim *arXiv 2611.37492* (Independent build and dependency audit of the Alpöge RH Lean archive). Etiketler aktarılan bulgunun kaynakta nasıl verildiğini gösteriyor. Asıl makale okunup sonuçlar teyit edilmeden, hiçbiri bu projenin kendi [K] ölçümü sayılmamalı.
+
+- **Derleme [K, aktarım]:** Arşiv Lean 4.33.1 ile hatasız derleniyor. Yukarıdaki "tam derleme yapılmadı" ifadeleri tarihsel kayıttır.
+- **`#print axioms` [K, aktarım]:** Ana teorem Mathlib'in `RiemannHypothesis` tipine sahip. Yalnızca standart üç aksiyoma ulaşıyor: `propext`, `Classical.choice`, `Quot.sound`. Böylece "kesin söz `#print axioms`'tadır" diye bekletilen nokta yanıtlanmış oluyor. `sorryAx` ya da projeye özgü bir aksiyom yok.
+- **Nielsen bulgusu [K, aktarım]:** Değeri `True` olan `anyGeometry` predikatı ispatın bağımlılık kapanışında. Anlamlı geometri verisini taşıyan `geoOf` ise değil.
+- **Denetimin hükmü [H]:** Arşivi çekirdek kabul etmiş, ama arşiv anlaşılmış değil. Nielsen eleştirisi de ispatın geçersiz olduğunu göstermiyor. Açık kalan kontrol, geometri sertifikasının fiilen kullanılıp kullanılmadığı: `True` predikatı ilgili adımı boşa düşürüyor mu? Bu kontrol henüz koşulmadı. Koşulursa sonuç doğrudan [Merdivene dört etki](#merdivene-dört-etki)'nin 3. maddesine bağlanır. 7. basamağın (Galois/geometri) ispattaki yükü zaten zayıf okunmuştu; boşa düşüyorsa bu okuma güçlenir.
+
+### Merdivene etkisi
+
+- [H] Yukarıdaki "09'a not" ile "Denetime eklenecek iddia" önerileri, derleme ve aksiyom koşulu açısından artık bekletilmiyor. Uzman incelemesi koşulu ise hâlâ açık. Tek başına çekirdek kabulü, "her üst basamak aynı uçuruma çarpar" iddiasını düşürmeye yetmez.
+- [S] Aynı "ifade sadakati" bakışı `Statements.lean`'e de uygulanabilir. Beş ifade Mathlib tanımlarına dayandığı için risk düşük görünüyor; yine de varsayımların boş yere doğru olmadığı ayrıca kontrol edilmeli.
+- 7 Aralık'taki abc duyurusu (41 dosya, ispatların tamamı `sorry`) bu yazının kapsamı dışında. Duyurulan sonuçlardan "Dirichlet GRH'ye ikinci yaklaşım" ise ifadesi yayımlandığında Tohum 3 hattıyla karşılaştırılmaya aday.

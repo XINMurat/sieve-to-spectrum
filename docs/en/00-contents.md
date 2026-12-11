@@ -76,7 +76,7 @@ correctness is not assessed.
 
 **`12-post-lean-kiyas-seeds.md`** — Four seeds (KS-05–08) turned from the Lean
 reading into small, preregistered checks. The seed record stays [S]; results
-are in 13–16.
+are in 13–16. Addenda: KS-09–11 and, after the abc announcement, KS-13.
 
 ### Methodology and experiments
 
@@ -123,6 +123,14 @@ series with a four-experiment summary.
 **`19-experiment-seed11-gain-cost.md`** — KS-11. Linear gain, quadratic cost: the exponent ½ (4/4, cartoon model).
 
 **`20-experiment-seed12-auxiliary-primes.md`** — KS-12. The original's prime pairs come down to Seed 3's four characters; the shortened proof's splitting claim checked for 256 primes (5/5).
+
+**`21-experiment-seed13-abc-quality.md`** — KS-13. The multiplication-table sieve reads abc quality up to c ≤ 10⁴; controls passed, the preregistered claim P1 was refuted (19/22 = 86.4 % < 90 %).
+
+**`22-experiment-seed14-two-faces-of-the-shadow.md`** — KS-14a/b. The radical sum's error term shows peaks at γ/2 (the control failed); Mason–Stothers over 𝔽_p[t] holds without exception in 2.6 million triples.
+
+**`23-experiment-seed15-table-derivative.md`** — KS-15. The table's Leibniz derivative captures the powerful parts of a and b but misses c's (median κ = 0); the gap is exactly the additivity defect a·Δ. κ_F = 1 in 𝔽₂[t].
+
+**`24-experiment-seed16-moire-bands.md`** — KS-16. The moiré bands of the r → 1 limit are addition fibers; they carry no information about prime pairs beyond r(s) and Hardy–Littlewood (the same negative result as Seed 4).
 
 ---
 

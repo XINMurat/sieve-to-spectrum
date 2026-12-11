@@ -1,0 +1,83 @@
+{
+  "utc": "2026-12-11T19:58:45.058792+00:00",
+  "python": "3.14.3",
+  "numpy": "2.4.4",
+  "protocol_sha256": "c178dafbd6f21ea4d4e4fea27e0890a74f73d3c0338311705ad7a55cc8a9dc5b",
+  "script_sha256": "09d42f201d2411e8cf0c2f16d1528f6780414fc4223a03e8afba488bfeec4406",
+  "instrument_gate": {
+    "G1_reduction_identity": true,
+    "G2_fft_equals_brute": true,
+    "G3_deviation_formula": true,
+    "passed": true
+  },
+  "N": 20000,
+  "tol": 0.02,
+  "checks": [
+    {
+      "name": "P1_no_extra_information",
+      "passed": true
+    }
+  ],
+  "per_eps": [
+    {
+      "eps": 0.01,
+      "band_size": 797,
+      "odd_share": 0.4993726474278545,
+      "rho": -0.04564819009797328,
+      "null_p1": -0.04800942086569104,
+      "null_p99": -0.033637254933583695,
+      "null_percentile_of_obs": 34.0,
+      "inside": true,
+      "prime_pair_share_band": 0.015670102422638613,
+      "prime_pair_share_all": 0.014393858815986382
+    },
+    {
+      "eps": 0.007,
+      "band_size": 797,
+      "odd_share": 0.4993726474278545,
+      "rho": -0.04430265149076135,
+      "null_p1": -0.046172837756039656,
+      "null_p99": -0.039236226719821674,
+      "null_percentile_of_obs": 17.0,
+      "inside": true,
+      "prime_pair_share_band": 0.014362259243220139,
+      "prime_pair_share_all": 0.014393858815986382
+    },
+    {
+      "eps": 0.00707107,
+      "band_size": 797,
+      "odd_share": 0.4993726474278545,
+      "rho": -0.04240692873232502,
+      "null_p1": -0.045522604187772216,
+      "null_p99": -0.040303798690197574,
+      "null_percentile_of_obs": 59.0,
+      "inside": true,
+      "prime_pair_share_band": 0.014391476975146793,
+      "prime_pair_share_all": 0.014393858815986382
+    },
+    {
+      "eps": 0.003,
+      "band_size": 793,
+      "odd_share": 0.49936948297604034,
+      "rho": -0.04239764066300339,
+      "null_p1": -0.04566637706275995,
+      "null_p99": -0.03985962911584732,
+      "null_percentile_of_obs": 55.00000000000001,
+      "inside": true,
+      "prime_pair_share_band": 0.014373380103210499,
+      "prime_pair_share_all": 0.014393858815986382
+    },
+    {
+      "eps": 0.0013,
+      "band_size": 784,
+      "odd_share": 0.5,
+      "rho": -0.043163931340593334,
+      "null_p1": -0.04464024493343094,
+      "null_p99": -0.039074754092221185,
+      "null_percentile_of_obs": 21.5,
+      "inside": true,
+      "prime_pair_share_band": 0.014477136291037265,
+      "prime_pair_share_all": 0.014393858815986382
+    }
+  ]
+}

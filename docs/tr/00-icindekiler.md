@@ -72,7 +72,7 @@ değerlendirilmez.
 
 **`12-lean-sonrasi-kiyas-tohumlari.md`** — Lean okumasından küçük, önkayıtlı
 kontrollere çevrilen dört tohum (KS-05–08). Tohum kaydı [S] olarak kalır;
-sonuçlar 13–16'da.
+sonuçlar 13–16'da. Ek bölümler: KS-09–11 ve abc duyurusundan sonra KS-13.
 
 ### Metodoloji ve deneyler
 
@@ -117,6 +117,14 @@ deneyin özetiyle kapatır.
 **`19-deney-tohum11-kazanc-maliyet.md`** — KS-11. Doğrusal kazanç, karesel maliyet: ½ üssü (4/4, karikatür model).
 
 **`20-deney-tohum12-yardimci-asallar.md`** — KS-12. Özgün sürümün asal çiftleri Tohum 3'ün dört karakterine iniyor; kısa sürümün ayrışma iddiası 256 asalda doğrulandı (5/5).
+
+**`21-deney-tohum13-abc-kalite.md`** — KS-13. Çarpım tablosu eleği abc kalitesini c ≤ 10⁴ boyunca okuyor; kontroller geçti, önkayıtlı iddia P1 çürüdü (19/22 = %86,4 < %90).
+
+**`22-deney-tohum14-golgenin-iki-yuzu.md`** — KS-14a/b. Radikal toplamının hata terimi γ/2'de tepeler gösteriyor (kontrol işlemedi); 𝔽_p[t]'de Mason–Stothers 2,6 milyon üçlüde istisnasız.
+
+**`23-deney-tohum15-tablo-turevi.md`** — KS-15. Tablonun Leibniz türevi a ve b'nin kuvvetli kısımlarını yakalıyor, c'ninkini kaçırıyor (medyan κ = 0); eksik tam olarak a·Δ toplamsallık kusuru. 𝔽₂[t]'de κ_F = 1.
+
+**`24-deney-tohum16-moire-bantlari.md`** — KS-16. r → 1 limitinin moiré bantları toplama lifleri; asal çiftler hakkında r(s) ve Hardy–Littlewood'un ötesinde bilgi taşımıyor (Tohum 4 ile aynı negatif sonuç).
 
 ---
 

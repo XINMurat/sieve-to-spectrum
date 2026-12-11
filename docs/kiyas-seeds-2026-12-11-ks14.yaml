@@ -1,0 +1,42 @@
+batch:
+  schema_version: '1.6'
+  problem: Radikal toplamı Euler çarpımıyla okunabiliyor mu ve hata terimi zeta sıfırlarını taşıyor mu (gölgenin ℤ tarafı)?
+    Fonksiyon cisminde abc (Mason–Stothers) aynı elekle sayılınca ℤ'deki dağılımla nasıl ayrışıyor (gölgenin eğri tarafı)?
+  date: '2026-12-11'
+  operators_used:
+  - O3
+  - O6
+  symmetry_check: KS-14a RH'yi sınamaz; KS-14b bilinen bir teoremi yeniden sayar, ℤ'deki abc hakkında bir şey söylemez.
+  refuted_patterns_source: docs/tr/01 §1 (toplamlar rank 1), §7 (spektrum boru hattı), §8 (C×C yok), docs/tr/21 (KS-13) okundu.
+  generation:
+    seed: fresh
+    host: Claude Opus 5.5
+  pair_pass:
+    pairs:
+    - a: KS-14a
+      b: KS-14b
+      relation: independent
+      note: Biri ℤ'de ortalama ve spektrum, öteki 𝔽_p[t]'de bireysel sınır.
+    - a: KS-14b
+      b: KS-13
+      relation: shared_illet
+      note: Aynı kalite ölçüsü iki ortamda.
+    independent_bets: 2
+seeds:
+- id: KS-14a
+  title: Radikal toplamının spektrumu
+  tier: S
+  operator: O3
+  claim: E(x) = Σ rad(n) − C x²/2 (C = ∏(1 − 1/(p(p+1)))), x^{5/4} ile normalize edilince log x'te en büyük tepe γ₁/2 ≈ 7,067'de.
+  breaking_point: Türetme elle yapıldı, literatürle karşılaştırılmadı; x ≤ 10⁷ kısa bir log aralığı; alt mertebe terimler sızabilir.
+  cheapest_test: Elek, sentetik sinyal kapısı, A1 asimptotik, A2 tepe, A3 karıştırılmış rad kontrolü.
+  prior_art: §7 boru hattı; radikal toplamlarının asimptotiği (belge dışı, taranmadı).
+- id: KS-14b
+  title: Mason–Stothers çarpım tablosu eleğiyle
+  tier: S
+  operator: O6
+  claim: 𝔽₂ (derece ≤ 10) ve 𝔽₃ (derece ≤ 6) üzerinde türevi sıfır olmayan aralarında asal üçlülerde max deg ≤ deg rad(abc) − 1 hiç bozulmaz;
+    hepsi p'inci kuvvet olan üçlülerde bozulur.
+  breaking_point: Bilinen teoremin sonlu yeniden sayımı; ℤ'deki abc'ye aktarılmaz.
+  cheapest_test: Gauss sayımı kapısı; B1 ihlal yok; B2 bozuk kontrol; B3 q_F < 1.
+  prior_art: Stothers 1981; Mason 1984 (belge dışı).

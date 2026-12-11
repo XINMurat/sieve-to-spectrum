@@ -141,3 +141,67 @@ Makine kaydı: [YAML](../kiyas-seeds-2026-11-29-ks09-11.yaml). Dış literatür 
 ## KS-09–12 — 29 Kasım 2026
 
 KS-09–11 ve 11. yazının bekleyen önerisi KS-12 koşuldu: [KS-09](17-deney-tohum9-chebyshev-ilkesi.md) 5/5, [KS-10](18-deney-tohum10-stepanov-parcalari.md) dört parçanın dördü (yöntemin kendisi açık), [KS-11](19-deney-tohum11-kazanc-maliyet.md) 4/4, [KS-12](20-deney-tohum12-yardimci-asallar.md) 5/5. Yukarıdaki "çalıştırılmadı" ifadeleri tasarım anının kaydıdır.
+
+## abc duyurusundan sonra: KS-13
+
+2026-12-11 · [S] Spekülatif. Deney çalıştırılmadı. Kaynak: 7 Aralık 2026 abc duyurusu (yalnız Lean ifadeleri, bütün ispatlar `sorry`; bkz. [11. yazının 11 Aralık eki](11-alpoge-ispati-ve-merdiven.md#güncelleme--11-aralık-2026-derleme-aksiyomlar-ve-anygeometry)) ve merdivenin ilk basamağındaki kapalı formül sorusu.
+Makine kaydı: [YAML](../kiyas-seeds-2026-12-11-ks13.yaml). Dış literatür taranmadı. Bu tohum duyurulan ispatı sınamaz.
+
+### KS-13 — abc kalitesi çarpım tablosu lifinde `[S]`
+
+- **Operator:** O6
+- **Çıkış sorusu:** İlk basamağın umudu, radikalleri kapalı bir toplam formülüyle bulmak ve oradan asallar ile Goldbach'a gitmekti. Bölen toplamlarıyla bu formül yazılabilir (log rad n = Σ_{p|n} log p). Ama bedeli eleğin kendisidir; §5'teki mertebe dersi burada da geçerli. abc radikali bulmaz, onu kullanır. Toplama (a + b = c) ile çarpma (rad) arasına bir tavan koyar.
+- **Illet:** Çarpım tablosunun en küçük asal bölen eleği, rad(n)'yi N'ye kadar her n için topluca ve ucuza verir. Böylece toplama lifi (a + b = c) üzerinde bir çarpma büyüklüğü, kalite q = log c / log rad(abc) okunabilir. §3 ve Tohum 4 toplama lifinin spektrumla okunamadığını göstermişti. KS-13 aynı lifi radikalle okur.
+- **Önkayıtlı iddia (sonuç görülmeden):** Kalite toplama yapısından değil, çarpma yapısından gelir. **P1:** q > 1,2 olan üçlülerin **en az %90'ında**, a, b, c'den en az ikisi için rad(x)/x ≤ 1/10.
+- **Çürütme koşulu:** P1'deki oran %90'ın altında kalırsa iddia yanlışlanır. Eşikler (1,2; 1/10; %90) şimdi kilitlendi, sonuçtan sonra değiştirilmez.
+- **Kırılma noktası:** Sonlu N. rad(x)/x ≤ 1/10 eşiği keyfi bir "kuvvetli sayı" vekilidir. abc, Goldbach ya da duyurunun doğruluğu hakkında hiçbir şey söylemez.
+- **En ucuz çürütme/kontrol:**
+  1. *Elek doğruluğu:* c ≤ 10⁴ için rad, en küçük asal bölen eleğinden ve ayrıca deneme bölmesinden hesaplanır; ikisi her n'de aynı olmalı.
+  2. *Bilinen üçlü:* 2 + 3¹⁰·109 = 23⁵ (rad = 15042, q ≈ 1,6299) yeniden üretilmeli. Bu kontrol önceden elle doğrulandı.
+  3. *Ana ölçüm:* c ≤ 10⁴ için ebob(a, b) = 1 olan bütün a < b üçlüleri; q dağılımı, q > 1,2 kümesi ve P1 oranı.
+  4. *Bozuk kontrol A:* ebob koşulu kaldırılınca 2ᵏ + 2ᵏ = 2ᵏ⁺¹ gibi aşikâr üçlüler q'yu sınırsız büyütmeli. Bu, aralarında asallık koşulunun neden gerekli olduğunu gösterir.
+  5. *Bozuk kontrol B:* rad yerine n konunca her üçlüde q < 1 olmalı (c < abc). Bu, ölçümü taşıyanın radikal olduğunu gösterir.
+- **Prior art (belge dışı, taranmadı):** Masser–Oesterlé 1985; ABC@Home yüksek kaliteli üçlü listeleri; Alpöge duyurusu, 2026-12-07 (yalnız ifadeler).
+
+### Çift kontrolü
+
+| A | B | İlişki |
+|---|---|---|
+| KS-13 | Tohum 4 | shared_illet (toplama lifini çarpma yapısıyla okumak) |
+
+KS-13 öteki KS tohumlarından bağımsız. Tohum 4 ile aynı lifi farklı bir aletle okuyor.
+
+## KS-13 — 11 Aralık 2026
+
+[Sonuç raporu](21-deney-tohum13-abc-kalite.md) — kapılar ve iki bozuk kontrol geçti; P1 çürüdü (19/22 = %86,4 < %90). Yukarıdaki "çalıştırılmadı" ifadesi tasarım anının kaydıdır.
+
+## abc sonrası: KS-14a/b
+
+2026-12-11 · [S] Kaynak: "sayılar birer gölge ise" sorusu ve mutlak shtuka sezgisi. Makine kaydı: [YAML](../kiyas-seeds-2026-12-11-ks14.yaml).
+
+- **KS-14a — Radikal toplamının spektrumu (O3).** E(x) = Σ rad(n) − C x²/2, C = ∏(1 − 1/(p(p+1))). x^{5/4} ile normalize edilince log x'teki en büyük tepe γ₁/2 ≈ 7,067'de olmalı. Kırılma noktası: türetme elle yapıldı; log aralığı kısa; alt mertebe terimler sızabilir. Kontroller: sentetik sinyal kapısı, asimptotik, karıştırılmış rad. [Protokol](../../audit/ks14a-protocol-2026-12-11.md).
+- **KS-14b — Mason–Stothers çarpım tablosu eleğiyle (O6).** 𝔽₂ (derece ≤ 10) ve 𝔽₃ (derece ≤ 6) üzerinde, türevi sıfır olmayan aralarında asal üçlülerde max deg ≤ deg rad(abc) − 1 hiç bozulmamalı; hepsi p'inci kuvvet olan üçlülerde bozulmalı. Kırılma noktası: bilinen bir teoremin sonlu yeniden sayımı. [Protokol](../../audit/ks14b-protocol-2026-12-11.md).
+
+Çift: KS-14a ile KS-14b bağımsız; KS-14b ile KS-13 aynı ölçüyü iki ortamda okuyor (shared_illet).
+
+**Sonuç (2026-12-11):** [Rapor](22-deney-tohum14-golgenin-iki-yuzu.md) — KS-14a: A1 ve A2 geçti, A3 kontrolü tasarım hatası yüzünden işlemedi. KS-14b: 0 ihlal (2,6 milyon üçlü), kontrol beklendiği gibi kırıldı.
+
+## abc sonrası: KS-15
+
+2026-12-11 · [S] Kaynak: "türev için eğri çarpımı yerine çarpım tablosunun lifleri kullanılamaz mı?" sorusu. Makine kaydı: [YAML](../kiyas-seeds-2026-12-11-ks15.yaml).
+
+- **KS-15 — Tablo türevi ve toplamsallık kusuru (O6).** Aritmetik türevle (c_p = 1/p) Δ = c′ − a′ − b′ neredeyse hiç sıfır değil; W_ab, c'nin kuvvetli kısmının çoğunu yakalamıyor (medyan κ < 0,5); yüksek kaliteli üçlülerde göreli kusur daha küçük. Pozitif kontrol: 𝔽₂[t]'de κ_F = 1. Kırılma noktası: tek türev; T3 yön tahmini spekülatif. [Protokol](../../audit/ks15-protocol-2026-12-11.md).
+
+Çift: KS-15 ile KS-14b aynı Wronskian adımını iki ortamda okuyor (shared_illet).
+
+**Sonuç (2026-12-11):** [Rapor](23-deney-tohum15-tablo-turevi.md) — kapılar ve T1–T3 geçti; ℤ'de medyan κ = 0, 𝔽₂[t]'de her üçlüde κ_F = 1.
+
+## abc sonrası: KS-16
+
+2026-12-11 · [S] Kaynak: "r 1'e yaklaşırken oluşan şekil" sorusu (01 §2 eki). Makine kaydı: [YAML](../kiyas-seeds-2026-12-11-ks16.yaml).
+
+- **KS-16 — Moiré bantları ve asal indisler (O6).** r = 1 + ε bozulmasının bantları toplama lifleri. Beklenti negatif: bantlar r(s) ve Hardy–Littlewood ana teriminin ötesinde bilgi taşımaz. Kontrol: parite koruyan 200 kaydırılmış bant kopyası. Kırılma noktası: tek eşik (0,02), yaklaşık HL, beş ε. [Protokol](../../audit/ks16-protocol-2026-12-11.md).
+
+Çift: KS-16 ile Tohum 4 aynı toplama lifini iki aletle okuyor (shared_illet).
+
+**Sonuç (2026-12-11):** [Rapor](24-deney-tohum16-moire-bantlari.md) — kapılar ve P1 geçti; bantlar r(s)'nin ötesinde bilgi taşımıyor (Tohum 4 ile aynı negatif sonuç).

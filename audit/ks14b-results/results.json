@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-11T19:24:58.110437+00:00",
+  "python": "3.14.3",
+  "numpy": "2.4.4",
+  "protocol_sha256": "1c1fef438f3ab82f9f2ec99b4300247f36d86f40f7ad0aacc24877f417740629",
+  "script_sha256": "8fa15ef315a6fffd5d1b48ad7d78a76e2d5c1eb1c113d775273b36429a5b593f",
+  "fields": [
+    {
+      "p": 2,
+      "D": 10,
+      "irreducibles": 226,
+      "gate": {
+        "G1_gauss_counts": true,
+        "G2_factorisations_multiply_back": true
+      },
+      "B1_triples": 1047552,
+      "B1_violations": 0,
+      "B1_passed": true,
+      "B2_triples_all_pth_powers": 1023,
+      "B2_violations": 450,
+      "B2_passed_as_control": true,
+      "B3_qF_max": 0.9090909090909091,
+      "B3_passed": true,
+      "tight_share": 0.00014891862170087977
+    },
+    {
+      "p": 3,
+      "D": 6,
+      "irreducibles": 196,
+      "gate": {
+        "G1_gauss_counts": true,
+        "G2_factorisations_multiply_back": true
+      },
+      "B1_triples": 1594080,
+      "B1_violations": 0,
+      "B1_passed": true,
+      "B2_triples_all_pth_powers": 240,
+      "B2_violations": 240,
+      "B2_passed_as_control": true,
+      "B3_qF_max": 0.8571428571428571,
+      "B3_passed": true,
+      "tight_share": 0.0004968383017163505
+    }
+  ],
+  "integers_KS13_side": {
+    "coprime_triples": 15198742,
+    "q_gt_1": 121,
+    "share": 7.961185208617923e-06
+  }
+}

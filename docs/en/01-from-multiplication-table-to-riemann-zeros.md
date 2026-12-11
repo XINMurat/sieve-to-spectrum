@@ -407,6 +407,42 @@ documented at least informally. The contribution of this section is not a
 discovery but a *re-derivation* — and saying so plainly is necessary for the
 credibility of the rest of the article.
 
+### Addendum (11 December 2026): real step and real indices
+
+*This addendum was added later. It starts from an earlier observation by the author: even when the step d is any real number (e.g. 0.001), the cells at prime indices behave like primes. The computations used exact fractions. To try it yourself, Python's `fractions.Fraction` class is enough.*
+
+**Real step [K].** The irrational-d result above (0 hits) came from taking the product without rescaling. Rescale the product by the step: x ⋆ y = xy/d. Every term can be written d·(r + n − 1) with r = a/d. In the rescaled product d cancels completely:
+
+$$\frac{d(r+u)\cdot d(r+v)}{d} = d\,(r+m) \iff m = r(r-1) + r(u+v) + uv$$
+
+For m to be an integer for every u, v, **r must be an integer**. The condition d | a(a−1) above is this condition written in integer units.
+
+| a, d | r = a/d | indices never produced in the table (first row excluded) |
+|---|---|---|
+| 0.001, 0.001 | 1 | 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, … |
+| 0.002, 0.001 | 2 | 2, 4, 6, 10, 12, 16, … → index + 1 = 3, 5, 7, 11, 13, 17 |
+| 0.0015, 0.001 | 3/2 | no product lands in the sequence |
+
+So whatever d is (0.001, √2, π), the structure is the multiplication table of ℤ, or of its part starting at r. Primality lies not in the value of the number but in its **position** in the table: in not being the product of two other elements. But since the table does not depend on d, the derivative with respect to d is zero for every structural quantity. d is a unit of measurement, not a direction that moves ℤ.
+
+**Real indices [K].** Let the indices also step by 0.1: 1, 1.1, 1.2, … The actual step of the sequence becomes 0.1·d. Two units can be chosen:
+
+- *Unit d:* indices multiply like real numbers (1.1 × 1.1 = 1.21). The product lands on the grid only sometimes (425 of the 1770 products among the first 59 indices). The table does not close.
+- *Unit 0.1·d (the actual step):* the indices correspond to the integers 10, 11, 12, … and the table closes. But now the structure is the **multiplicative semigroup {10, 11, 12, …}**.
+
+In the second case the "positional prime", an element that cannot be written as the product of two other elements, is no longer a prime number:
+
+- Since the smallest product is 10·10 = 100, **every** number from 10 to 99 is irreducible.
+- Above 100, composites such as 102, 104, 105, … are also irreducible (102 = 6·17, but 6 is not in the set).
+- **Factorisation is not unique:** 180 = 10·18 = 12·15, all four irreducible.
+
+This is the same as Hilbert's classic example of the 4n + 1 monoid (9·49 = 21·21). Here the notion of "prime" splits in two:
+
+- **irreducible:** cannot be written as a product. This is positional and exists in every table.
+- **prime:** if p | xy then p | x or p | y. This carries the uniqueness of factorisation.
+
+The two coincide only for r = 1, when the table is all of ℤ. There is a reason: in ℤ the proof that "irreducible ⇒ prime" rests on Euclid's algorithm, that is, on **addition**. In the semigroup starting at 10, addition and subtraction leave the set and the proof collapses. The positional structure gives irreducibility; uniqueness also needs addition. This is the most elementary form of the ×–+ wall the ladder meets elsewhere.
+
 In the next section our first hypothesis breaks: we had thought that a "2"
 coefficient appearing in the table implied the Goldbach conjecture.
 

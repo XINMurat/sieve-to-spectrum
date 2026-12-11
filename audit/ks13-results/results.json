@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-11T19:09:50.095853+00:00",
+  "python": "3.14.3",
+  "numpy": "2.4.4",
+  "protocol_sha256": "893d4c623d30cc7e5554634c3bf09c7436f60a6990f86887dfa558a4b0e8191a",
+  "script_sha256": "e1575a180147ae4a049b9ca23d2bc99ca5e8f0f3306b3bb65bdbb05744f4ba44",
+  "instrument_gate": {
+    "G1_sieve_equals_trial_division": true,
+    "G2_known_triple": true,
+    "known_triple_q": 1.6299116841270482,
+    "passed": true
+  },
+  "N": 10000,
+  "checks": [
+    {
+      "name": "P1_share_q_gt_1.2",
+      "triples": 22,
+      "share": 0.8636363636363636,
+      "passed": false,
+      "void": false
+    },
+    {
+      "name": "A_no_gcd_unbounded",
+      "q_by_k": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0
+      ],
+      "passed": true
+    },
+    {
+      "name": "B_n_instead_of_rad_below_1",
+      "max_q_prime": 0.6131471927654585,
+      "passed": true
+    }
+  ],
+  "descriptive": {
+    "coprime_triples": 15198742,
+    "count_q_gt_1.2": 22,
+    "count_q_gt_1.4": 3,
+    "P1_rule_share_at_q_gt_1.4": 1.0,
+    "top5": [
+      {
+        "q": 1.567887264400461,
+        "a": 1,
+        "b": 4374,
+        "c": 4375,
+        "small_rad_count": 2
+      },
+      {
+        "q": 1.4556731001773688,
+        "a": 1,
+        "b": 2400,
+        "c": 2401,
+        "small_rad_count": 2
+      },
+      {
+        "q": 1.4265653296335432,
+        "a": 3,
+        "b": 125,
+        "c": 128,
+        "small_rad_count": 2
+      },
+      {
+        "q": 1.3607226485800983,
+        "a": 625,
+        "b": 2048,
+        "c": 2673,
+        "small_rad_count": 3
+      },
+      {
+        "q": 1.3375521006412148,
+        "a": 289,
+        "b": 6272,
+        "c": 6561,
+        "small_rad_count": 3
+      }
+    ],
+    "q_gt_1.2_by_small_rad_count": {
+      "0": 1,
+      "1": 2,
+      "2": 14,
+      "3": 5
+    }
+  }
+}
