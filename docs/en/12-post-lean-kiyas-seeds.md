@@ -204,3 +204,5 @@ Pair: KS-15 and KS-14b read the same Wronskian step in two settings (shared_ille
 Pair: KS-16 and Seed 4 read the same addition fiber with two instruments (shared_illet).
 
 **Result (2026-12-11):** [Report](24-experiment-seed16-moire-bands.md) — gates and P1 passed; the bands carry no information beyond r(s) (the same negative result as Seed 4).
+
+**KS-14c (2026-12-11):** KS-14a's control was rebuilt under a new preregistration and the window extended to 10⁸: five of five peaks at γ_k/2, 0/200 null copies matched. [Result](22-experiment-seed14-two-faces-of-the-shadow.md#ks-14c--the-control-redone-properly-2026-12-11)

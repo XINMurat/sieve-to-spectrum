@@ -45,4 +45,13 @@ For every ε, ρ is about −0.04. This is not specific to the bands: it is the 
 - [H] The reason is structural: the deformation ε(i + j − 1) depends only on s. To interact with the primes it would need a term depending on i and j separately (multiplicatively). Such a term appears only at order ε² and beyond, and its structure is fixed.
 - It says nothing about Goldbach.
 
+## Prior literature
+
+*Web search, 2026-12-11. For most sources only the abstract or a secondary account was read, not the full text.*
+
+- **The sum–product phenomenon:** Erdős and Szemerédi, "On sums and products of integers" (1983, Turán memorial volume, 213–218). For a finite set A, one of A + A and A·A must be as large as |A|^{1+δ}. A set cannot be regular for both operations at once. [Wikipedia](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Szemer%C3%A9di_theorem) · [Nathanson 1997](https://www.ams.org/proc/1997-125-01/S0002-9939-97-03510-7/)
+- **The Goldbach fiber:** the Hardy–Littlewood (1923) main term and singular series. KS-16's result shows once more that the prime-pair content of the addition fiber is exhausted by that main term. Selberg's parity problem describes the limit of sieve methods on this fiber (not separately checked in this search).
+- **The r → 1 deformation:** The deformed product (i + ε)(j + ε) − ε is conjugate to ordinary multiplication by a translation. The i + j term appearing at first order has the same structure as the "circle operation" x∘y = x + y + xy of ring theory (outside the documents, not checked in this search). Sundaram's i + j + 2ij is its scaled form. No source studying the moiré bands in this form was found.
+- **The shifted table of the 01 §2 addendum:** Irreducible-but-not-prime elements and non-unique factorisation are well known in arithmetical congruence monoids. The Hilbert monoid M₁,₄ = {1, 5, 9, 13, …}: 441 = 9·49 = 21·21. In every such monoid (except M₁,₁ and M₁,₂) factorisation is not unique. [OEIS: Hilbert primes](https://oeis.org/wiki/S-primes) · [MathWorld](https://mathworld.wolfram.com/HilbertNumber.html) · [arXiv 1606.00376](https://arxiv.org/pdf/1606.00376). No source studying the semigroup {N, N+1, …} on its own was found in this search.
+
 Record: protocol `c178dafbd6f2`, script `09d42f201d24`, 2026-12-11T19:58:45 UTC. [Code](../../code/tohum16_moire_bantlari.py) · [Result](../../audit/ks16-results/results.json)

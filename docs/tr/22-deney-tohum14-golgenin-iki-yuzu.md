@@ -64,5 +64,45 @@ Doğru bir kontrol (örneğin aynı yerel ortalamaya sahip rastgele çarpımsal 
 - [H] E(x)'in spektrumu zeta sıfırlarının yarısında tepeler gösteriyor. Radikaller, ortalamada, asallarla aynı spektrumu taşıyor olabilir. Kontrol işlemediği için bu önkayıtlı bir sonuç değil.
 - RH, ℤ'deki abc ya da Alpöge duyurusu hakkında hiçbir şey söylemiyor.
 
+## Önceki literatür
+
+*Web taraması, 2026-12-11. Çoğu kaynağın yalnızca özeti ya da ikincil anlatımı okundu; tam metinler okunmadı.*
+
+- **Σ rad(n) ~ C x²/2, C = ∏(1 − 1/(p(p+1))):** Aynı sabit ve O(x^{3/2} log x) hata terimiyle bir türetme çevrimiçi bir notta bulundu ([zwurc, 2015](https://zwurc.blogspot.com/2015/04/number-theory-average-order-of.html)). Bu taramada hakemli bir kaynak bulunamadı; sonuç standart Dirichlet serisi yöntemiyle çıkıyor. [Radical of an integer](https://en.wikipedia.org/wiki/Radical_of_an_integer)
+- **γ/2 tepeleri:** Karesiz sayıların sayım fonksiyonunda hata terimi ζ(s)/ζ(2s) üzerinden ζ(2s)'nin sıfırlarına, yani s = ρ/2'ye bağlanır ([Gorodetsky–Matomäki–Radziwiłł–Rodgers, arXiv 2006.04060](https://arxiv.org/pdf/2006.04060)). KS-14a'daki türetme (G(s) = H(s)/ζ(2s−2), kutuplar s = 1 + ρ/2'de) bu bilinen mekanizmanın radikal karşılığı. Radikal toplamının spektrumunu doğrudan inceleyen bir kaynak bu taramada bulunamadı.
+- **Mason–Stothers:** İlk ispat Stothers (1981, *Quart. J. Math. Oxford*). Mason bağımsız olarak daha genel biçimde buldu (1983–84). Snyder kısa ve elementer bir ispat verdi (2000). Wronskian ispatında abc/rad(abc), Wronskian'ı böler; ana uygulaması polinomlar için Fermat. [Lean 4 biçimselleştirmesi, arXiv 2408.15180](https://arxiv.org/pdf/2408.15180) · [MathWorld](https://mathworld.wolfram.com/MasonsTheorem.html)
+- **Bu deneyin yeri:** İki sonuç da biliniyor ya da bilinen bir mekanizmanın doğrudan karşılığı. KS-14b bilinen bir teoremin sonlu yeniden sayımı.
+
 Kayıt: KS-14a protokol `cd4fec9eec9b`, betik `73862c41ab36`, 2026-12-11T19:24:12 UTC · KS-14b protokol `1c1fef438f3a`, betik `8fa15ef315a6`, 2026-12-11T19:24:58 UTC.
 [Kod 14a](../../code/tohum14a_radikal_toplam_spektrum.py) · [Sonuç 14a](../../audit/ks14a-results/results.json) · [Kod 14b](../../code/tohum14b_mason_stothers.py) · [Sonuç 14b](../../audit/ks14b-results/results.json)
+
+## KS-14c — kontrolün düzgün tekrarı (2026-12-11)
+
+[Protokol](../../audit/ks14c-protocol-2026-12-11.md) · [Kod](../../code/tohum14c_radikal_spektrum_kontrol.py) · [Sonuç](../../audit/ks14c-results/results.json)
+
+**Neyin ileriye dönük olduğu:** 10⁷'e kadarki spektrum KS-14a'da görülmüştü. Sıfır karşılaştırması ve 10⁸'e kadar genişletilmiş penceredeki bütün sonuçlar görülmemişti.
+
+İstatistik T: en büyük beş tepeden kaçının bir γ_k/2 değerine (k ≤ 10) ±0,15 içinde düştüğü. Sıfır modeli: rad(n)/n oranları [1, 10⁷] boyunca rastgele karıştırılıp n ile çarpılıyor. Bu, ortalamayı ve x² büyümesini koruyor, aritmetiği siliyor.
+
+| Kontrol | Sonuç |
+|---|---|
+| G1: int32 elek = deneme bölmesi (n ≤ 10⁴ ve 10⁸'e kadar 1000 rastgele n) | geçti |
+| G2: KS-14a'nın ana sonucu yeniden üretiliyor (7,077) | geçti |
+| **P1 (yeni veri):** [10³, 10⁸] penceresinde T ≥ 4 | **T = 5, geçti** |
+| **P2 (kontrol):** sıfır kopyalarında T_sur ≥ T_gözlenen payı ≤ %1 | **0/200, geçti** |
+
+10⁸ penceresindeki tepeler ve hedefler:
+
+| Tepe | γ_k/2 | Fark |
+|---|---|---|
+| 7,0602 | γ₁/2 = 7,0674 | 0,007 |
+| 10,5051 | γ₂/2 = 10,5110 | 0,006 |
+| 16,4738 | γ₅/2 = 16,4675 | 0,006 |
+| 18,7931 | γ₆/2 = 18,7931 | 0,000 |
+| 12,4833 | γ₃/2 = 12,5054 | 0,022 |
+
+Sıfır kopyalarında T'nin dağılımı: 0 → 134, 1 → 59, 2 → 6, 3 → 1; 4 ve 5 hiç yok.
+
+**Okuma.** KS-14a'nın [H] düzeyindeki sonucu bu protokolle [K]'ya çıkıyor (sayısal, sonlu aralık): Σ rad(n)'nin hata terimi, zeta sıfırlarını γ/2 frekanslarında taşıyor. Tepeler daha uzun pencerede hedeflere yaklaştı; bu, çözünürlük arttıkça beklenen davranış. γ₄/2 = 15,21 ilk beşte yine yok; bunun genliğinin küçük olmasından mı geldiği incelenmedi.
+
+**Kırılma noktası (önceden yazıldı).** Sıfır modelinin dalgalanmaları x^{3/2} gibi büyüyor, sinyalden (x^{5/4}) büyük. Yani sınanan şey "aritmetiksiz dalgalanmalar γ/2 ile hizalanmaz"; varyansı eşlenmiş bir alternatif değil. ±0,15 penceresi ve k ≤ 10, KS-14a'nın tepe aralıkları görüldükten sonra seçildi. Mekanizma (ζ(2s−2)'nin sıfırları) karesiz sayılarda bilinen mekanizmanın karşılığı; RH sınanmadı.

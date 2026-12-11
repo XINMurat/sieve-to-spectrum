@@ -64,5 +64,45 @@ A proper control (for example a random multiplicative function with the same loc
 - [H] The spectrum of E(x) shows peaks at half the zeta zeros. On average, radicals may carry the same spectrum as the primes. Since the control failed, this is not a preregistered result.
 - It says nothing about RH, abc over ℤ or the Alpöge announcement.
 
+## Prior literature
+
+*Web search, 2026-12-11. For most sources only the abstract or a secondary account was read, not the full text.*
+
+- **Σ rad(n) ~ C x²/2, C = ∏(1 − 1/(p(p+1))):** A derivation with the same constant and an O(x^{3/2} log x) error term was found in an online note ([zwurc, 2015](https://zwurc.blogspot.com/2015/04/number-theory-average-order-of.html)). No peer-reviewed source was found in this search; the result follows by the standard Dirichlet-series method. [Radical of an integer](https://en.wikipedia.org/wiki/Radical_of_an_integer)
+- **The γ/2 peaks:** For the counting function of squarefree numbers, the error term is tied through ζ(s)/ζ(2s) to the zeros of ζ(2s), that is to s = ρ/2 ([Gorodetsky–Matomäki–Radziwiłł–Rodgers, arXiv 2006.04060](https://arxiv.org/pdf/2006.04060)). The derivation in KS-14a (G(s) = H(s)/ζ(2s−2), poles at s = 1 + ρ/2) is the radical counterpart of this known mechanism. No source studying the spectrum of the radical sum directly was found in this search.
+- **Mason–Stothers:** The first proof is Stothers (1981, *Quart. J. Math. Oxford*). Mason found it independently in a more general form (1983–84). Snyder gave a short elementary proof (2000). In the Wronskian proof abc/rad(abc) divides the Wronskian; the main application is Fermat for polynomials. [Lean 4 formalisation, arXiv 2408.15180](https://arxiv.org/pdf/2408.15180) · [MathWorld](https://mathworld.wolfram.com/MasonsTheorem.html)
+- **Where this experiment stands:** Both results are known, or are the direct counterpart of a known mechanism. KS-14b is a finite recount of a known theorem.
+
 Record: KS-14a protocol `cd4fec9eec9b`, script `73862c41ab36`, 2026-12-11T19:24:12 UTC · KS-14b protocol `1c1fef438f3a`, script `8fa15ef315a6`, 2026-12-11T19:24:58 UTC.
 [Code 14a](../../code/tohum14a_radikal_toplam_spektrum.py) · [Result 14a](../../audit/ks14a-results/results.json) · [Code 14b](../../code/tohum14b_mason_stothers.py) · [Result 14b](../../audit/ks14b-results/results.json)
+
+## KS-14c — the control redone properly (2026-12-11)
+
+[Protocol](../../audit/ks14c-protocol-2026-12-11.md) · [Code](../../code/tohum14c_radikal_spektrum_kontrol.py) · [Result](../../audit/ks14c-results/results.json)
+
+**What was prospective:** the spectrum up to 10⁷ had been seen in KS-14a. The null comparison and every result on the window extended to 10⁸ had not.
+
+Statistic T: how many of the five largest peaks fall within ±0.15 of some γ_k/2 (k ≤ 10). Null model: the ratios rad(n)/n are randomly shuffled over [1, 10⁷] and multiplied by n. This keeps the mean and the x² growth and removes the arithmetic.
+
+| Check | Result |
+|---|---|
+| G1: int32 sieve = trial division (n ≤ 10⁴ and 1000 random n up to 10⁸) | passed |
+| G2: the KS-14a main result is reproduced (7.077) | passed |
+| **P1 (new data):** T ≥ 4 on the window [10³, 10⁸] | **T = 5, passed** |
+| **P2 (control):** share of null copies with T_sur ≥ T_observed ≤ 1 % | **0/200, passed** |
+
+Peaks on the 10⁸ window and their targets:
+
+| Peak | γ_k/2 | Difference |
+|---|---|---|
+| 7.0602 | γ₁/2 = 7.0674 | 0.007 |
+| 10.5051 | γ₂/2 = 10.5110 | 0.006 |
+| 16.4738 | γ₅/2 = 16.4675 | 0.006 |
+| 18.7931 | γ₆/2 = 18.7931 | 0.000 |
+| 12.4833 | γ₃/2 = 12.5054 | 0.022 |
+
+Distribution of T over the null copies: 0 → 134, 1 → 59, 2 → 6, 3 → 1; none with 4 or 5.
+
+**Reading.** Under this protocol the [H] result of KS-14a moves to [K] (numerical, finite range): the error term of Σ rad(n) carries the zeta zeros at the frequencies γ/2. On the longer window the peaks moved closer to their targets, as expected when resolution grows. γ₄/2 = 15.21 is again absent from the top five; whether this comes from a small amplitude was not examined.
+
+**Breaking point (written beforehand).** The null model's fluctuations grow like x^{3/2}, larger than the signal (x^{5/4}). So what is tested is "arithmetic-free fluctuations do not align with γ/2", not a variance-matched alternative. The ±0.15 window and k ≤ 10 were chosen after seeing KS-14a's peak spacing. The mechanism (the zeros of ζ(2s−2)) is the counterpart of the known squarefree mechanism; RH was not tested.

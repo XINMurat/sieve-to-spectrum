@@ -47,4 +47,13 @@ Bu tam olarak önkayıtta kırılma noktası olarak yazılan zayıflık: 1/10 e�
 - [H] 22 üçlünün 19'unda en az iki terim, 1/10 vekiline göre küçük radikalli; q > 1,4'te üçünde de. Yüksek kalite çarpma tarafında (kuvvetlerle dolu sayılarda) yoğunlaşıyor. Ama önkayıtlı nicel iddia tutmadı. "Kalite çarpma yapısından gelir" yorumu bu deneyle kanıtlanmış değil.
 - abc veya Goldbach hakkında hiçbir şey söylemiyor. c ≤ 10⁴ bilinen en yüksek kaliteli üçlülerin çoğundan çok küçük.
 
+## Önceki literatür
+
+*Web taraması, 2026-12-11. Çoğu kaynağın yalnızca özeti ya da ikincil anlatımı okundu; tam metinler okunmadı.*
+
+- **abc sanısı:** Masser ve Oesterlé (1985). Kalite q = log c / log rad(abc) standart ölçüdür.
+- **Doğrulama üçlüsü:** 2 + 3¹⁰·109 = 23⁵, Reyssat'ın üçlüsüdür (1987, q ≈ 1,62991). Bilinen en yüksek kaliteli üçlü olarak anılır; ikinci sırada de Weger'in üçlüsü var (q ≈ 1,6260). [Wikipedia: abc conjecture](https://www.wikipedia.org/wiki/Abc_conjecture) · [Waldschmidt, abc notları](https://www.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcEnShort.pdf)
+- **Yüksek kaliteli üçlü tabloları:** de Smit'in listeleri ve ABC@Home dağıtık hesaplama projesi bu dağılımı c ≤ 10⁴'ün çok ötesinde taramıştır. [abc triples (arXiv 1409.2974)](https://arxiv.org/pdf/1409.2974)
+- **Bu deneyin yeri:** q dağılımının kendisi kapsamlı biçimde biliniyor. Yeni olan yalnızca aletin, yani çarpım tablosu eleğinin, merdivenin ilk basamağıyla bağlantısı. P1'deki "kuvvetli sayı" vekilinin literatürde bir karşılığı aranmadı.
+
 Kayıt: protokol `893d4c623d30`, betik `e1575a180147`, 2026-12-11T19:09:50 UTC. [Kod](../../code/tohum13_abc_kalite.py) · [Sonuç](../../audit/ks13-results/results.json)

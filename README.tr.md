@@ -59,9 +59,10 @@ code/      doğrulama betikleri (dil-bağımsız; yorumlar Türkçe)
 | `19-deney-tohum11-kazanc-maliyet.md` | KS-11: doğrusal kazanç ve karesel maliyet ½ üssünü verir; maliyet m³ ise −1/3. Karikatür model. |
 | `20-deney-tohum12-yardimci-asallar.md` | KS-12: özgün sürümün 43 asal çifti Tohum 3'ün dört karakterine iner; kısa sürümün ayrışma iddiası 256 asalda tuttu. |
 | `21-deney-tohum13-abc-kalite.md` | KS-13: elek abc kalitesini c ≤ 10⁴ boyunca okuyor; kontroller geçti, önkayıtlı P1 çürüdü (%86,4 < %90). |
-| `22-deney-tohum14-golgenin-iki-yuzu.md` | KS-14a/b: radikal toplamının spektrumu γ/2'de tepeler (kontrol işlemedi); 𝔽_p[t]'de Mason–Stothers istisnasız. |
+| `22-deney-tohum14-golgenin-iki-yuzu.md` | KS-14a/b/c: radikal toplamının spektrumu γ/2'de tepeler (KS-14c'de kontrollü, 10⁸'e kadar); 𝔽_p[t]'de Mason–Stothers istisnasız. |
 | `23-deney-tohum15-tablo-turevi.md` | KS-15: tablo türevi Mason adımını ℤ'de c'nin kuvvetli kısmında kaçırıyor (medyan κ = 0); eksik a·Δ toplamsallık kusuru. |
 | `24-deney-tohum16-moire-bantlari.md` | KS-16: r → 1 moiré bantları toplama lifleri; r(s)'nin ötesinde bilgi yok (negatif sonuç). |
+| `25-yontem-vaka-calismasi.md` | Taslak: yapay zekâ destekli keşif matematiğinde önkayıt, bir vaka çalışması. |
 
 **Merdiven serisi (02, 08, 09):** Asallığın yedi soyutlama basamağı, tek bir
 üretim kuralıyla — "bu nesneyi ne üretir?" — d(n)'den Langlands'a. Basamaklar:
@@ -157,6 +158,20 @@ Tablo rank 1'dir; her doğrusal fonksiyoneli (satır, sütun, köşegen, toplam)
 N'in polinomudur ve asal bilgisi taşımaz. Aritmetik, (i,j) ↦ i·j
 gönderiminin *liflerinde* saklıdır. Toplam okuyan her deneme çöktü; lif okuyan
 denemeler çalıştı.
+
+## Katkı ve sınırlar
+
+**Yeni bir teorem yok.** Bu depodaki her matematiksel sonuç ya klasiktir ya da klasik bir sonucun sayısal yeniden üretimidir. 21–24. yazıların "Önceki literatür" bölümleri hangi sonucun nereden geldiğini gösterir.
+
+**Katkı olarak savunulabilecek olanlar:**
+
+- **Sentez.** Sundaram eleği, Erdős–Ford çarpım tablosu problemi, Euler çarpımı ve zeta sıfırları, toplam–çarpım olgusu, Mason–Stothers ve Pasten'in aritmetik türevleri, tek bir nesneden (çarpım tablosu) ve tek bir gerilimden (çarpma ile toplamanın ayrı koordinatlarda yaşaması) türetiliyor. Her adım çalışan kodla.
+- **Yöntem.** Keşif amaçlı sayı kuramında önkayıt: sonuç görülmeden kilitlenen eşikler ve çürütme koşulları, saklanan çürütmeler, [K]/[H]/[S] kanıt düzeyleri, hash ile bağlanmış protokol ve betikler (`python -I code/hash_dogrula.py`). Yapay zekâ destekli bir araştırmanın denetlenebilir kaydı.
+- **Küçük gözlemler (yayımlanmış karşılığı bulunamadı, tek başına makale değeri yok):** radikal toplamının hata teriminde γ/2 tepeleri (KS-14a; KS-14c'de düzgün kontrol ve 10⁸'e kadar yeni veriyle [K]); sabit aritmetik türevle Mason adımının ℤ'deki kırılmasının ölçümü (KS-15, κ); kaydırılmış {N, N+1, …} yarı grubunda indirgenemez ile asalın ayrışması ve r → 1'de toplama tablosunun belirmesi (01 §2 eki).
+
+**Literatürün düzelttiği iddialar.** Taramadan önce iki şey fazla iddialı yazılmıştı: KS-15'in sorusu Pasten'in (2022) programının sabit türevli, saf bir hali; Pasten türevleri de Laniewski–Müller (arXiv 2610.26490, 2026, hakemsiz) tarafından beş üçlü için hesaplanmış. Beşini de bağımsız olarak yeniden ürettik (`code/pasten_turev.py`).
+
+**Bilinen sınırlar.** Bütün deneyler sonlu aralıklarda (çoğunlukla c ≤ 10⁴ ya da x ≤ 10⁷). Hiçbiri RH, abc, Goldbach ya da Alpöge duyurularının doğruluğu hakkında bir şey söylemez. Literatür taraması web tabanlıdır ve kaynakların çoğunun yalnızca özeti okunmuştur.
 
 ## Dürüstlük kaydı
 

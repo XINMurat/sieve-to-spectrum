@@ -126,11 +126,13 @@ series with a four-experiment summary.
 
 **`21-experiment-seed13-abc-quality.md`** — KS-13. The multiplication-table sieve reads abc quality up to c ≤ 10⁴; controls passed, the preregistered claim P1 was refuted (19/22 = 86.4 % < 90 %).
 
-**`22-experiment-seed14-two-faces-of-the-shadow.md`** — KS-14a/b. The radical sum's error term shows peaks at γ/2 (the control failed); Mason–Stothers over 𝔽_p[t] holds without exception in 2.6 million triples.
+**`22-experiment-seed14-two-faces-of-the-shadow.md`** — KS-14a/b. The radical sum's error term shows peaks at γ/2 (the KS-14a control failed; confirmed in KS-14c with a proper control and new data up to 10⁸); Mason–Stothers over 𝔽_p[t] holds without exception in 2.6 million triples.
 
 **`23-experiment-seed15-table-derivative.md`** — KS-15. The table's Leibniz derivative captures the powerful parts of a and b but misses c's (median κ = 0); the gap is exactly the additivity defect a·Δ. κ_F = 1 in 𝔽₂[t].
 
 **`24-experiment-seed16-moire-bands.md`** — KS-16. The moiré bands of the r → 1 limit are addition fibers; they carry no information about prime pairs beyond r(s) and Hardy–Littlewood (the same negative result as Seed 4).
+
+**`25-method-case-study.md`** — Draft. The methodological contribution: preregistration in exploratory mathematics, six incidents on the record (a refuted claim, a failed control, a gate error, a hash problem, claims the literature corrected).
 
 ---
 
