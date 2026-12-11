@@ -1,6 +1,6 @@
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–4. bölümler yazıldı.*
+*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–5. bölümler yazıldı.*
 
 ## Özet (taslak)
 
@@ -196,7 +196,39 @@ x^{5/4} cos((γ/2) log x − φ) dalgaları taşıdığını öngörüyor. Bu, b
 
 ---
 
-## 5–7. Yazılacak
+## 5. Toplama lifleri
+
+2–4\. bölümler çarpma liflerinde kaldı. Şimdi öteki aileye, A_s = {(i, j) : i + j = s} ters köşegenlerine dönüp 1. bölümün sorusunu soruyoruz: boşluklar onlarla nasıl kesişiyor? A_s'nin iki koordinatı da asal olan hücrelerinin sayısı
+
+$$r(s) = \#\{(p, q) : p + q = s,\ p, q \text{ asal}\},$$
+
+ve Goldbach sanısı, her çift s ≥ 4 için r(s) > 0 olduğu ifadesi. 4·10¹⁸'e kadar kontrol edildi [Oliveira e Silva–Herzog–Pardi 2014] ve açık. Bu bölüm çoğunlukla 3–4. bölümlerin yöntemlerinin neden ona ulaşmadığı hakkında.
+
+**Kuyruklu yıldız ve açıklaması.** s'ye karşı çizildiğinde r(s) tek bir eğri değil, birkaç bant oluşturuyor: "Goldbach kuyruklu yıldızı" (Şekil 4a). Hardy ve Littlewood [Hardy–Littlewood 1923] hem büyüklüğü hem bantları öngördü:
+
+$$r(s) \approx 2C_2 \prod_{\substack{p \mid s \\ p > 2}} \frac{p-1}{p-2} \int_2^{s-2} \frac{dt}{\log t \,\log(s-t)}, \qquad C_2 = \prod_{p > 2}\Big(1 - \frac{1}{(p-1)^2}\Big) \approx 0{,}6602.$$
+
+s'yi bölen tek asallar üzerindeki çarpım, yani tekil seri, bantları yapan şey: 3'e bölünen bir s 2 çarpanı alır, 3'e ve 5'e bölünen 8/3, ve böyle devam eder. r(s)'yi bu tahmine bölmek kuyruklu yıldızı tek bir yatay buluta indiriyor (Şekil 4b). 1000 < s ≤ 20000 için oranın ortancası 0,955, ve değerlerin %98'i 0,83 ile 1,06 arasında; sistematik %4'lük eksik, formülün dışarıda bıraktığı alt mertebe terimlerden geliyor. Tahmin bir sanı, tek bir s için bile kanıtlanmadı; ama sayısal olarak kuyruklu yıldızda görünen her şeyi açıklıyor.
+
+![Şekil 4](../fig/figure4-tr.png)
+
+*Şekil 4.* (a) s ≤ 20000 çift sayıları için r(s). (b) Aynısı, Hardy–Littlewood tahminine bölünmüş; çizgi 1. (c) Satır ve sütunları 1 + ε, 2 + ε, … (ε = 0,01) olan tablo, aynı birimle ölçülmüş: her hücrenin en yakın ızgara değerine uzaklığı, ε(i + j − 1) + ε² mod 1. Koyu bantlar ters köşegenler. `paper/fig/sekil4_toplama_lifi.py` ile üretildi.
+
+**Toplama lifinde sıfır yok.** 3. bölüm ζ'nin sıfırlarını, asal sayımını u = log x'te bir Fourier dönüşümünden geçirerek buldu. r(s) − HL(s) kalanını aynı boru hattından geçirmek düz bir spektrum veriyor. Depodaki deneyde (2·10⁶'ya kadar) en yüksek tepenin ortancaya oranı çarpma lifinde 11,1, toplama lifinde 1,9 çıktı, ve toplama lifinin tepelerinin hiçbiri sıfırlarla hizalanmadı. Nedeni yapısal: sıfırlar Euler çarpımından geliyor, Euler çarpımı da çarpma hakkında bir ifade. Toplama lifi asalları topluyor; tanımında hiçbir şey asallar üzerinden çarpanlara ayrılmıyor, ve bu yüzden içinde hiçbir şey açık formülün dalgalarını üretmiyor.
+
+**Çarpma lifinin içinde saklı toplama lifi.** 2\. bölüm, r, r + 1, r + 2, … satırlı kaydırılmış tablonun tam olarak r tamsayı olduğunda kendi üzerine kapandığını gösterdi. ε küçük olmak üzere r = 1 + ε alın. İki elemanın çarpımı ızgarayı şu kadar ıskalıyor:
+
+$$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \varepsilon(i + j - 1) + \varepsilon^2 \pmod 1,$$
+
+ve bu, birinci mertebede yalnızca i + j'ye bağlı. Yani tamsayıya yakın tablo, çarpımlarının ızgarayı ne kadar ıskaladığı üzerinden bakıldığında, toplama tablosu: çarpımların ızgaraya neredeyse düştüğü hücreler ters köşegenler boyunca, 1/ε aralıklı bantlar oluşturuyor (Şekil 4c). Toplama lifine bu yeni bakışın, asal çiftleri hakkında kuyruklu yıldızın göstermediği bir şey göstermesini ummak cazip. Göstermiyor. Bant üyeliği yalnızca s'ye bağlı olduğu için, bir bant üzerindeki asal çiftlerin sayısı, bandın s değerleri üzerinden r(s)'lerin toplamı; ve beş ε değeriyle yapılan önkayıtlı bir sınamada bantlar, Hardy–Littlewood formülünün o s'ler için zaten öngördüğünün ötesinde hiçbir şey taşımadı (depodaki KS-16 deneyi). Görünen tek fazlalık, ε = 0,01'de %9, bantların s ≈ 100k üzerine düşmesinden geliyordu; orada tekil seri büyük, çünkü 100 = 2²·5².
+
+**İki lif neden karışmıyor.** 1\. bölüm, logaritmanın çarpma liflerini düzleştirip toplama liflerini büktüğü, ve hiçbir koordinat değişikliğinin bir nokta kümesini iki işlem için birden eşit aralıklı yapamadığı gözlemiyle bitmişti. Erdős ve Szemerédi'nin bir teoremi bunu nicel hale getiriyor: sonlu bir A tamsayı kümesi için, sabit bir δ > 0 ile, A + A ve A · A'dan en az biri |A|^{1+δ} büyüklüğünde [Erdős–Szemerédi 1983]. Bir küme iki işlem altında birden kapalıymış gibi görünemez. Goldbach, çarpma yoluyla tanımlanmış bir kümenin, asalların, toplama lifi hakkında bir şey soruyor. 3. bölümün analitik makinesi çarpma tarafında yaşıyor; toplama tarafında çalışan elek yöntemleri ise bilinen bir engele, parite problemine çarpıyor: tek asal çarpanlı sayıları iki asal çarpanlı sayılardan ayıramıyorlar. Her büyük çift sayının, q bir asal ya da iki asalın çarpımı olmak üzere p + q biçiminde yazılabildiğini söyleyen Chen teoremi [Chen 1973], eleğin ulaşabildiği en yakın nokta.
+
+**5. bölümü yeniden üretmek.** Spektrum karşılaştırması `code/tohum4_goldbach_spektrum.py` dosyasında (depodaki 04. yazı); moiré bantları, önkayıtlı protokolü ve kontrolüyle, `code/tohum16_moire_bantlari.py` ve `audit/ks16-*` altında.
+
+---
+
+## 6–7. Yazılacak
 
 ## Yöntem üzerine bir not (taslak)
 

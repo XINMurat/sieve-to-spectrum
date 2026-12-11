@@ -1,6 +1,6 @@
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11. Skeleton with Sections 1–4 written. Target: American Mathematical Monthly / arXiv math.HO.*
+*Draft, 2026-12-11. Skeleton with Sections 1–5 written. Target: American Mathematical Monthly / arXiv math.HO.*
 
 **Author:** [name, affiliation]
 
@@ -192,7 +192,39 @@ carries waves x^{5/4} cos((γ/2) log x − φ). This is the radical counterpart 
 
 ---
 
-## 5–7. To be written
+## 5. Additive fibers
+
+Sections 2–4 stayed on the multiplicative fibers. We now turn to the other family, the anti-diagonals A_s = {(i, j) : i + j = s}, and ask the question of Section 1: how do the gaps meet them? The number of cells of A_s with both coordinates prime is
+
+$$r(s) = \#\{(p, q) : p + q = s,\ p, q \text{ prime}\},$$
+
+and Goldbach's conjecture is the statement that r(s) > 0 for every even s ≥ 4. It has been checked up to 4·10¹⁸ [Oliveira e Silva–Herzog–Pardi 2014] and is open. This section is mostly about why the methods of Sections 3–4 do not reach it.
+
+**The comet and its explanation.** Plotted against s, r(s) does not form one curve but several bands, the "Goldbach comet" (Figure 4a). Hardy and Littlewood [Hardy–Littlewood 1923] predicted both the size and the bands:
+
+$$r(s) \approx 2C_2 \prod_{\substack{p \mid s \\ p > 2}} \frac{p-1}{p-2} \int_2^{s-2} \frac{dt}{\log t \,\log(s-t)}, \qquad C_2 = \prod_{p > 2}\Big(1 - \frac{1}{(p-1)^2}\Big) \approx 0.6602.$$
+
+The product over the odd primes dividing s, the singular series, is what makes the bands: an s divisible by 3 gets a factor 2, one divisible by 3 and 5 a factor 8/3, and so on. Dividing r(s) by this prediction collapses the comet into a single horizontal cloud (Figure 4b). For 1000 < s ≤ 20000 the ratio has median 0.955, and 98 % of the values lie between 0.83 and 1.06; the systematic 4 % shortfall comes from lower-order terms that the formula leaves out. The prediction is a conjecture, unproved for any single s, but numerically it accounts for everything visible in the comet.
+
+![Figure 4](../fig/figure4-en.png)
+
+*Figure 4.* (a) r(s) for even s ≤ 20000. (b) The same divided by the Hardy–Littlewood prediction; the line is 1. (c) The table with rows and columns 1 + ε, 2 + ε, … (ε = 0.01), measured in the same unit: each cell's distance from the nearest grid value ε(i + j − 1) + ε² mod 1. The dark bands are anti-diagonals. Produced by `paper/fig/sekil4_toplama_lifi.py`.
+
+**No zeros in the additive fiber.** Section 3 found the zeros of ζ by passing the prime count through a Fourier transform in u = log x. Passing the remainder r(s) − HL(s) through the same pipeline gives a flat spectrum. In the repository's experiment (up to 2·10⁶) the ratio of the highest peak to the median was 11.1 for the multiplicative fiber and 1.9 for the additive one, and none of the additive peaks lined up with the zeros. The reason is structural: the zeros come from the Euler product, and the Euler product is a statement about multiplication. The additive fiber adds primes; nothing in its definition factors over primes, and so nothing in it produces the waves of the explicit formula.
+
+**The additive fiber hidden in the multiplicative one.** Section 2 showed that the shifted table with rows r, r + 1, r + 2, … closes on itself exactly when r is an integer. Take r = 1 + ε with ε small. The product of two entries misses the grid by
+
+$$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \varepsilon(i + j - 1) + \varepsilon^2 \pmod 1,$$
+
+which at first order depends only on i + j. So the near-integer table, viewed through how far its products miss the grid, is the addition table: the cells where products almost land on the grid form bands along the anti-diagonals, spaced 1/ε apart (Figure 4c). It is tempting to hope that this new view of the additive fiber shows something about prime pairs that the comet does not. It does not. Because band membership depends only on s, the number of prime pairs on a band is the sum of r(s) over the band's values of s, and in a preregistered test with five values of ε the bands carried nothing beyond what the Hardy–Littlewood formula already predicts for those s (experiment KS-16 in the repository). The one apparent excess, 9 % at ε = 0.01, came from the bands landing on s ≈ 100k, where the singular series is large because 100 = 2²·5².
+
+**Why the two fibers do not mix.** Section 1 ended with the observation that logarithms straighten the multiplicative fibers but bend the additive ones, and that no change of coordinates makes a set of points evenly spaced for both. A theorem of Erdős and Szemerédi makes this quantitative: for a finite set A of integers, at least one of A + A and A · A has size at least |A|^{1+δ} for some fixed δ > 0 [Erdős–Szemerédi 1983]. A set cannot be closed-looking under both operations at once. Goldbach asks for a fact about the additive fiber of a set, the primes, that is defined multiplicatively. The analytic machinery of Section 3 lives on the multiplicative side; sieve methods, which work on the additive side, run into a known barrier, the parity problem, that stops them from separating numbers with one prime factor from numbers with two. Chen's theorem [Chen 1973], that every large even number is p + q with q a prime or a product of two primes, is the closest the sieve comes.
+
+**Reproducing Section 5.** The spectrum comparison is in `code/tohum4_goldbach_spektrum.py` (article 04 in the repository); the moiré bands, with their preregistered protocol and control, in `code/tohum16_moire_bantlari.py` and `audit/ks16-*`.
+
+---
+
+## 6–7. To be written
 
 ## A note on method (draft)
 
@@ -201,13 +233,17 @@ The computations behind this article were preregistered: predictions, thresholds
 ## References (to be completed)
 
 - V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
+- P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.
 - J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
 - X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height (2004), preprint.
+- G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
 - H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
+- T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., AMS, 2015.
 - C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256.
+- J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69–83.
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), 41–49.
