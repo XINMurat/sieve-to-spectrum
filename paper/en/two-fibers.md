@@ -1,6 +1,6 @@
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11. Skeleton with Sections 1–2 written. Target: American Mathematical Monthly / arXiv math.HO.*
+*Draft, 2026-12-11. Skeleton with Sections 1–3 written. Target: American Mathematical Monthly / arXiv math.HO.*
 
 **Author:** [name, affiliation]
 
@@ -57,6 +57,10 @@ It would seem that the two fibers are the same thing seen in two coordinate syst
 
 The mismatch is also where the zeros of the zeta function come from. A function of the positions log n is studied by its Fourier transform in u, and the Fourier transform of the points log n is the sum of n^{−it}, that is, ζ evaluated on a vertical line. Sections 3 and 4 measure spectra in u = log x for this reason.
 
+![Figure 1b](../fig/figure1b-en.png)
+
+*Figure 1b.* The table of Figure 1 with each row placed at v = log i and each column at u = log j. The fiber M₁₂ and the hyperbola ij = 30 are now straight lines of slope −1; the anti-diagonal A₁₄, straight in Figure 1, is now a curve; and the rows and columns crowd together as they grow. Produced by `paper/fig/sekil1b_log_tablo.py`.
+
 **How many values does the table hold?** The N × N table has N² cells, but far fewer distinct values. Erdős asked how many, and showed that the proportion of distinct values tends to 0 [Erdős 1955, 1960]. The exact order was found by Ford [Ford 2008]:
 
 $$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{c}(\log\log N)^{3/2}}, \qquad c = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0.086.$$
@@ -74,7 +78,7 @@ The deepest open problems sit where the two kinds of question meet: how the mult
 
 ![Figure 1](../fig/figure1-en.png)
 
-*Figure 1.* The table with the first row and column removed (rows and columns 2…30). Red: the fiber M₁₂. Blue: the anti-diagonal A₁₄. Green: the hyperbola ij = 30. Bottom strip: the primes up to 30, none of which is a cell value. Produced by `paper/fig/sekil1_tablo.py`.
+*Figure 1.* The table with the first row and column removed (rows and columns 2…16). Red: the four cells of the fiber M₁₂. Blue: the cells of the anti-diagonal A₁₄. Green: the hyperbola ij = 30; the cells inside it hold every value up to 30. Bottom strip: the numbers 2…30, with the primes in orange; none of them is a cell value. Produced by `paper/fig/sekil1_tablo.py`.
 
 ---
 
@@ -108,7 +112,51 @@ This is the first appearance of the theme of the whole paper. The multiplicative
 
 ---
 
-## 3–7. To be written
+## 3. Multiplicative fibers, analytic
+
+Section 1 counted the multiplicative fibers *with multiplicity*: the cells under the hyperbola. That count is smooth and well understood. The primes, however, are the fibers with exactly two cells, and the question of this section is how to read them out of counts of this kind. The answer is classical and runs from Möbius to Riemann. Seen from the table it has a simple shape: a sum of fiber sizes cannot see the primes, a signed combination of fibers can, and the signed combination leads to the zeros of the zeta function.
+
+**Sums do not see fibers.** A natural first attempt is to subtract one easily computed sum from another and hope that the primes are what remains. It cannot work, and the reason is a matter of orders of growth. Sums over the table, such as Σ_{n≤N} n·d(n) ~ ½N² log N, or polynomials in N, grow like N^a (log N)^b with b ≥ 0. The sum of the primes up to N grows like N²/(2 log N): it carries a factor 1/log N that none of the inputs carries, and no linear combination of them can create it. The size of each fiber is visible in a sum; *which* fibers have exactly two cells is not.
+
+**Signed combinations do: Möbius inversion.** The operation that turns "count with multiplicity" into "count once" is Möbius inversion. On the divisors of n it is the identity
+
+$$\sum_{d \mid n} \mu(d) = [n = 1],$$
+
+which reduces the whole fiber of n to a single bit. Applied to the logarithm, which weights every cell of the fiber, it produces the von Mangoldt function:
+
+$$\Lambda(n) = \sum_{d \mid n} \mu(n/d)\log d, \qquad \sum_{d \mid n}\Lambda(d) = \log n.$$
+
+Λ(n) is log p when n is a power of a prime p and 0 otherwise. The input log n contains no information about primes at all; the information is extracted by the signs μ, which run along the divisibility structure of the table. Its partial sum, Chebyshev's function ψ(N) = Σ_{n≤N} Λ(n), grows like N; this is the prime number theorem [Hadamard 1896, de la Vallée Poussin 1896].
+
+**The Euler product.** The same operation has a multiplicative form. Writing the table's sum over all n as a product over its gaps,
+
+$$\zeta(s) = \sum_{n \ge 1} n^{-s} = \prod_p \frac{1}{1 - p^{-s}} \qquad (\operatorname{Re} s > 1),$$
+
+is a restatement of unique factorization, and so, by Section 2, of the fact that the gaps of this particular table are primes. Taking logarithms gives the primes together with their powers, Σ_p Σ_k p^{−ks}/k. Removing the powers is again a Möbius inversion, and it gives the primes counted once:
+
+$$P(s) = \sum_p p^{-s} = \sum_{k \ge 1}\frac{\mu(k)}{k}\log\zeta(ks).$$
+
+This formula goes back to Glaisher [Glaisher 1891]. In the language of the table, it is the analytic form of the set difference of Section 1: all numbers minus those that appear in the reduced table.
+
+**Where the information sits: the error term.** That ψ(N) ~ N says how many primes there are on average, and nothing about where they are. Their positions are in the error term ψ(x) − x, and Riemann's explicit formula [Riemann 1859; von Mangoldt 1895] says what it is made of:
+
+$$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right),$$
+
+the sum running over the nontrivial zeros ρ = β + iγ of ζ. Each zero contributes a wave 2x^β cos(γ log x − φ)/|ρ|. In the variable u = log x of Section 1 this is a sum of cosines with frequencies γ. So the irregularity of the primes is, exactly, a superposition of waves whose frequencies are the heights of the zeta zeros.
+
+**Reading the zeros off the table.** The formula can be run backwards. Compute ψ(x) from a sieve up to 10⁷, subtract x, divide by √x, and take the Fourier transform in u = log x. Figure 2 shows the result: the spectrum has peaks at the first ten zeros γ₁ = 14.13, …, γ₁₀ = 49.77, with no complex analysis used anywhere. That a computation starting from a multiplication table carries the zeros of ζ is not a discovery; it is the explicit formula made visible. It is, however, the clearest picture we know of the claim in the title of this paper: the spectrum is already in the table.
+
+![Figure 2](../fig/figure2-en.png)
+
+*Figure 2.* Top: (ψ(x) − x)/√x for 100 ≤ x ≤ 10⁷, plotted against u = log x. Bottom: the amplitude of its Fourier transform in u; dashed lines are the first ten zeros of ζ. Produced by `paper/fig/sekil2_psi_spektrum.py`.
+
+**What the picture does not show.** The Riemann hypothesis says β = ½ for every zero. The spectrum is blind to this. Dividing the same data by x^θ instead of √x, for any θ between 0.3 and 0.99, moves none of the peaks by more than a few hundredths: a Fourier transform in u reads frequencies, not the exponent of the amplitude. Worse, dividing by √x already *assumes* β = ½. A finite computation can show that the zeros are there and where they are on the vertical axis; it cannot show on which vertical line they sit, because that is a statement about cancellation in ψ(x) − x for all x, and a finite range is consistent with a zero off the line appearing much later. The first 10¹³ zeros have been checked numerically [Gourdon 2004], and this proves nothing about the rest.
+
+**Reproducing Section 3.** The identities Λ = μ ∗ log and the Möbius formula for P(s) are checked numerically (to 10⁻¹⁵) in `code/s06_mobius_tersi.py` and `code/s06_asal_zeta.py`; the spectrum, with six of the first six zeros recovered to within 0.05, in `code/s07_zeta_sifir_spektrum.py`; the blindness to β in `code/s07_theta_korlugu.py`.
+
+---
+
+## 4–7. To be written
 
 ## A note on method (draft)
 
@@ -117,6 +165,12 @@ The computations behind this article were preregistered: predictions, thresholds
 ## References (to be completed)
 
 - V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
+- J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
+- X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height (2004), preprint.
+- J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
+- H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
+- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69–83.
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), 41–49.
