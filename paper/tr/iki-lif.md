@@ -1,6 +1,6 @@
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–2. bölümler yazıldı.*
+*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–3. bölümler yazıldı.*
 
 ## Özet (taslak)
 
@@ -61,6 +61,10 @@ Bu, Dirichlet'nin hiperbol yöntemidir [Dirichlet 1849]. Hata teriminin büyükl
 
 Zeta fonksiyonunun sıfırları da bu uyumsuzluktan gelir. log n konumlarının bir fonksiyonu, u'daki Fourier dönüşümüyle incelenir; log n noktalarının Fourier dönüşümü ise n^{−it} toplamı, yani dikey bir doğru üzerinde ζ'dir. 3. ve 4. bölümler spektrumları bu yüzden u = log x'te ölçüyor.
 
+![Şekil 1b](../fig/figure1b-tr.png)
+
+*Şekil 1b.* Şekil 1'deki tablo; her satır v = log i'ye, her sütun u = log j'ye yerleştirilmiş. M₁₂ lifi ve ij = 30 hiperbolü artık eğimi −1 olan düz doğrular; Şekil 1'de düz olan A₁₄ ters köşegeni artık bir eğri; satır ve sütunlar büyüdükçe birbirine sıkışıyor. `paper/fig/sekil1b_log_tablo.py` ile üretildi.
+
 **Tabloda kaç farklı değer var?** N × N tablonun N² hücresi var, ama farklı değerlerin sayısı çok daha az. Erdős bunun kaç olduğunu sordu ve farklı değerlerin oranının 0'a gittiğini gösterdi [Erdős 1955, 1960]. Kesin mertebeyi Ford buldu [Ford 2008]:
 
 $$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{c}(\log\log N)^{3/2}}, \qquad c = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0{,}086.$$
@@ -78,7 +82,7 @@ En derin açık problemler bu iki soru türünün buluştuğu yerde duruyor: a i
 
 ![Şekil 1](../fig/figure1-tr.png)
 
-*Şekil 1.* İlk satırı ve sütunu silinmiş tablo (satır ve sütunlar 2…30). Kırmızı: M₁₂ lifi. Mavi: A₁₄ ters köşegeni. Yeşil: ij = 30 hiperbolü. Alt şerit: 30'a kadarki asallar; hiçbiri bir hücrenin değeri değil. `paper/fig/sekil1_tablo.py` ile üretildi.
+*Şekil 1.* İlk satırı ve sütunu silinmiş tablo (satır ve sütunlar 2…16). Kırmızı: M₁₂ lifinin dört hücresi. Mavi: A₁₄ ters köşegeninin hücreleri. Yeşil: ij = 30 hiperbolü; içindeki hücreler 30'a kadarki bütün değerleri taşıyor. Alt şerit: 2…30 arası sayılar, asallar turuncu; hiçbiri bir hücrenin değeri değil. `paper/fig/sekil1_tablo.py` ile üretildi.
 
 ---
 
@@ -112,7 +116,51 @@ Bütün yazının teması ilk kez burada görünüyor. Çarpma lifleri tek başl
 
 ---
 
-## 3–7. Yazılacak
+## 3. Çarpma lifleri, analitik
+
+1\. bölüm çarpma liflerini *tekrarlarıyla* saydı: hiperbolün altındaki hücreler. Bu sayım pürüzsüz ve iyi anlaşılmış. Oysa asallar tam iki hücreli liflerdir, ve bu bölümün sorusu onları bu türden sayımların içinden nasıl okuyacağımız. Cevap klasik ve Möbius'tan Riemann'a uzanıyor. Tablodan bakınca şekli basit: lif büyüklüklerinin bir toplamı asalları göremez, liflerin işaretli bir birleşimi görebilir, ve bu işaretli birleşim zeta fonksiyonunun sıfırlarına götürür.
+
+**Toplamlar lifleri görmez.** Akla gelen ilk deneme, kolay hesaplanan bir toplamı bir başkasından çıkarıp geriye asalların kalmasını ummak. Bu işe yaramaz, ve nedeni büyüme mertebeleri. Σ_{n≤N} n·d(n) ~ ½N² log N gibi tablo toplamları, ya da N'nin polinomları, b ≥ 0 olmak üzere N^a (log N)^b gibi büyür. N'ye kadarki asalların toplamı ise N²/(2 log N) gibi büyür: girdilerin hiçbirinde olmayan bir 1/log N çarpanı taşır, ve onların hiçbir doğrusal birleşimi bu çarpanı yaratamaz. Her lifin büyüklüğü bir toplamda görünür; *hangi* liflerin tam iki hücreli olduğu görünmez.
+
+**İşaretli birleşimler görür: Möbius tersi.** "Tekrarıyla say"ı "bir kez say"a çeviren işlem Möbius tersidir. n'nin bölenleri üzerinde şu özdeşliktir:
+
+$$\sum_{d \mid n} \mu(d) = [n = 1],$$
+
+yani n'nin bütün lifini tek bir bite indirir. Lifin her hücresine ağırlık veren logaritmaya uygulanınca von Mangoldt fonksiyonunu verir:
+
+$$\Lambda(n) = \sum_{d \mid n} \mu(n/d)\log d, \qquad \sum_{d \mid n}\Lambda(d) = \log n.$$
+
+Λ(n), n bir p asalının kuvveti olduğunda log p, değilse 0'dır. Girdi log n asallar hakkında hiçbir bilgi içermez; bilgiyi, tablonun bölünebilirlik yapısı boyunca ilerleyen μ işaretleri çıkarır. Kısmi toplamı, Chebyshev'in ψ(N) = Σ_{n≤N} Λ(n) fonksiyonu, N gibi büyür; bu asal sayı teoremidir [Hadamard 1896, de la Vallée Poussin 1896].
+
+**Euler çarpımı.** Aynı işlemin çarpımsal bir biçimi de var. Tablonun bütün n'ler üzerindeki toplamını boşlukları üzerinden bir çarpım olarak yazmak,
+
+$$\zeta(s) = \sum_{n \ge 1} n^{-s} = \prod_p \frac{1}{1 - p^{-s}} \qquad (\operatorname{Re} s > 1),$$
+
+çarpanlara ayırmanın tekliğinin, dolayısıyla 2. bölüme göre bu tablonun boşluklarının asal olmasının yeniden söylenişidir. Logaritma almak asalları kuvvetleriyle birlikte verir: Σ_p Σ_k p^{−ks}/k. Kuvvetleri ayıklamak yine bir Möbius tersidir, ve asalları bir kez sayılmış olarak verir:
+
+$$P(s) = \sum_p p^{-s} = \sum_{k \ge 1}\frac{\mu(k)}{k}\log\zeta(ks).$$
+
+Bu formül Glaisher'e uzanır [Glaisher 1891]. Tablonun dilinde, 1. bölümdeki küme farkının analitik biçimidir: bütün sayılar eksi küçültülmüş tabloda görünenler.
+
+**Bilgi nerede: hata terimi.** ψ(N) ~ N, ortalamada kaç asal olduğunu söyler, nerede olduklarını söylemez. Konumları ψ(x) − x hata terimindedir, ve Riemann'ın açık formülü [Riemann 1859; von Mangoldt 1895] bu terimin neyden yapıldığını söyler:
+
+$$\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).$$
+
+Toplam, ζ'nin aşikâr olmayan ρ = β + iγ sıfırları üzerindendir. Her sıfır 2x^β cos(γ log x − φ)/|ρ| biçiminde bir dalga katar. 1. bölümün u = log x değişkeninde bu, frekansları γ olan kosinüslerin toplamıdır. Yani asalların düzensizliği, tam olarak, frekansları zeta sıfırlarının yükseklikleri olan dalgaların üst üste binmesidir.
+
+**Sıfırları tablodan okumak.** Formül tersine de işletilebilir. ψ(x)'i 10⁷'ye kadar bir elekle hesaplayın, x'i çıkarın, √x'e bölün, ve u = log x'te Fourier dönüşümünü alın. Şekil 2 sonucu gösteriyor: spektrumun tepeleri ilk on sıfırda, γ₁ = 14,13'ten γ₁₀ = 49,77'ye kadar; hiçbir yerde karmaşık analiz kullanılmadı. Bir çarpım tablosundan başlayan bir hesabın ζ'nin sıfırlarını taşıması bir keşif değil; açık formülün görünür hale gelmesi. Ama yazının başlığındaki iddianın bildiğimiz en açık resmi: spektrum zaten tablonun içinde.
+
+![Şekil 2](../fig/figure2-tr.png)
+
+*Şekil 2.* Üstte: 100 ≤ x ≤ 10⁷ için (ψ(x) − x)/√x, u = log x'e göre. Altta: u'daki Fourier dönüşümünün genliği; kesikli çizgiler ζ'nin ilk on sıfırı. `paper/fig/sekil2_psi_spektrum.py` ile üretildi.
+
+**Resmin göstermediği.** Riemann hipotezi her sıfır için β = ½ der. Spektrum buna kördür. Aynı veriyi √x yerine x^θ'ya, 0,3 ile 0,99 arasında herhangi bir θ için bölmek, tepelerin hiçbirini yüzde birkaçtan fazla kaydırmıyor: u'daki bir Fourier dönüşümü frekansları okur, genliğin üssünü değil. Daha kötüsü, √x'e bölmek β = ½'yi zaten *varsayıyor*. Sonlu bir hesap sıfırların var olduğunu ve dikey eksende nerede olduklarını gösterebilir; hangi dikey doğru üzerinde durduklarını gösteremez. Çünkü bu, ψ(x) − x'teki iptal hakkında bütün x'ler için bir ifadedir, ve sonlu bir aralık, doğrunun dışındaki bir sıfırın çok sonra ortaya çıkmasıyla tutarlıdır. İlk 10¹³ sıfır sayısal olarak kontrol edildi [Gourdon 2004], ve bu geri kalanlar hakkında hiçbir şey kanıtlamıyor.
+
+**3. bölümü yeniden üretmek.** Λ = μ ∗ log özdeşliği ve P(s) için Möbius formülü `code/s06_mobius_tersi.py` ile `code/s06_asal_zeta.py` dosyalarında sayısal olarak (10⁻¹⁵'e kadar) kontrol ediliyor; ilk altı sıfırın altısının da 0,05 içinde bulunduğu spektrum `code/s07_zeta_sifir_spektrum.py` dosyasında; β'ya körlük `code/s07_theta_korlugu.py` dosyasında.
+
+---
+
+## 4–7. Yazılacak
 
 ## Yöntem üzerine bir not (taslak)
 
