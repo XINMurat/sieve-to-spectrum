@@ -61,9 +61,10 @@ code/      verification scripts (language-independent; comments in Turkish)
 | `19-experiment-seed11-gain-cost.md` | KS-11: linear gain against quadratic cost gives the exponent ½; cost m³ gives −1/3. A cartoon model. |
 | `20-experiment-seed12-auxiliary-primes.md` | KS-12: the original's 43 prime pairs come down to Seed 3's four characters; the shortened proof's splitting claim held for 256 primes. |
 | `21-experiment-seed13-abc-quality.md` | KS-13: the sieve reads abc quality up to c ≤ 10⁴; controls passed, preregistered P1 refuted (86.4 % < 90 %). |
-| `22-experiment-seed14-two-faces-of-the-shadow.md` | KS-14a/b: the radical sum's spectrum peaks at γ/2 (control failed); Mason–Stothers over 𝔽_p[t] without exception. |
+| `22-experiment-seed14-two-faces-of-the-shadow.md` | KS-14a/b/c: the radical sum's spectrum peaks at γ/2 (controlled in KS-14c, up to 10⁸); Mason–Stothers over 𝔽_p[t] without exception. |
 | `23-experiment-seed15-table-derivative.md` | KS-15: the table derivative misses Mason's step over ℤ at c's powerful part (median κ = 0); the gap is the additivity defect a·Δ. |
 | `24-experiment-seed16-moire-bands.md` | KS-16: the r → 1 moiré bands are addition fibers; no information beyond r(s) (negative result). |
+| `25-method-case-study.md` | Draft: preregistration in AI-assisted exploratory mathematics, a case study. |
 
 **The ladder series (02, 08, 09):** The seven abstraction rungs of primality, by
 a single generating rule — "what generates this object?" — from d(n) to
@@ -167,6 +168,20 @@ The table has rank 1; every linear functional of it (row, column, diagonal, sum)
 is a polynomial in N and carries no prime information. Arithmetic hides in the
 *fibers* of the map (i,j) ↦ i·j. Every attempt reading a sum collapsed; the
 attempts reading a fiber worked.
+
+## Contribution and limits
+
+**There is no new theorem.** Every mathematical result in this repository is either classical or a numerical reproduction of a classical result. The "Prior literature" sections of articles 21–24 show where each result comes from.
+
+**What can be defended as a contribution:**
+
+- **Synthesis.** The sieve of Sundaram, the Erdős–Ford multiplication-table problem, the Euler product and the zeta zeros, the sum–product phenomenon, Mason–Stothers and Pasten's arithmetic derivatives are derived from one object (the multiplication table) and one tension (multiplication and addition living in different coordinates). Every step with working code.
+- **Method.** Preregistration in exploratory number theory: thresholds and refutation conditions locked before any result, refutations kept, [K]/[H]/[S] evidence tiers, protocols and scripts bound by hash (`python -I code/hash_dogrula.py`). An auditable record of AI-assisted research.
+- **Small observations (no published counterpart found; not worth a paper on their own):** peaks at γ/2 in the error term of the radical sum (KS-14a; [K] in KS-14c with a proper control and new data up to 10⁸); a measurement of how Mason's step breaks over ℤ with a fixed arithmetic derivative (KS-15, κ); irreducible vs prime in the shifted semigroup {N, N+1, …} and the addition table appearing as r → 1 (01 §2 addendum).
+
+**Claims the literature corrected.** Before the search, two things were overstated: KS-15's question is a naive, fixed-derivative version of Pasten's (2022) programme; and Pasten derivatives have been computed for five triples by Laniewski–Müller (arXiv 2610.26490, 2026, not peer reviewed). We reproduced all five independently (`code/pasten_turev.py`).
+
+**Known limits.** All experiments run over finite ranges (mostly c ≤ 10⁴ or x ≤ 10⁷). None says anything about RH, abc, Goldbach or whether the Alpöge announcements are correct. The literature search is web-based, and for most sources only the abstract was read.
 
 ## Honesty record
 

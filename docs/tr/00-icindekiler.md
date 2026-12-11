@@ -120,11 +120,13 @@ deneyin özetiyle kapatır.
 
 **`21-deney-tohum13-abc-kalite.md`** — KS-13. Çarpım tablosu eleği abc kalitesini c ≤ 10⁴ boyunca okuyor; kontroller geçti, önkayıtlı iddia P1 çürüdü (19/22 = %86,4 < %90).
 
-**`22-deney-tohum14-golgenin-iki-yuzu.md`** — KS-14a/b. Radikal toplamının hata terimi γ/2'de tepeler gösteriyor (kontrol işlemedi); 𝔽_p[t]'de Mason–Stothers 2,6 milyon üçlüde istisnasız.
+**`22-deney-tohum14-golgenin-iki-yuzu.md`** — KS-14a/b. Radikal toplamının hata terimi γ/2'de tepeler gösteriyor (KS-14a'da kontrol işlemedi; KS-14c'de düzgün kontrol ve 10⁸'e kadar yeni veriyle doğrulandı); 𝔽_p[t]'de Mason–Stothers 2,6 milyon üçlüde istisnasız.
 
 **`23-deney-tohum15-tablo-turevi.md`** — KS-15. Tablonun Leibniz türevi a ve b'nin kuvvetli kısımlarını yakalıyor, c'ninkini kaçırıyor (medyan κ = 0); eksik tam olarak a·Δ toplamsallık kusuru. 𝔽₂[t]'de κ_F = 1.
 
 **`24-deney-tohum16-moire-bantlari.md`** — KS-16. r → 1 limitinin moiré bantları toplama lifleri; asal çiftler hakkında r(s) ve Hardy–Littlewood'un ötesinde bilgi taşımıyor (Tohum 4 ile aynı negatif sonuç).
+
+**`25-yontem-vaka-calismasi.md`** — Taslak. Yöntemsel katkı: keşif matematiğinde önkayıt, kayıttaki altı olay (çürüyen iddia, işlemeyen kontrol, kapı hatası, hash sorunu, literatürün düzelttiği iddialar).
 
 ---
 

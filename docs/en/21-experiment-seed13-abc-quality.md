@@ -47,4 +47,13 @@ This is exactly the weakness written down as the breaking point in the preregist
 - [H] In 19 of 22 triples at least two terms are small-radical by the 1/10 proxy; at q > 1.4, all three are. High quality concentrates on the multiplicative side (numbers full of powers). But the preregistered quantitative claim did not hold. The reading "quality comes from multiplicative structure" is not established by this experiment.
 - It says nothing about abc or Goldbach. c ≤ 10⁴ is far below most of the known highest-quality triples.
 
+## Prior literature
+
+*Web search, 2026-12-11. For most sources only the abstract or a secondary account was read, not the full text.*
+
+- **The abc conjecture:** Masser and Oesterlé (1985). The quality q = log c / log rad(abc) is the standard measure.
+- **The check triple:** 2 + 3¹⁰·109 = 23⁵ is Reyssat's triple (1987, q ≈ 1.62991). It is cited as the highest-quality triple known; de Weger's triple is second (q ≈ 1.6260). [Wikipedia: abc conjecture](https://www.wikipedia.org/wiki/Abc_conjecture) · [Waldschmidt, abc notes](https://www.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcEnShort.pdf)
+- **Tables of high-quality triples:** de Smit's lists and the ABC@Home distributed-computing project have surveyed this distribution far beyond c ≤ 10⁴. [abc triples (arXiv 1409.2974)](https://arxiv.org/pdf/1409.2974)
+- **Where this experiment stands:** The q distribution itself is thoroughly known. What is new is only the instrument, the multiplication-table sieve, and its link to the ladder's first rung. No literature counterpart was sought for the "powerful number" proxy in P1.
+
 Record: protocol `893d4c623d30`, script `e1575a180147`, 2026-12-11T19:09:50 UTC. [Code](../../code/tohum13_abc_kalite.py) · [Result](../../audit/ks13-results/results.json)

@@ -205,3 +205,5 @@ KS-13 öteki KS tohumlarından bağımsız. Tohum 4 ile aynı lifi farklı bir a
 Çift: KS-16 ile Tohum 4 aynı toplama lifini iki aletle okuyor (shared_illet).
 
 **Sonuç (2026-12-11):** [Rapor](24-deney-tohum16-moire-bantlari.md) — kapılar ve P1 geçti; bantlar r(s)'nin ötesinde bilgi taşımıyor (Tohum 4 ile aynı negatif sonuç).
+
+**KS-14c (2026-12-11):** KS-14a'nın kontrolü yeni bir önkayıtla düzgün kuruldu ve pencere 10⁸'e genişletildi: beş tepenin beşi γ_k/2'de, sıfır kopyalarının 0/200'ü eşleşti. [Sonuç](22-deney-tohum14-golgenin-iki-yuzu.md#ks-14c--kontrolün-düzgün-tekrarı-2026-12-11)

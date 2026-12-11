@@ -45,4 +45,13 @@ Bütün ε'larda ρ yaklaşık −0,04. Bu, bantlara özgü değil: kullanılan 
 - [H] Bunun nedeni yapısal: bozulma ε(i + j − 1) yalnızca s'ye bağlı. Asallarla etkileşmesi için i ile j'ye ayrı ayrı (çarpımsal olarak) bağlı bir terim gerekir. Böyle bir terim ancak ε² ve daha yüksek mertebede çıkıyor, onun da yapısı sabit.
 - Goldbach hakkında hiçbir şey söylemiyor.
 
+## Önceki literatür
+
+*Web taraması, 2026-12-11. Çoğu kaynağın yalnızca özeti ya da ikincil anlatımı okundu; tam metinler okunmadı.*
+
+- **Toplam–çarpım olgusu:** Erdős ve Szemerédi, "On sums and products of integers" (1983, Turán anma cildi, 213–218). Sonlu bir A kümesinde A + A ile A·A'dan biri |A|^{1+δ} kadar büyük olmalı. Bir küme iki işlemde birden düzenli olamaz. [Wikipedia](https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Szemer%C3%A9di_theorem) · [Nathanson 1997](https://www.ams.org/proc/1997-125-01/S0002-9939-97-03510-7/)
+- **Goldbach lifi:** Hardy–Littlewood (1923) ana terimi ve tekil seri. KS-16'nın sonucu, toplama lifinin asal çift içeriğinin bu ana terim tarafından tükendiğini bir kez daha gösteriyor. Selberg'in parite problemi elek yöntemlerinin bu lifteki sınırını tanımlar (bu taramada ayrıca doğrulanmadı).
+- **r → 1 bozulması:** Bozulmuş çarpım (i + ε)(j + ε) − ε, ötelemeyle sıradan çarpıma eşleniktir. Birinci mertebede beliren i + j terimi, halka kuramındaki "çember işlemi" x∘y = x + y + xy ile aynı yapıdadır (belge dışı, bu taramada doğrulanmadı). Sundaram'ın i + j + 2ij'si bunun ölçeklenmiş hali. Moiré bantlarının bu biçimde incelendiği bir kaynak bulunamadı.
+- **01 §2 ekindeki kaydırılmış tablo:** İndirgenemez ama asal olmayan elemanlar ve tek olmayan çarpanlara ayırma, aritmetik kongrüans monoidlerinde iyi bilinir. Hilbert monoidi M₁,₄ = {1, 5, 9, 13, …}: 441 = 9·49 = 21·21. Bu monoidlerin hepsinde (M₁,₁ ve M₁,₂ dışında) ayrışma tek değildir. [OEIS: Hilbert asalları](https://oeis.org/wiki/S-primes) · [MathWorld](https://mathworld.wolfram.com/HilbertNumber.html) · [arXiv 1606.00376](https://arxiv.org/pdf/1606.00376). {N, N+1, …} yarı grubunun ayrıca incelendiği bir kaynak bu taramada bulunamadı.
+
 Kayıt: protokol `c178dafbd6f2`, betik `09d42f201d24`, 2026-12-11T19:58:45 UTC. [Kod](../../code/tohum16_moire_bantlari.py) · [Sonuç](../../audit/ks16-results/results.json)
