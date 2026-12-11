@@ -1,0 +1,29 @@
+batch:
+  schema_version: '1.6'
+  problem: r = 1 + ε ile bozulan tablonun moiré bantları toplama lifleridir (i + j = sabit). Bantların asal indislerle kesişimi Goldbach
+    lifini spektrumdan başka bir aletle okuyabilir mi?
+  date: '2026-12-11'
+  operators_used:
+  - O6
+  symmetry_check: Bant üyeliği yalnız s = i + j'ye bağlı; ölçüm r(s)'nin örneklemesine iner. Beklenti negatif.
+  refuted_patterns_source: docs/tr/04 (Tohum 4, negatif), docs/tr/01 §2 eki, docs/tr/22 (A3 kontrol hatası) okundu.
+  generation:
+    seed: fresh
+    host: Claude Opus 5.5
+  pair_pass:
+    pairs:
+    - a: KS-16
+      b: Tohum 4
+      relation: shared_illet
+      note: Aynı toplama lifi; Tohum 4 spektrumla, KS-16 moiré bantlarıyla.
+    independent_bets: 1
+seeds:
+- id: KS-16
+  title: Moiré bantları ve asal indisler
+  tier: S
+  operator: O6
+  claim: Bantlar r(s) ve Hardy–Littlewood ana teriminin ötesinde asal çiftleri hakkında bilgi taşımaz; bant kalanı, kaydırılmış bant
+    kopyalarının [%1, %99] aralığında kalır.
+  breaking_point: Tek bir yakın isabet eşiği (0,02); HL ana terimi yaklaşık; beş ε değeri.
+  cheapest_test: G1 indirgeme özdeşliği; G2 FFT = kaba kuvvet; G3 sapma formülü; P1 kaydırma sıfır dağılımı (çift kaydırmalar, parite korunur).
+  prior_art: Hardy–Littlewood 1923; Tohum 4 (2026).

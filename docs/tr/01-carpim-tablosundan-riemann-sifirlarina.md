@@ -397,6 +397,42 @@ olarak belgeli. Bu bölümün katkısı bir keşif değil, bir *yeniden türetme
 ve bunun açıkça söylenmesi, yazının geri kalanının güvenilirliği için
 gerekli.
 
+### Ek (11 Aralık 2026): reel adım ve reel indisler
+
+*Bu ek sonradan eklendi. Çıkış noktası yazarın daha önceki bir gözlemi: adım değeri d herhangi bir reel sayı olsa da (ör. 0,001) asal indislerdeki hücreler asal gibi davranıyor. Hesaplar tam kesirli aritmetikle yapıldı. Kendiniz denemek isterseniz Python'un `fractions.Fraction` sınıfı yeterli.*
+
+**Reel adım [K].** Yukarıdaki irrasyonel d sonucu (0 isabet), çarpımın ölçeklenmeden alınmasından geliyordu. Çarpımı adıma göre ölçekleyelim: x ⋆ y = xy/d. Her terim d·(r + n − 1) biçiminde yazılır, r = a/d. Ölçeklenmiş çarpımda d tamamen sadeleşir:
+
+$$\frac{d(r+u)\cdot d(r+v)}{d} = d\,(r+m) \iff m = r(r-1) + r(u+v) + uv$$
+
+m'nin her u, v için tamsayı olması **r'nin tamsayı olmasını** gerektirir. Yukarıdaki d | a(a−1) koşulu, bunun tamsayı birimlerle yazılmış halidir.
+
+| a, d | r = a/d | tabloda hiç çıkmayan indisler (ilk satır hariç) |
+|---|---|---|
+| 0,001, 0,001 | 1 | 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, … |
+| 0,002, 0,001 | 2 | 2, 4, 6, 10, 12, 16, … → indis + 1 = 3, 5, 7, 11, 13, 17 |
+| 0,0015, 0,001 | 3/2 | hiçbir çarpım diziye düşmüyor |
+
+Yani d ne olursa olsun (0,001, √2, π), yapı ℤ'nin, ya da r'den başlayan parçasının çarpım tablosudur. Asallık sayının değerinde değil, tablodaki **konumda**: başka iki elemanın çarpımı olarak yazılamamakta. Ama tablo d'den bağımsız olduğu için d'ye göre türev her yapısal büyüklükte sıfırdır. d bir ölçü birimi, ℤ'yi hareket ettiren bir yön değil.
+
+**Reel indisler [K].** İndisler de 1; 1,1; 1,2; … diye 0,1 adımla artsın. Dizinin gerçek adımı 0,1·d olur. İki birim seçilebilir:
+
+- *Birim d:* indisler gerçek sayılar gibi çarpılır (1,1 × 1,1 = 1,21). Çarpım ızgaraya ancak bazen düşer (ilk 59 indiste 1770 çarpımın 425'i). Tablo kapanmaz.
+- *Birim 0,1·d (asıl adım):* indisler 10, 11, 12, … tamsayılarına karşılık gelir ve tablo kapanır. Ama bu kez yapı **{10, 11, 12, …} çarpım yarı grubu** olur.
+
+İkinci durumda "konumsal asal", yani başka iki elemanın çarpımı olarak yazılamayan eleman, artık asal sayı değildir:
+
+- En küçük çarpım 10·10 = 100 olduğu için 10–99 arasındaki **bütün** sayılar indirgenemez.
+- 100'ün üstünde 102, 104, 105, … gibi bileşik sayılar da indirgenemez (102 = 6·17, ama 6 kümede yok).
+- **Çarpanlara ayırma tek değil:** 180 = 10·18 = 12·15, dördü de indirgenemez.
+
+Bu, Hilbert'in klasik 4n + 1 monoidi örneğinin (9·49 = 21·21) aynısı. Burada "asal" kavramı ikiye ayrılıyor:
+
+- **indirgenemez:** çarpım olarak yazılamaz. Bu konumsaldır ve her tabloda vardır.
+- **asal:** p | xy ise p | x ya da p | y. Bu çarpanlara ayırmanın tekliğini taşır.
+
+İkisi yalnızca r = 1'de, yani tablonun bütün ℤ olduğu durumda çakışır. Bunun bir nedeni var: ℤ'de "indirgenemez ⇒ asal" kanıtı Öklid algoritmasına, yani **toplamaya** dayanır. 10'dan başlayan yarı grupta toplama ile çıkarma kümeden dışarı taşar ve kanıt çöker. Konum yapısı indirgenemezliği verir; tekliği vermek için toplama da gerekir. Bu, merdivenin başka yerlerinde gördüğümüz ×–+ duvarının en elementer hali.
+
 Sıradaki bölümde ilk hipotezimiz çürüyor: tabloda beliren bir "2"
 katsayısının Goldbach varsayımını ima ettiğini sanmıştık.
 

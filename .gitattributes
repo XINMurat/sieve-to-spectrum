@@ -1,0 +1,15 @@
+# Metin dosyaları her checkout'ta LF: kayıtlı protokol/betik hash'leri (audit/*-results) LF baytlarından alındı.
+* text=auto eol=lf
+*.png binary
+*.docx binary
+
+# İstisna: bu dosyalar koşturulurken CRLF baytlarıyla hash'lendi; tam o baytlarla saklanır (dönüşüm yok).
+audit/ks05-protocol-2026-11-29.md -text
+audit/ks06-protocol-2026-11-29.md -text
+audit/ks07-protocol-2026-11-29.md -text
+audit/ks08-protocol-2026-11-29.md -text
+audit/ks14a-protocol-2026-12-11.md -text
+code/tohum5_ramp_mellin.py -text
+code/tohum6_frekans_buyume.py -text
+code/tohum7_pozitiflik_iptal.py -text
+code/tohum8_pencere_korlugu.py -text

@@ -51,7 +51,7 @@ code/      verification scripts (language-independent; comments in Turkish)
 | `09-seventh-rung-langlands.md` | The seventh rung: the unifying framework generating the families — motives and the Langlands program. The ladder's loop-closure with §8 (Weil). |
 | `10-understanding-and-solution.md` | Closing. An understanding tool's contribution to open problems (direct/indirect/methodological) and the ladder's own prior art (Korzybski, Bret Victor, the L-function hierarchy). |
 | `11-alpoge-proof-and-the-ladder.md` | A map of Alpöge's Lean proof claim onto the ladder: rung 7, false friends, a preregistered test for the gap sentence of 09. Not an assessment of correctness. |
-| `12-post-lean-kiyas-seeds.md` | Four new Kıyas seeds (KS-05–08) drawn from the Lean reading: ramp/Mellin, frequency vs growth, positivity and cancellation, blindness outside good windows. The seed record stays [S]. |
+| `12-post-lean-kiyas-seeds.md` | Four new Kıyas seeds (KS-05–08) drawn from the Lean reading: ramp/Mellin, frequency vs growth, positivity and cancellation, blindness outside good windows. The seed record stays [S]. Addenda: KS-09–11 and, after the abc announcement, KS-13. |
 | `13-experiment-seed5-ramp-mellin.md` | KS-05: the finite Λχ ramp sum and its Mellin transform agree to 1.6×10⁻⁴² in 10 cases; corrupted controls are caught; the series truncation error is reported separately. |
 | `14-experiment-seed6-frequency-growth.md` | KS-06: on synthetic signals an FFT peak recovers the frequency but not the growth exponent; a separate envelope measure does. 48/48 cases, 16/16 groups. |
 | `15-experiment-seed7-positivity-cancellation.md` | KS-07: signed weights can erase a contribution; positive weights alone do not prevent cancellation when residues are opposite. 14/14 exact symbolic checks. |
@@ -60,6 +60,10 @@ code/      verification scripts (language-independent; comments in Turkish)
 | `18-experiment-seed10-stepanov-ingredients.md` | KS-10: the four ingredients of Stepanov's method over 𝔽_p; Hasse bound on 173 curves. The method itself not run. |
 | `19-experiment-seed11-gain-cost.md` | KS-11: linear gain against quadratic cost gives the exponent ½; cost m³ gives −1/3. A cartoon model. |
 | `20-experiment-seed12-auxiliary-primes.md` | KS-12: the original's 43 prime pairs come down to Seed 3's four characters; the shortened proof's splitting claim held for 256 primes. |
+| `21-experiment-seed13-abc-quality.md` | KS-13: the sieve reads abc quality up to c ≤ 10⁴; controls passed, preregistered P1 refuted (86.4 % < 90 %). |
+| `22-experiment-seed14-two-faces-of-the-shadow.md` | KS-14a/b: the radical sum's spectrum peaks at γ/2 (control failed); Mason–Stothers over 𝔽_p[t] without exception. |
+| `23-experiment-seed15-table-derivative.md` | KS-15: the table derivative misses Mason's step over ℤ at c's powerful part (median κ = 0); the gap is the additivity defect a·Δ. |
+| `24-experiment-seed16-moire-bands.md` | KS-16: the r → 1 moiré bands are addition fibers; no information beyond r(s) (negative result). |
 
 **The ladder series (02, 08, 09):** The seven abstraction rungs of primality, by
 a single generating rule — "what generates this object?" — from d(n) to

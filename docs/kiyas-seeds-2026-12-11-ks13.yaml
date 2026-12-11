@@ -1,0 +1,32 @@
+batch:
+  schema_version: '1.6'
+  problem: Çarpım tablosunun en küçük asal bölen eleği rad(n)'yi topluca ucuza verir. abc sanısının toplama (a + b = c) ile
+    çarpma (rad) arasındaki gerilimi, merdivenin ilk basamağındaki "toplama lifi okunamıyor" tespitine bağlayan küçük, sınanabilir
+    bir ölçüme nasıl çeviririz?
+  date: '2026-12-11'
+  operators_used:
+  - O6
+  symmetry_check: Sonlu N'den abc, Goldbach ya da Alpöge duyurusu hakkında sonuç çıkmaz; tohum öğretici bir harita üretir.
+  refuted_patterns_source: docs/tr/01 §3 (2 Goldbach değil), §5 (mertebe), docs/tr/04 (toplama lifinde Euler çarpımı yok) okundu.
+  generation:
+    seed: fresh
+    host: Claude Opus 5.5
+  pair_pass:
+    pairs:
+    - a: KS-13
+      b: Tohum 4
+      relation: shared_illet
+      note: İkisi de toplama lifini çarpma yapısıyla okumaya çalışır; Tohum 4 spektrumla, KS-13 radikalle.
+    independent_bets: 1
+seeds:
+- id: KS-13
+  title: abc kalitesi çarpım tablosu lifinde
+  tier: S
+  operator: O6
+  idea: rad(n) elekten topluca; q = log c / log rad(abc)
+  claim: Yüksek kaliteli üçlülerde kalite toplama yapısından değil çarpma yapısından gelir; q > 1,2 olan üçlülerin en az %90'ında
+    a, b, c'den en az ikisi için rad(x)/x ≤ 1/10.
+  breaking_point: Sonlu N; rad(x)/x ≤ 1/10 eşiği keyfidir ve sonuç görülmeden kilitlendi; abc veya Goldbach sınanmaz.
+  cheapest_test: c ≤ 10^4 için bütün aralarında asal a < b, a + b = c; rad elekten ve ayrıca deneme bölmesiyle; bilinen üçlü
+    2 + 3^10·109 = 23^5 (q ≈ 1,6299) için c ≤ 10^7 tek denetim; bozuk kontroller ebob koşulunu kaldırmak ve rad yerine n kullanmak.
+  prior_art: Masser–Oesterlé 1985; ABC@Home yüksek kaliteli üçlü listeleri (belge dışı, taranmadı); Alpöge duyurusu 2026-12-07 (yalnız ifadeler).

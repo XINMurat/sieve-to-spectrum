@@ -49,7 +49,7 @@ code/      doğrulama betikleri (dil-bağımsız; yorumlar Türkçe)
 | `09-yedinci-basamak-langlands.md` | Yedinci basamak: aileleri üreten birleştirici çatı — motifler ve Langlands programı. Merdivenin §8 (Weil) ile döngüye kapanışı. |
 | `10-anlama-ve-cozum.md` | Kapanış. Anlama aracının açık problemlere katkısı (doğrudan/dolaylı/metodolojik) ve merdivenin kendi prior art'ı (Korzybski, Bret Victor, L-fonksiyonu hiyerarşisi). |
 | `11-alpoge-ispati-ve-merdiven.md` | Alpöge'nin Lean ispat iddiasının merdivenle haritası: 7. basamak, ad tuzakları, 09'daki uçurum cümlesi için ön kayıt sınaması. Doğruluk değerlendirmesi değildir. |
-| `12-lean-sonrasi-kiyas-tohumlari.md` | Lean okumasından çıkan dört yeni Kıyas tohumu (KS-05–08): ramp/Mellin, frekans ile büyüme, pozitiflik ve iptal, iyi pencerelerin dışındaki körlük. Tohum kaydı [S] olarak kalır. |
+| `12-lean-sonrasi-kiyas-tohumlari.md` | Lean okumasından çıkan dört yeni Kıyas tohumu (KS-05–08): ramp/Mellin, frekans ile büyüme, pozitiflik ve iptal, iyi pencerelerin dışındaki körlük. Tohum kaydı [S] olarak kalır. Ek bölümlerde KS-09–11 ve abc duyurusundan sonra KS-13. |
 | `13-deney-tohum5-ramp-mellin.md` | KS-05: sonlu Λχ ramp toplamı ile Mellin dönüşümü 10 birleşimde 1,6×10⁻⁴² farkla uyuşuyor; bozuk kontroller yakalanıyor; seri kesme hatası ayrı raporlanıyor. |
 | `14-deney-tohum6-frekans-buyume.md` | KS-06: sentetik sinyalde FFT tepesi frekansı buluyor, büyüme üssünü bulmuyor; ayrı bir zarf ölçümü buluyor. 48/48 örnek, 16/16 grup. |
 | `15-deney-tohum7-pozitiflik-iptal.md` | KS-07: işaretli ağırlıklar bir katkıyı silebilir; rezidüler zıtsa pozitif ağırlıklar da iptali önlemez. 14/14 tam sembolik kontrol. |
@@ -58,6 +58,10 @@ code/      doğrulama betikleri (dil-bağımsız; yorumlar Türkçe)
 | `18-deney-tohum10-stepanov-parcalari.md` | KS-10: Stepanov yönteminin dört parçası 𝔽_p'de; 173 eğride Hasse sınırı. Yöntemin kendisi koşulmadı. |
 | `19-deney-tohum11-kazanc-maliyet.md` | KS-11: doğrusal kazanç ve karesel maliyet ½ üssünü verir; maliyet m³ ise −1/3. Karikatür model. |
 | `20-deney-tohum12-yardimci-asallar.md` | KS-12: özgün sürümün 43 asal çifti Tohum 3'ün dört karakterine iner; kısa sürümün ayrışma iddiası 256 asalda tuttu. |
+| `21-deney-tohum13-abc-kalite.md` | KS-13: elek abc kalitesini c ≤ 10⁴ boyunca okuyor; kontroller geçti, önkayıtlı P1 çürüdü (%86,4 < %90). |
+| `22-deney-tohum14-golgenin-iki-yuzu.md` | KS-14a/b: radikal toplamının spektrumu γ/2'de tepeler (kontrol işlemedi); 𝔽_p[t]'de Mason–Stothers istisnasız. |
+| `23-deney-tohum15-tablo-turevi.md` | KS-15: tablo türevi Mason adımını ℤ'de c'nin kuvvetli kısmında kaçırıyor (medyan κ = 0); eksik a·Δ toplamsallık kusuru. |
+| `24-deney-tohum16-moire-bantlari.md` | KS-16: r → 1 moiré bantları toplama lifleri; r(s)'nin ötesinde bilgi yok (negatif sonuç). |
 
 **Merdiven serisi (02, 08, 09):** Asallığın yedi soyutlama basamağı, tek bir
 üretim kuralıyla — "bu nesneyi ne üretir?" — d(n)'den Langlands'a. Basamaklar:

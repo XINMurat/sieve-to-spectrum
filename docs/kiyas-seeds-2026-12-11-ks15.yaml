@@ -1,0 +1,29 @@
+batch:
+  schema_version: '1.6'
+  problem: Çarpım tablosunun Leibniz türevi (aritmetik türev) Mason–Stothers ispatının Wronskian adımını ℤ'de ne kadar taklit eder; engel
+    tam olarak toplamsallık kusuru mu?
+  date: '2026-12-11'
+  operators_used:
+  - O6
+  symmetry_check: Tek bir türev (c_p = 1/p); c ≤ 10^4; ℤ'deki abc sınanmaz.
+  refuted_patterns_source: docs/tr/21 (KS-13), docs/tr/22 (KS-14a/b) okundu.
+  generation:
+    seed: fresh
+    host: Claude Opus 5.5
+  pair_pass:
+    pairs:
+    - a: KS-15
+      b: KS-14b
+      relation: shared_illet
+      note: Aynı Wronskian adımı; KS-14b eğri tarafında sonucu, KS-15 ℤ tarafında adımın kendisini ölçer.
+    independent_bets: 1
+seeds:
+- id: KS-15
+  title: Tablo türevi ve toplamsallık kusuru
+  tier: S
+  operator: O6
+  claim: ℤ'de Δ = c′ − a′ − b′ neredeyse hiç sıfır değil; W_ab, P(c)'nin çoğunu yakalamıyor (medyan κ < 0,5); yüksek kaliteli üçlülerde
+    göreli kusur daha küçük.
+  breaking_point: Tek türev; T3 yön tahmini spekülatif; κ log oranı küçük P(c)'lerde kaba.
+  cheapest_test: G1–G3 cebir kapıları; G4 𝔽₂[t] pozitif kontrolü (κ_F = 1); T1–T3.
+  prior_art: Aritmetik türev (Barbeau 1961; Ufnarovski–Åhlander 2003); Mason 1984; Buium p-türevleri (belge dışı, taranmadı).
