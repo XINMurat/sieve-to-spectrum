@@ -1,6 +1,6 @@
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11. Skeleton with Sections 1–6 written. Target: American Mathematical Monthly / arXiv math.HO.*
+*Draft, 2026-12-11. All seven sections written; references checked against web sources on 2026-12-12. Target: American Mathematical Monthly / arXiv math.HO.*
 
 **Author:** [name, affiliation]
 
@@ -63,7 +63,7 @@ The mismatch is also where the zeros of the zeta function come from. A function 
 
 **How many values does the table hold?** The N × N table has N² cells, but far fewer distinct values. Erdős asked how many, and showed that the proportion of distinct values tends to 0 [Erdős 1955, 1960]. The exact order was found by Ford [Ford 2008]:
 
-$$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{c}(\log\log N)^{3/2}}, \qquad c = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0.086.$$
+$$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{\delta}(\log\log N)^{3/2}}, \qquad \delta = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0.086.$$
 
 So almost every value in the table is repeated: the multiplicative fibers are not only irregular but heavily concentrated. Behind Ford's exponent is the Erdős–Kac picture of how many prime factors a typical integer has; we will meet the same theme in Section 3.
 
@@ -172,7 +172,7 @@ The factor G(s) converges for Re s > 3/2, and at s = 2 its Euler factors are 1 �
 
 $$\sum_{n \le x} \operatorname{rad}(n) \sim \frac{C}{2}\,x^2, \qquad C = \prod_p \Big(1 - \frac{1}{p(p+1)}\Big) \approx 0.704442.$$
 
-Numerically the relative error at x = 10⁷ is 5·10⁻⁶. We found this derivation, with the same constant, in an online note but not in a peer-reviewed source; it follows by the standard method (see e.g. [Tenenbaum 2015, Ch. II.1]).
+Numerically the relative error at x = 10⁷ is 5·10⁻⁶. We found this derivation, with the same constant, in an online note but not in a peer-reviewed source; it follows by the standard method (see e.g. [Tenenbaum 2015]).
 
 **The zeros come back, at half height.** The next factor in G is 1/ζ(2s − 2): writing G(s) = H(s)/ζ(2s − 2), with H(s) converging further to the left, G has poles where 2s − 2 = ρ, that is at s = 1 + ρ/2. Under the Riemann hypothesis these are s = 5/4 + iγ/2, and the same argument as the explicit formula of Section 3 predicts that the error term
 
@@ -218,7 +218,7 @@ $$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \varepsilon(i + j - 1) + \varepsil
 
 which at first order depends only on i + j. So the near-integer table, viewed through how far its products miss the grid, is the addition table: the cells where products almost land on the grid form bands along the anti-diagonals, spaced 1/ε apart (Figure 4c). It is tempting to hope that this new view of the additive fiber shows something about prime pairs that the comet does not. It does not. Because band membership depends only on s, the number of prime pairs on a band is the sum of r(s) over the band's values of s, and in a preregistered test with five values of ε the bands carried nothing beyond what the Hardy–Littlewood formula already predicts for those s (experiment KS-16 in the repository). The one apparent excess, 9 % at ε = 0.01, came from the bands landing on s ≈ 100k, where the singular series is large because 100 = 2²·5².
 
-**Why the two fibers do not mix.** Section 1 ended with the observation that logarithms straighten the multiplicative fibers but bend the additive ones, and that no change of coordinates makes a set of points evenly spaced for both. A theorem of Erdős and Szemerédi makes this quantitative: for a finite set A of integers, at least one of A + A and A · A has size at least |A|^{1+δ} for some fixed δ > 0 [Erdős–Szemerédi 1983]. A set cannot be closed-looking under both operations at once. Goldbach asks for a fact about the additive fiber of a set, the primes, that is defined multiplicatively. The analytic machinery of Section 3 lives on the multiplicative side; sieve methods, which work on the additive side, run into a known barrier, the parity problem, that stops them from separating numbers with one prime factor from numbers with two. Chen's theorem [Chen 1973], that every large even number is p + q with q a prime or a product of two primes, is the closest the sieve comes.
+**Why the two fibers do not mix.** Section 1 ended with the observation that logarithms straighten the multiplicative fibers but bend the additive ones, and that no change of coordinates makes a set of points evenly spaced for both. A theorem of Erdős and Szemerédi makes this quantitative: for a finite set A of positive integers, at least one of A + A and A · A has size at least |A|^{1+δ} for some fixed δ > 0 [Erdős–Szemerédi 1983]. A set cannot be closed-looking under both operations at once. Goldbach asks for a fact about the additive fiber of a set, the primes, that is defined multiplicatively. The analytic machinery of Section 3 lives on the multiplicative side; sieve methods, which work on the additive side, run into a known barrier, the parity problem, that stops them from separating numbers with one prime factor from numbers with two. Chen's theorem [Chen 1973], that every large even number is p + q with q a prime or a product of two primes, is the closest the sieve comes.
 
 **Reproducing Section 5.** The spectrum comparison is in `code/tohum4_goldbach_spektrum.py` (article 04 in the repository); the moiré bands, with their preregistered protocol and control, in `code/tohum16_moire_bantlari.py` and `audit/ks16-*`.
 
@@ -264,38 +264,77 @@ and the powerful part of c divides the second Wronskian but in general not the f
 
 ---
 
-## 7. To be written
+## 7. Why: the missing dimension
+
+The two proofs that have appeared in this paper, Mason–Stothers in Section 6 and, behind Section 3, the Riemann hypothesis for curves over finite fields, both live over function fields. Neither has an analogue over ℤ. This last section explains, in the language of the table, what the function-field proofs have that the integers lack. Nothing here is new, and much of it is a program rather than a theorem.
+
+**Weil's proof uses the table.** For a curve C over a finite field, the analogue of the Riemann hypothesis was proved by Weil [Weil 1948]. The proof takes place on the surface C × C, the product of the curve with itself: a multiplication table whose rows and columns are the points of C. On it lie two curves, the diagonal and the graph of the Frobenius map, and the bound on the zeros comes from a positivity property of their intersection numbers (in modern form, the Hodge index theorem on the surface). The two ingredients are a product and its diagonal, the same two objects as in Section 1, where the squares sat on the diagonal of the table. The cancellation that Section 3 could not obtain from measurement comes, over function fields, from the geometry of this surface.
+
+**Over ℤ the product collapses.** The analogue of the curve C for the integers is Spec ℤ, and its product with itself, taken over the base ring ℤ as products of schemes must be, is again Spec ℤ:
+
+$$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operatorname{Spec}\mathbb{Z} = \operatorname{Spec}(\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}) = \operatorname{Spec}\mathbb{Z}.$$
+
+The product does not add a dimension. There is no surface, no diagonal inside it and no intersection theory to do. The same lack appeared in Section 6 in another form. Mason–Stothers needs a derivative d/dt, which exists because a function field has a base field k below it, and derivations over k are additive. The integers have nothing below them: ℤ is the initial ring, and a derivation "over the base" would have to be a derivation of ℤ over ℤ, which is zero. That is why every Leibniz map the table offers fails to be additive. The missing surface and the missing derivative are the same missing base.
+
+**The field with one element.** The idea that ℤ should nevertheless be a curve over some deeper base, a "field with one element" 𝔽₁, goes back to Tits [Tits 1957] and was developed into a program by Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes and Consani [Connes–Consani 2016] and others. Two features of these theories match the picture of this paper. First, many of them start from the multiplicative monoid alone: Deitmar's schemes over 𝔽₁ are built from monoids, and the "arithmetic site" of Connes and Consani is built on the multiplicative semigroup ℕ^× with a tropical structure. In our terms, they keep the multiplicative fibers and set the additive ones aside, and then must find a way to bring addition back. Lorscheid's blueprints do this by recording, next to the monoid, which additive relations hold. Second, the operation that turned "count with multiplicity" into "count once" in Section 3 has an idempotent version in which 1 + 1 = 1; the Boolean semiring {0, 1} and the tropical semirings of these theories live in that world, "characteristic one". There nothing cancels, because there is no subtraction, and the statement of the Riemann hypothesis, a statement about cancellation, cannot be written directly. The structures exist and carry the data; the theorem has not followed.
+
+**The absolute shtuka.** Over function fields there is a further tool. Drinfeld's shtukas [Drinfeld 1974, 1987] are objects on products like C × C in which the Frobenius acts on one factor only. They are the engine of the Langlands correspondence for function fields [L. Lafforgue 2002; V. Lafforgue 2018]. An "absolute" version for ℤ, a shtuka over Spec ℤ ×_{𝔽₁} Spec ℤ, would need the product that collapses above to have a second dimension when taken over 𝔽₁. This is a hope rather than a construction, and we do not try to survey the proposals. It is, however, the precise form of the question that started the work behind this paper: whether the integers are the "shadow" of a richer two-dimensional object, in which the two fibers of the multiplication table would be two coordinates instead of two incompatible structures on one line.
+
+**The map, in one picture.** Collecting the sections:
+
+| Question asked of the table | Classical answer | Section |
+|---|---|---|
+| Where are the gaps of the multiplicative fibers? | The primes; Sundaram; irreducible vs prime | 1, 2 |
+| How big are the fibers on average? | Dirichlet's hyperbola; Erdős–Ford | 1 |
+| How do we read the gaps out of fiber counts? | Möbius inversion; Euler product; explicit formula; zeros of ζ | 3 |
+| Which gaps is a number built from, on average? | Σ rad(n) ~ Cx²/2; zeros at γ/2 | 4 |
+| How do the gaps meet the additive fibers? | Goldbach; Hardy–Littlewood; no zeros | 5 |
+| How do both fibers constrain one triple? | abc; Mason–Stothers over function fields; Pasten | 6 |
+| Why do the proofs exist only over function fields? | C × C and the derivative; Spec ℤ has no second dimension; 𝔽₁ | 7 |
+
+Every row is classical. What the table adds is that all of them are questions about the same object, and that the hard ones are hard for the same reason: the integers carry two structures, and no single coordinate makes both of them simple.
+
 
 ## A note on method (draft)
 
 The computations behind this article were preregistered: predictions, thresholds and refutation conditions were written before each run, and refuted hypotheses were kept. The protocols, code and results are in the accompanying repository, bound by hashes. The derivations, code and audit were carried out with the assistance of an AI model (Claude, Anthropic); the questions, the direction and the responsibility for every statement are the author's.
 
-## References (to be completed)
+## References
 
 - V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
+- E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
+- J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
+- A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
+- P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
+- V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
+- V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
+- P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), no. 13, 41–49.
+- P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.
+- K. Ford, The distribution of integers with a divisor in a given interval, *Ann. of Math.* (2) 168 (2008), 367–433.
+- A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Pure and Applied Mathematics 278, Chapman & Hall/CRC, 2006.
 - J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
-- X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height (2004), preprint.
-- R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
-- R. C. Mason, *Diophantine Equations over Function Fields*, LMS Lecture Note Series 96, Cambridge University Press, 1984.
-- D. W. Masser, Open problems, in *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
-- G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
+- O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
+- X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height, preprint, 2004, http://numbers.computation.free.fr/Constants/Miscellaneous/zetazeros1e13-1e24.pdf
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
+- G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
+- Laurent Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, *Invent. Math.* 147 (2002), 1–241.
+- Vincent Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale, *J. Amer. Math. Soc.* 31 (2018), 719–891.
+- R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
+- O. Lorscheid, The geometry of blueprints. Part I: Algebraic background and scheme theory, *Adv. Math.* 229 (2012), 1804–1846.
 - H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
-- T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
+- Yu. I. Manin, Lectures on zeta functions and motives (according to Deninger and Kurokawa), *Astérisque* 228 (1995), 121–163.
+- R. C. Mason, *Diophantine Equations over Function Fields*, LMS Lecture Note Series 96, Cambridge University Press, 1984.
+- D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
-- H. Pasten, [title to be checked], *Canad. Math. Bull.* 65 (2022), 906–923; arXiv:2106.16165.
+- T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
+- H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin* (1859), 671–680.
 - N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
 - W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370.
-- G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., AMS, 2015.
+- G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
+- J. Tits, Sur les analogues algébriques des groupes semi-simples complexes, in *Colloque d'algèbre supérieure*, Bruxelles 1956, Centre Belge de Recherches Mathématiques, Louvain, 1957.
 - V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
-- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256.
-- J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
-- P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69–83.
-- P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
-- P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), 41–49.
-- E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
-- O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
-- A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Chapman & Hall/CRC, 2006.
-- K. Ford, The distribution of integers with a divisor in a given interval, *Annals of Math.* 168 (2008), 367–433.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
+- A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.

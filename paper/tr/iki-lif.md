@@ -1,6 +1,6 @@
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). İskelet ve 1–6. bölümler yazıldı.*
+*Türkçe okuma sürümü, 2026-12-11. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Yedi bölümün hepsi yazıldı; kaynakça doğrulandı.*
 
 ## Özet (taslak)
 
@@ -67,7 +67,7 @@ Zeta fonksiyonunun sıfırları da bu uyumsuzluktan gelir. log n konumlarının 
 
 **Tabloda kaç farklı değer var?** N × N tablonun N² hücresi var, ama farklı değerlerin sayısı çok daha az. Erdős bunun kaç olduğunu sordu ve farklı değerlerin oranının 0'a gittiğini gösterdi [Erdős 1955, 1960]. Kesin mertebeyi Ford buldu [Ford 2008]:
 
-$$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{c}(\log\log N)^{3/2}}, \qquad c = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0{,}086.$$
+$$|\{ij : 1 \le i, j \le N\}| \asymp \frac{N^2}{(\log N)^{\delta}(\log\log N)^{3/2}}, \qquad \delta = 1 - \frac{1 + \log\log 2}{\log 2} \approx 0{,}086.$$
 
 Yani tablodaki değerlerin neredeyse hepsi tekrar ediyor: çarpma lifleri yalnızca düzensiz değil, aynı zamanda yoğun biçimde kümelenmiş. Ford'un üssünün arkasında, tipik bir tamsayının kaç asal çarpanı olduğuna dair Erdős–Kac resmi var; aynı temayla 3. bölümde karşılaşacağız.
 
@@ -176,7 +176,7 @@ G(s) çarpanı Re s > 3/2 için yakınsar, ve s = 2'de Euler çarpanları 1 − 
 
 $$\sum_{n \le x} \operatorname{rad}(n) \sim \frac{C}{2}\,x^2, \qquad C = \prod_p \Big(1 - \frac{1}{p(p+1)}\Big) \approx 0{,}704442.$$
 
-Sayısal olarak x = 10⁷'de göreli hata 5·10⁻⁶. Bu türetmeyi aynı sabitle bir çevrimiçi notta bulduk, hakemli bir kaynakta bulamadık; standart yöntemle elde ediliyor [örneğin Tenenbaum 2015, Bölüm II.1].
+Sayısal olarak x = 10⁷'de göreli hata 5·10⁻⁶. Bu türetmeyi aynı sabitle bir çevrimiçi notta bulduk, hakemli bir kaynakta bulamadık; standart yöntemle elde ediliyor [örneğin Tenenbaum 2015].
 
 **Sıfırlar yarı yükseklikte geri geliyor.** G'deki bir sonraki çarpan 1/ζ(2s − 2). G(s) = H(s)/ζ(2s − 2) yazınca, H(s) daha sola kadar yakınsadığı için, G'nin kutupları 2s − 2 = ρ olan yerlerde, yani s = 1 + ρ/2'de. Riemann hipotezi altında bunlar s = 5/4 + iγ/2, ve 3. bölümdeki açık formülle aynı akıl yürütme, şu hata teriminin
 
@@ -222,7 +222,7 @@ $$(r + i - 1)(r + j - 1) - (r + m - 1) \equiv \varepsilon(i + j - 1) + \varepsil
 
 ve bu, birinci mertebede yalnızca i + j'ye bağlı. Yani tamsayıya yakın tablo, çarpımlarının ızgarayı ne kadar ıskaladığı üzerinden bakıldığında, toplama tablosu: çarpımların ızgaraya neredeyse düştüğü hücreler ters köşegenler boyunca, 1/ε aralıklı bantlar oluşturuyor (Şekil 4c). Toplama lifine bu yeni bakışın, asal çiftleri hakkında kuyruklu yıldızın göstermediği bir şey göstermesini ummak cazip. Göstermiyor. Bant üyeliği yalnızca s'ye bağlı olduğu için, bir bant üzerindeki asal çiftlerin sayısı, bandın s değerleri üzerinden r(s)'lerin toplamı; ve beş ε değeriyle yapılan önkayıtlı bir sınamada bantlar, Hardy–Littlewood formülünün o s'ler için zaten öngördüğünün ötesinde hiçbir şey taşımadı (depodaki KS-16 deneyi). Görünen tek fazlalık, ε = 0,01'de %9, bantların s ≈ 100k üzerine düşmesinden geliyordu; orada tekil seri büyük, çünkü 100 = 2²·5².
 
-**İki lif neden karışmıyor.** 1\. bölüm, logaritmanın çarpma liflerini düzleştirip toplama liflerini büktüğü, ve hiçbir koordinat değişikliğinin bir nokta kümesini iki işlem için birden eşit aralıklı yapamadığı gözlemiyle bitmişti. Erdős ve Szemerédi'nin bir teoremi bunu nicel hale getiriyor: sonlu bir A tamsayı kümesi için, sabit bir δ > 0 ile, A + A ve A · A'dan en az biri |A|^{1+δ} büyüklüğünde [Erdős–Szemerédi 1983]. Bir küme iki işlem altında birden kapalıymış gibi görünemez. Goldbach, çarpma yoluyla tanımlanmış bir kümenin, asalların, toplama lifi hakkında bir şey soruyor. 3. bölümün analitik makinesi çarpma tarafında yaşıyor; toplama tarafında çalışan elek yöntemleri ise bilinen bir engele, parite problemine çarpıyor: tek asal çarpanlı sayıları iki asal çarpanlı sayılardan ayıramıyorlar. Her büyük çift sayının, q bir asal ya da iki asalın çarpımı olmak üzere p + q biçiminde yazılabildiğini söyleyen Chen teoremi [Chen 1973], eleğin ulaşabildiği en yakın nokta.
+**İki lif neden karışmıyor.** 1\. bölüm, logaritmanın çarpma liflerini düzleştirip toplama liflerini büktüğü, ve hiçbir koordinat değişikliğinin bir nokta kümesini iki işlem için birden eşit aralıklı yapamadığı gözlemiyle bitmişti. Erdős ve Szemerédi'nin bir teoremi bunu nicel hale getiriyor: sonlu bir A pozitif tamsayı kümesi için, sabit bir δ > 0 ile, A + A ve A · A'dan en az biri |A|^{1+δ} büyüklüğünde [Erdős–Szemerédi 1983]. Bir küme iki işlem altında birden kapalıymış gibi görünemez. Goldbach, çarpma yoluyla tanımlanmış bir kümenin, asalların, toplama lifi hakkında bir şey soruyor. 3. bölümün analitik makinesi çarpma tarafında yaşıyor; toplama tarafında çalışan elek yöntemleri ise bilinen bir engele, parite problemine çarpıyor: tek asal çarpanlı sayıları iki asal çarpanlı sayılardan ayıramıyorlar. Her büyük çift sayının, q bir asal ya da iki asalın çarpımı olmak üzere p + q biçiminde yazılabildiğini söyleyen Chen teoremi [Chen 1973], eleğin ulaşabildiği en yakın nokta.
 
 **5. bölümü yeniden üretmek.** Spektrum karşılaştırması `code/tohum4_goldbach_spektrum.py` dosyasında (depodaki 04. yazı); moiré bantları, önkayıtlı protokolü ve kontrolüyle, `code/tohum16_moire_bantlari.py` ve `audit/ks16-*` altında.
 
@@ -268,7 +268,36 @@ ve c'nin kuvvetli kısmı ikinci Wronskian'ı bölüyor, ama genelde birinciyi b
 
 ---
 
-## 7. Yazılacak
+## 7. Neden: eksik boyut
+
+Bu yazıda görünen iki ispat, 6. bölümdeki Mason–Stothers ve 3. bölümün arkasındaki, sonlu cisimler üzerindeki eğriler için Riemann hipotezi, ikisi de fonksiyon cisimlerinde yaşıyor. Hiçbirinin ℤ'de bir karşılığı yok. Bu son bölüm, tablonun diliyle, fonksiyon cismi ispatlarının sahip olup tamsayıların sahip olmadığı şeyi açıklıyor. Burada yeni bir şey yok, ve bir kısmı bir teorem değil bir program.
+
+**Weil'in ispatı tabloyu kullanıyor.** Sonlu bir cisim üzerindeki bir C eğrisi için Riemann hipotezinin karşılığını Weil kanıtladı [Weil 1948]. İspat, eğrinin kendisiyle çarpımı olan C × C yüzeyinde geçiyor: satırları ve sütunları C'nin noktaları olan bir çarpım tablosu. Üzerinde iki eğri var, köşegen ve Frobenius dönüşümünün grafiği, ve sıfırlar üzerindeki sınır, bunların kesişim sayılarının bir pozitiflik özelliğinden geliyor (modern biçimiyle, yüzey üzerindeki Hodge indeks teoremi). İki bileşen bir çarpım ve onun köşegeni; 1. bölümdeki, karelerin tablonun köşegeninde durduğu aynı iki nesne. 3. bölümün ölçümle elde edemediği iptal, fonksiyon cisimlerinde bu yüzeyin geometrisinden geliyor.
+
+**ℤ'de çarpım çöküyor.** Tamsayılar için C eğrisinin karşılığı Spec ℤ, ve onun kendisiyle çarpımı, şemaların çarpımının alınması gerektiği gibi ℤ taban halkası üzerinden alınınca, yine Spec ℤ:
+
+$$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operatorname{Spec}\mathbb{Z} = \operatorname{Spec}(\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}) = \operatorname{Spec}\mathbb{Z}.$$
+
+Çarpım bir boyut eklemiyor. Ortada ne bir yüzey var, ne içinde bir köşegen, ne de yapılacak bir kesişim kuramı. Aynı eksiklik 6. bölümde başka bir biçimde görünmüştü. Mason–Stothers bir d/dt türevine ihtiyaç duyuyor; bu türev var, çünkü bir fonksiyon cisminin altında bir k taban cismi var, ve k üzerindeki türevler toplamsal. Tamsayıların altında hiçbir şey yok: ℤ başlangıç halkası, ve "taban üzerinden" bir türev, ℤ'nin ℤ üzerinden bir türevi olmak zorunda, ki o da sıfır. Tablonun sunduğu her Leibniz dönüşümünün toplamsal olamamasının nedeni bu. Eksik yüzey ile eksik türev, aynı eksik tabanın iki yüzü.
+
+**Tek elemanlı cisim.** ℤ'nin yine de daha derin bir taban, bir "tek elemanlı cisim" 𝔽₁ üzerinde bir eğri olması gerektiği fikri Tits'e uzanıyor [Tits 1957], ve Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes ve Consani [Connes–Consani 2016] ve başkaları tarafından bir programa dönüştürüldü. Bu kuramların iki özelliği bu yazının resmiyle örtüşüyor. Birincisi, birçoğu yalnızca çarpma monoidinden başlıyor: Deitmar'ın 𝔽₁ üzerindeki şemaları monoidlerden kuruluyor, Connes ve Consani'nin "aritmetik site"si de tropik bir yapıyla ℕ^× çarpma yarıgrubu üzerine kuruluyor. Bizim dilimizle, çarpma liflerini tutup toplama liflerini bir kenara koyuyorlar, ve sonra toplamayı geri getirmenin bir yolunu bulmak zorunda kalıyorlar. Lorscheid'in blueprint'leri bunu, monoidin yanına hangi toplama ilişkilerinin geçerli olduğunu kaydederek yapıyor. İkincisi, 3. bölümde "tekrarıyla say"ı "bir kez say"a çeviren işlemin 1 + 1 = 1 olan, idempotent bir versiyonu var; Boole yarıhalkası {0, 1} ve bu kuramların tropik yarıhalkaları o dünyada, "karakteristik bir"de yaşıyor. Orada hiçbir şey birbirini götürmüyor, çünkü çıkarma yok, ve bir iptal ifadesi olan Riemann hipotezi doğrudan yazılamıyor. Yapılar var ve veriyi taşıyorlar; teorem gelmedi.
+
+**Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi?
+
+**Harita, tek bir resimde.** Bölümleri bir araya toplarsak:
+
+| Tabloya sorulan soru | Klasik cevap | Bölüm |
+|---|---|---|
+| Çarpma liflerinin boşlukları nerede? | Asallar; Sundaram; indirgenemez ile asal | 1, 2 |
+| Lifler ortalamada ne kadar büyük? | Dirichlet'nin hiperbolü; Erdős–Ford | 1 |
+| Boşlukları lif sayımlarından nasıl okuruz? | Möbius tersi; Euler çarpımı; açık formül; ζ'nin sıfırları | 3 |
+| Bir sayı, ortalamada, hangi boşluklardan yapılıyor? | Σ rad(n) ~ Cx²/2; γ/2'de sıfırlar | 4 |
+| Boşluklar toplama lifleriyle nasıl kesişiyor? | Goldbach; Hardy–Littlewood; sıfır yok | 5 |
+| İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
+| İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
+
+Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden basit yapmıyor.
+
 
 ## Yöntem üzerine bir not (taslak)
 
@@ -276,4 +305,4 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 
 ## Kaynaklar (tamamlanacak)
 
-İngilizce metindeki kaynak listesiyle aynı.
+İngilizce metindeki kaynak listesiyle aynı (alfabetik, 2026-12-12'de web kaynaklarıyla doğrulandı).
