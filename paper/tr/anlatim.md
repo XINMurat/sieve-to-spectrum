@@ -128,9 +128,9 @@ Ayrıntı: makale §7.
 
 <span class="badge thm">teorem</span> <span class="badge heur">sezgi</span> <span class="badge calc">hesap</span>
 
-1'e yakın sayılarda çarpma toplamaya dönüşür: (1 + ηx)(1 + ηy) = 1 + η(x + y) + η²xy. Logaritmanın yerel hali; tablonun satırlarını 1 + η'dan başlatınca ters köşegen bantlar çıkıyor (Şekil 4c) <span class="badge thm">teorem</span>.
+1'e yakın sayılarda çarpma toplamaya dönüşür: (1 + ηx)(1 + ηy) = 1 + η(x + y) + η²xy. Logaritmanın yerel hali; tablonun satırlarını 1 + η'dan başlatınca ters köşegen bantlar çıkıyor (Şekil 4c). Özdeşlik temel; bantların Hardy–Littlewood'un ötesinde bilgi taşımadığı bir kontrol (KS-16) <span class="badge calc">hesap</span>.
 
-Merdivenin üst basamaklarında: ζ'nin sıfırlarının çift korelasyonu rastgele matrislerinkine benziyor. Form faktörünün rampasını asallar tek tek veriyor (Montgomery) <span class="badge thm">teorem</span>; platosunu Hardy–Littlewood asal çiftleri veriyor (Bogomolny–Keating) <span class="badge heur">sezgi</span>. 22 491 sıfırla gösterildi (Şekil 6) <span class="badge calc">hesap</span>.
+Merdivenin üst basamaklarında: ζ'nin sıfırlarının çift korelasyonu rastgele matrislerinkine benziyor. Form faktörünün rampasını asallar tek tek veriyor (Montgomery, Riemann hipotezi altında) <span class="badge thm">RH altında teorem</span>; platosunu Hardy–Littlewood asal çiftleri veriyor (Bogomolny–Keating) <span class="badge heur">sezgi</span>. 22 491 sıfırla gösterildi (Şekil 6) <span class="badge calc">hesap</span>.
 
 ![Şekil 6 (makaleden)](../fig/figure6-tr.png)
 
@@ -165,7 +165,7 @@ Ayrıntı: makale §5 ve §8.
 
 ## Bu sayfanın söyleyemedikleri
 
-- Burada hiçbir şey kanıtlanmıyor; makalede de yeni teorem yok. Rozetler, her cümlenin hangi türden bilgi olduğunu söylüyor.
+- Burada yeni bir şey kanıtlanmıyor; makalede de yeni teorem yok. Rozetler, her cümlenin hangi türden bilgi olduğunu söylüyor.
 - <span class="badge calc">hesap</span> rozetli her şey sonlu bir aralıkta görülen bir şey. Depodaki önkayıtlar, neyin ne zaman öngörüldüğünü gösteriyor.
 - Lean sayfasının okuyucu sınaması (adları görmeyen okuyucular fikirleri geri kurabiliyor mu) bu sayfa için henüz yapılmadı.
 - Adım 2'deki araç, ζ'nin sıfırları hakkında yakın zamanda duyurulan bir Lean argümanında da kullanılıyor ([ayrı okuyucu sayfası](https://xinmurat.github.io/lean-ispat-anlatimi.html)); bu sayfa ve makale o argümanın doğruluğu hakkında bir şey söylemiyor.
