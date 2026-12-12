@@ -38,7 +38,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–12: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen | KS-27–36 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–13: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol | KS-27–36 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -391,6 +391,12 @@ Oranı da logaritmik ölçeğe koymak, h = log(y/x), bu bölümün en yalın bi�
 ![Şekil 12](../fig/explainer-log-log-tr.png)
 
 *Şekil 12.* İki eksen de logaritmik; 2 ve 3'ten yapılmış oranlar için (|u|, |v| ≤ 12). Gri: u·log 2 + v·log 3 ızgarası. Mavi: log(z/x) = log(1 + e^h) eğrisi, yani x + y = z. Kırmızı: dört tam isabet 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9, tam kesirlerle denetlendi. Turuncu: bu pencerede 0,004'ten yakın 8 ıska. `paper/fig/sekil_anlatim_log_log.py` ile üretildi.
+
+Eğriyi daha uzağa izlemek (Şekil 13) abc sanısının bu koordinattaki yerini gösteriyor. h büyüdükçe eğri log(z/x) = h köşegenine log(1 + e^−h) ≈ e^−h uzaklıkla yaklaşıyor; yani uzaktaki bir isabet y ile z'nin çok yakın olması demek: 8 ile 9, 2400 ile 2401, 4374 ile 4375. Bunlar en yüksek kaliteli üçlüler. 2, 3, 5 ve 7 asallarıyla z = 10¹⁰'a kadar 63 isabet var; en uzağı h = 8,38'de (1 + 4374 = 4375, kalite 1,568), ve bu aralıkta ondan ötesi yok. Uzakta eğri köşegene üstel hızla yaklaşıyor, birkaç asaldan yapılmış oranlar ise 1'e daha yavaş yaklaşıyor; ikinci ifadeyi Baker kuramı kesinleştiriyor. Boş kalan uzak kol, bu yarışın sonlu bir aralıkta görünüşü. Uzaklık yüksek kalite için gerekli ama yeterli değil: 3 + 125 = 128, radikali küçük olduğu için h = 3,73'te 1,43'e ulaşıyor.
+
+![Şekil 13](../fig/explainer-far-branch-tr.png)
+
+*Şekil 13.* {2, 3, 5, 7} için uzak kol, z ≤ 10¹⁰: 63 tam isabetin hepsi, abc kalitesine göre renkli. Sol: köşegenle birlikte log(z/x), h'ye karşı. Sağ: köşegene uzaklık log ölçekte; log(1 + e^−h) eğrisi burada neredeyse düz. `paper/fig/sekil_anlatim_uzak_kol.py` ile üretildi; KS-36'nın sayım fonksiyonunu kullanıyor.
 
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 

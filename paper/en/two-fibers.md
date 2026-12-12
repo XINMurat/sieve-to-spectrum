@@ -28,7 +28,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
-| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–12: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic | KS-27–36 |
+| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–13: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch | KS-27–36 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -381,6 +381,12 @@ Putting the ratio on a logarithmic scale as well, h = log(y/x), gives the plaine
 ![Figure 12](../fig/explainer-log-log-en.png)
 
 *Figure 12.* Both axes logarithmic, for ratios built from 2 and 3 (|u|, |v| ≤ 12). Grey: the grid u·log 2 + v·log 3. Blue: the curve log(z/x) = log(1 + e^h), that is x + y = z. Red: the four exact hits 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 and 1 + 8 = 9, checked with exact fractions. Orange: the 8 near misses closer than 0.004 in this window. Produced by `paper/fig/sekil_anlatim_log_log.py`.
+
+Following the curve further out (Figure 13) shows where the abc conjecture sits in this chart. For large h the curve approaches the diagonal log(z/x) = h, at distance log(1 + e^−h) ≈ e^−h, so a hit far out means that y and z are very close: 8 and 9, 2400 and 2401, 4374 and 4375. These are the triples of highest quality. With the primes 2, 3, 5 and 7 there are 63 hits up to z = 10¹⁰, the farthest at h = 8.38 (1 + 4374 = 4375, quality 1.568), and none beyond it in that range. Far out, the curve approaches the diagonal exponentially, while ratios built from a few primes approach 1 more slowly; Baker's theory makes the second statement precise. The empty far branch is that race, seen on a finite range. Distance is necessary for high quality but not sufficient: 3 + 125 = 128 reaches 1.43 at h = 3.73, because its radical is small.
+
+![Figure 13](../fig/explainer-far-branch-en.png)
+
+*Figure 13.* The far branch for {2, 3, 5, 7}, z ≤ 10¹⁰: all 63 exact hits, coloured by abc quality. Left: log(z/x) against h, with the diagonal. Right: the distance from the diagonal on a log scale, where the curve log(1 + e^−h) is nearly straight. Produced by `paper/fig/sekil_anlatim_uzak_kol.py`, which reuses the counting function of KS-36.
 
 **The map, completed.** Sections 8 and 9 add the last two rows to the map of Section 7. In the last chart the reason the hard problems are hard has become a picture: multiplication is a grid, addition is one curve, and the two meet only finitely often. That is the whole map; the open problems are the places where it has no road.
 
