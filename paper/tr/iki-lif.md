@@ -38,7 +38,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–13: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol | KS-27–36 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–14: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana | KS-27–37 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -397,6 +397,12 @@ Eğriyi daha uzağa izlemek (Şekil 13) abc sanısının bu koordinattaki yerini
 ![Şekil 13](../fig/explainer-far-branch-tr.png)
 
 *Şekil 13.* {2, 3, 5, 7} için uzak kol, z ≤ 10¹⁰: 63 tam isabetin hepsi, abc kalitesine göre renkli. Sol: köşegenle birlikte log(z/x), h'ye karşı. Sağ: köşegene uzaklık log ölçekte; log(1 + e^−h) eğrisi burada neredeyse düz. `paper/fig/sekil_anlatim_uzak_kol.py` ile üretildi; KS-36'nın sayım fonksiyonunu kullanıyor.
+
+Aynı resim 𝔽₂[t] üzerinde türevin ne yaptığını gösteriyor (Şekil 14, KS-37 deneyi). 2, 3, 5 ve 7'nin yerine ilk dört indirgenemez polinomu, t, t + 1, t² + t + 1 ve t³ + t + 1'i alıp h'yi dereceyle ölçelim. İlkel çözümler, yani türevlerinin hepsi sıfır olmayanlar, 28 tane (ℤ'de 63). Hepsinin kalitesi 1'in altında, ve hepsi h ≤ 5'te; bu sınırı S'deki dereceler koyuyor, Mason–Stothers'ın istediği gibi. Daha uzaktaki her nokta bir Frobenius kopyası (a, b, c)^(2^m): türevi sıfır olan bir kare, kalitesi aslınınkinin 2^m katı. Yani 𝔽₂[t]'de uzak kolu türev kapatıyor, ve onu yalnızca türevi öldüren Frobenius yeniden açıyor. ℤ'de ikisi de yok: kol açık, ve isabetlerini açıklayan bir mekanizma yok. 7. bölümün diliyle, eksik boyutun etki edeceği yer burası. Karşılaştırma bu okumayla tutarlı; böyle bir boyutun var olduğunu göstermiyor.
+
+![Şekil 14](../fig/explainer-far-branch-z-f2-tr.png)
+
+*Şekil 14.* ℤ ve 𝔽₂[t] üzerinde uzak kol, kaliteye karşı h. Sol: {2, 3, 5, 7} için 10¹⁰'a kadar 63 isabet (KS-36). Sağ: {t, t + 1, t² + t + 1, t³ + t + 1} için 24. dereceye kadar 28 ilkel çözüm (mavi, hepsi kalite 1'in altında) ve Frobenius kopyaları (gri). `paper/fig/sekil_anlatim_z_f2.py` ile üretildi; tahminler KS-37 olarak önceden kaydedildi.
 
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 

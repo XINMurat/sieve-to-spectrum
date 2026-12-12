@@ -200,7 +200,13 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 *Şekil J. {2, 3, 5, 7} için 63 isabet, abc kalitesine göre renkli. Sol: eğri ve köşegen. Sağ: köşegene uzaklık log ölçekte; eğri neredeyse düz bir çizgiye dönüşüyor, en yüksek kaliteli üçlüler en sağda.*
 
-Ayrıntı: makale §9 (Şekil 7–13; KS-34–KS-36 deneyleri).
+**Polinomlarda aynı kol.** 𝔽₂[t] üzerinde türev var, ve uzak kol farklı görünüyor (Şekil K) <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>. 2, 3, 5 ve 7 yerine dört küçük indirgenemez polinomla, türevlerinin hepsi sıfır olmayan çözümler küçük h'de ve kalite 1'in altında duruyor: türev bir duvar örüyor. Daha uzaktaki her şey bir kare, türevi sıfır olan bir Frobenius kopyası, ve kalite 1'in üstüne yalnızca bunlar çıkıyor. ℤ'de ne duvar var ne Frobenius: kol açık kalıyor, ve oradaki isabetleri açıklayan bir şey yok. Eksik boyutun etki edeceği yer bu açık kol.
+
+![Şekil K](../fig/explainer-far-branch-z-f2-tr.png)
+
+*Şekil K. Kaliteye karşı h. Sol: tamsayılar, {2, 3, 5, 7}. Sağ: 𝔽₂ üzerinde polinomlar; türevi sıfır olmayan çözümler mavi (hepsi kırmızı çizginin, kalite 1'in altında), kareler gri (KS-37 deneyi).*
+
+Ayrıntı: makale §9 (Şekil 7–14; KS-34–KS-37 deneyleri).
 
 ## Yol ve üzerindeki altı fikir
 

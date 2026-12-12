@@ -200,7 +200,13 @@ Now give the line a second axis and put log z on it, the squeezed coordinate of 
 
 *Figure J. The 63 hits for {2, 3, 5, 7}, coloured by abc quality. Left: the curve and the diagonal. Right: the distance from the diagonal on a log scale; the curve becomes nearly a straight line, and the highest-quality triples sit farthest to the right.*
 
-Details: paper §9 (Figures 7–13; experiments KS-34 to KS-36).
+**The same branch for polynomials.** Over 𝔽₂[t] the derivative exists, and the far branch looks different (Figure K) <span class="badge thm">theorem</span> <span class="badge calc">computation</span>. With four small irreducible polynomials in place of 2, 3, 5 and 7, the solutions whose derivatives are not all zero all sit at small h with quality below 1: the derivative builds a wall. Everything farther out is a square, a Frobenius copy whose derivative is zero, and only these go above quality 1. Over ℤ there is no wall and no Frobenius: the branch stays open, and nothing explains the hits that are there. That open branch is where the missing dimension would act.
+
+![Figure K](../fig/explainer-far-branch-z-f2-en.png)
+
+*Figure K. Quality against h. Left: integers, {2, 3, 5, 7}. Right: polynomials over 𝔽₂, with the solutions whose derivative is not zero in blue (all below the red line, quality 1) and squares in grey (experiment KS-37).*
+
+Details: paper §9 (Figures 7–14; experiments KS-34 to KS-37).
 
 ## The road, and the six ideas on it
 
