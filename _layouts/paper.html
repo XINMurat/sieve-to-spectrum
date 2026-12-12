@@ -17,6 +17,7 @@
     <div class="masthead-inner">
       <a class="home" href="{{ '/' | relative_url }}">sieve-to-spectrum</a>
       <nav class="lang">
+        <a href="https://xinmurat.github.io/{% if page.lang == 'tr' %}#tr{% endif %}">{% if page.lang == 'tr' %}Çalışmalar{% else %}Works{% endif %}</a> ·
         {% if page.lang == 'tr' %}<span class="on">Türkçe</span> · <a href="{{ page.other }}">English</a>
         {% else %}<span class="on">English</span> · <a href="{{ page.other }}">Türkçe</a>{% endif %}
       </nav>
