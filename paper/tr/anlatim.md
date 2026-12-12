@@ -52,6 +52,18 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 *Şekil E. 2^a·3^b sayıları için üs koordinatları (a, b). Sol: çarpma düz; 6 ile çarpmak (1, 1) adımı, 101'in Fermat bölümü bir şerit deseni. Sağ: toplama paramparça; bu sayılar arasında ortak çarpanı olmayan yalnızca dört x + y = z toplamı var (kalın). İnce kopyalar aynı dördünün 6, 36, 216 ve 1296 ile çarpılmışı. Kod dörtlü listeyi a < 36 ve b < 24 olan bütün 2^a·3^b sayılarına karşı denetliyor.*
 
+**Başka asallar ve abc.** 2 ile 3'ü seçmek tarafsız bir seçim değil (Şekil F). {2, 5} ya da {2, 7} ile böyle yalnızca iki toplam var: 1 + 1 = 2, yanında da 1 + 4 = 5 ya da 1 + 7 = 8. Yani öbür asalın bir kuvveti, 2'nin bir kuvvetinin hemen yanında. {3, 5} ile, ya da içinde 2 olmayan herhangi bir kümeyle, hiç yok: tek artı tek çifttir. Toplamanın gerçekleşebilmesi için önce 2 asalı gerekiyor. {2, 3} çifti en zengini, çünkü 3, 2'nin kuvvetlerinin iki yanında da duruyor (2 + 1 ve 4 − 1). Ayrıca 8 + 1 = 9, ardışık iki kuvvetin tek örneği (Catalan sanısı, Mihăilescu 2002'de kanıtladı). Üç asalla daha çok nokta var ama yine sonlu sayıda: {2, 3, 5} için 10⁹'a kadar 17 tane bulduk. Bu toplamlar tam olarak abc sanısının ham maddesi. Her birinde a, b ve c birkaç küçük asaldan yapılmış, bu yüzden rad(abc) radikali küçük kalırken c büyük olabiliyor. log c / log rad(abc) kalitesi en yüksek 3 + 125 = 128'de (1,43); ardından 1 + 80 = 81 (1,29), 1 + 8 = 9 (1,23) ve 5 + 27 = 32 (1,02) geliyor. abc sanısı, 1 + ε'nun üstündeki kalitelerin yalnızca sonlu sayıda kez görüldüğünü söylüyor. Bu sayfanın dilinde: çarpmanın düz olduğu koordinatlar, toplamaya yalnızca bir avuç kez yer bırakıyor.
+
+![Şekil F](../fig/explainer-s-unit-pairs-tr.png)
+
+*Şekil F. Şekil E'nin sağ panelinin dört asal çifti için aynısı. Kalın: ortak çarpanı olmayan toplamlar. İnce: aynı toplamların bir sayıyla çarpılmışı. 2 asalı yoksa düzlem boş.*
+
+**Tekrar eden şekiller.** Şekil E ve F'deki kopyalar birbirine benziyor, çünkü gerçekten aynılar. Bir x + y = z toplamını ortak bir g çarpanıyla çarpmak başka bir toplam verir, gx + gy = gz; üs koordinatlarında g ile çarpmak da bir öteleme. Yani kopyalar bir kafes oluşturuyor: her toplam türü için bir şekil, ortak çarpanın her adımında tekrar ediyor. Gözün sezdiği gibi bu üçüncü bir yön. Burada o yön ortak çarpanın kendisi; Şekil G'nin sol panelinde iki ölçek ekseni ve toplam türü için bir eksen olarak dizildi. Desen fraktal değil, bir kristal gibi periyodik: fraktal giderek küçülen ölçeklerde tekrar ederdi, bu ise sabit bir adımla tekrar ediyor. Ortak çarpanı bölünce bütün kopyalar x/z + y/z = 1 doğrusunun tek bir noktasına çöküyor (sağ panel). S-birim teoremi genellikle bu biçimde yazılıyor; abc'nin a, b ve c'yi ortak çarpansız istemesinin nedeni de bu. Fazladan yön gerçek, ama yine çarpmanın kendisi. Eksik boyutun gerektirdiği ikinci, bağımsız yön değil.
+
+![Şekil G](../fig/explainer-s-unit-scale-tr.png)
+
+*Şekil G. Sol: {2, 3} için her toplam dört türden biri (dikey eksen) çarpı bir 2^u·3^v ortak çarpanı (yatay eksenler); kopyalar bir kafesi dolduruyor. Sağ: ortak çarpan bölündükten sonra toplamlar x/z doğrusunun birkaç noktasına oturuyor (her toplam x/z ve y/z olmak üzere iki nokta veriyor).*
+
 ## Rozetler nasıl okunur
 
 - <span class="badge thm">teorem</span> Kanıtlanmış, kaynaklı bir sonuç. Makalede kaynağı verilmiştir.
