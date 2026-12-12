@@ -22,7 +22,7 @@ description: "Çarpım Tablosunun İki Lifi makalesinin okuyucu anlatımı: soru
 
 **2 · İki lif.** Aynı değeri taşıyan hücreler bir *çarpma lifi* oluşturur: ij = 12 olan hücreler (1, 12), (2, 6), (3, 4), (4, 3), (6, 2), (12, 1). Aynı ters köşegendeki hücreler bir *toplama lifi* oluşturur: i + j = 14 olan hücreler. Tamsayıların iki işlemi, tablodaki iki eğri ailesi.
 
-**3 · Logaritma.** log(ij) = log i + log j. Satırları ve sütunları logaritmik konumlara yerleştirirseniz çarpma lifleri düz çizgilere, çarpım tablosu bir toplama tablosuna dönüşür. Ama o zaman toplama lifleri bükülür. Hiçbir koordinat iki işlemi birden düz yapmaz; yazının tamamı bu cümlenin sonuçları. (Eğri olarak iki lif de düzleştirilebilir, (i + j, ij) koordinat alınarak; ama o zaman hücreler bir ızgara olmaktan çıkar ve bükülme hangi noktaların var olduğunda yeniden ortaya çıkar.)
+**3 · Logaritma.** log(ij) = log i + log j. Satırları ve sütunları logaritmik konumlara yerleştirirseniz çarpma lifleri düz çizgilere, çarpım tablosu bir toplama tablosuna dönüşür. Ama o zaman toplama lifleri bükülür. Hiçbir koordinat iki işlemi birden öteleme yapmaz; yazının tamamı bu cümlenin sonuçları. (Eğri olarak iki lif de düzleştirilebilir, (i + j, ij) koordinat alınarak; ama o zaman hücreler bir ızgara olmaktan çıkar ve bükülme hangi noktaların var olduğunda yeniden ortaya çıkar.)
 
 ![Şekil 1b (makaleden)](../fig/figure1b-tr.png)
 
@@ -31,46 +31,6 @@ description: "Çarpım Tablosunun İki Lifi makalesinin okuyucu anlatımı: soru
 ![Şekil A](../fig/explainer-three-coordinates-tr.png)
 
 *Şekil A. Aynı tablo üç koordinatta. Normal: ızgara düzenli, toplama lifi düz. Logaritmik: çarpma lifi düz, toplama lifi bükülüyor ve ızgara sıkışıyor. (s, n) = (i + j, ij) koordinatında iki lif de düz, ama hücreler artık bir ızgara oluşturmuyor: köşegen s² = 4n parabolüne katlanıyor, toplama lifi boyunca bir adım n'yi bulunulan yere göre +11, +9, +7, … kadar değiştiriyor. Bükülme eğrilerden noktalara taşındı.*
-
-**Weil üzerine bir not.** (i, j) → (i + j, ij) dönüşümünün cebirsel geometride bir adı var: simetrik kare, yani bir eğrinin kendisiyle çarpımının iki çarpanın yer değiştirmesine göre bölümü. Şekil A'daki parabol köşegenin görüntüsü. Köşegen, Weil'in sonlu cisimler üzerindeki eğriler için Riemann hipotezi kanıtındaki iki nesneden biri. Öteki Frobenius'un grafiği, ve kanıt ikisinin C × C içinde nasıl kesiştiğine dayanıyor. Yani şekildeki kıvrım, Weil'in köşegeninin bir izi. Ama burada katlanan eğri doğru; noktaları i ve j tamsayıları, ve doğrunun bulunacak sıfırı yok. Weil'in yöntemi, zeta fonksiyonu incelenen eğrinin kendisini ister. ℤ için o eğri Spec ℤ, ve onun kendisiyle çarpımı yine Spec ℤ (makalenin 7. bölümü). Katlanacak bir yüzey yok. Şekil, Weil'in kullandığı işlemi yanlış eğri üzerinde gösteriyor. Doğru eğri üzerinde yapmak, eksik boyutun sağlayacağı şey.
-
-**Lifler neden eksik koordinatlar olamaz.** Mavi çizgiler ve kırmızı çizgiler birlikte bütün ızgarayı tarif ediyor: her hücre, her aileden tam bir çizginin kesiştiği yer. Koordinat olarak kullanıldıklarında Şekil A'nın (s, n) panelini veriyorlar. Ama ikisi de i ve j'den yapılmış, yani doğrunun iki yönü. Weil'in istediği başka bir şey: yüzeyde birbirinden ayrı iki nesne, x = y köşegeni ve y = x^q Frobenius grafiği, ve onların kesişme sayısı. Tamsayılarda bu ikisi çakışıyor. Fermat'nın küçük teoremine göre her i için i^p ≡ i (mod p); yani mod p'de Frobenius her hücreyi yerinde bırakıyor ve grafiği köşegenin üstüne düşüyor. Tablodaki hiçbir koordinat seçimi onları ayırmıyor. Onları ayıran tek şey, her seferinde tek bir asal için, Fermat bölümü: i^p − i farkının p'ye bölümü. Bu, Buium'un p yönündeki türevi (makalenin 7. bölümü), ve her asal için ayrı ayrı var. Şekil C, her asal için hesaplayıp satırları yan yana koyunca ne çıktığını gösteriyor.
-
-![Şekil C](../fig/explainer-fermat-quotient-tr.png)
-
-*Şekil C. Sol: q_p(i) = (i^(p−1) − 1)/p mod p, i ≤ 120 ve p ≤ 400 asalları için, q_p(i)/p ile renklendirilmiş. Beyaz hücreler p'nin katları, orada tanımsız; i = 1 sütunu hep 0. Her satır kendi içinde düzenli: çarpımı toplama çeviriyor, q_p(ab) = q_p(a) + q_p(b) (mod p); yani her asalın kendi logaritması var. Satırlar birbiriyle uyuşmuyor ve resim gürültü. Sağ: p ≤ 4000 için yalnızca i = 2 sütunu. Düzgün dağılıyor ve yalnızca Wieferich asalları 1093 ile 3511'de sıfıra değiyor. Bütün asallara birden hizmet eden bir türev, bütün bu satırların arkasında tek bir fonksiyon olurdu. Şekil, böyle bir fonksiyonun görünmediğini gösteriyor: asal sayısı kadar türev var ve birbirine uymuyorlar.*
-
-Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı satırı büyüklüğe göre değil asal çarpanlara göre dizin, 2^a · 3^b'yi (a, b) noktasına koyun: temiz bir dalga çıkıyor (Şekil D). Nedeni logaritma kuralı: q_p(2^a 3^b) = a·q_p(2) + b·q_p(3) (mod p), mod p'de sarılan bir düzlem dalgası. Yani bir satır tamamen asallardaki değerleriyle belirleniyor, ve Şekil C'nin bütün düzensizliği tek bir asal × asal tablosuna iniyor: satırlar p, sütunlar ℓ, hücreler q_p(ℓ). Şekil A'nın logaritmik paneli olağan logaritmayı kullanıyor; o, "sonsuzdaki asalın" logaritması. Şekil C'nin her satırı ise tek bir p asalının logaritması. Her asalın kendi logaritması var; her biri çarpmayı toplamaya çeviriyor, ama kendi ölçeğinde. Eksik boyut, bunları tek bir nesnede birleştiren şey olurdu. Satırlar birbirine bağlanıyor mu? İlk sınama hayır diyor: 3000'e kadar 91 806 tek asal çifti p < ℓ için, bir asalın öbüründeki logaritması q_p(ℓ), tersi q_ℓ(p) hakkında hiçbir şey söylemiyor. Korelasyon −0,001 ve çiftler bağımsız, düzgün dağılmış değerlerden ayırt edilemiyor (KS-34 deneyi). Kuadratik karşılıklılık (p/ℓ) ile (ℓ/p)'yi birbirine bağlıyor, ama burada iz bırakmıyor.
-
-![Şekil D](../fig/explainer-exponent-coordinates-tr.png)
-
-*Şekil D. Şekil C'nin tek bir satırı (p = 101), iki biçimde dizilmiş. Sol: büyüklüğe göre, i = 1…1600; gürültü gibi görünüyor. Sağ: üslere göre, i = 2^a · 3^b noktası (a, b); şeritler çıkıyor, çünkü her asalın Fermat bölümü bir logaritma.*
-
-Üs koordinatları Şekil A'nın (s, n) koordinatları değil. Onlar iki lifi eğri olarak düzleştirmişti. Bunlar ise çarpmayı işlem olarak düzleştiriyor, hem de logaritmadan daha kapsamlı biçimde, çünkü her asalın kendi ekseni var: 6 ile çarpmak (1, 1) adımı. Şimdiye kadar gördüğümüz her logaritma bu uzayın düz bir izdüşümü. Olağan logaritma eksenlere log 2, log 3, … ağırlıklarını veriyor ve onları tek bir çizgiye çöktürüyor; Şekil A'nın log paneli bu. p'nin Fermat bölümü q_p(2), q_p(3), … ağırlıklarını mod p kullanıyor; Şekil C'nin bir satırı bu. Bedel toplamada ödeniyor. Yalnızca 2 ve 3 eksenlerini tutun ve üç terimi de 2^a·3^b biçiminde olan x + y = z toplamlarını arayın. Ortak çarpan ayıklanınca tam dört tane var: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9. Geri kalan her çözüm bu dördünden birinin bir sayıyla çarpılmış hali. Listenin sonlu olması bir teorem, S-birim denklemi, ve makalenin abc bölümünün kurulduğu gerilimin aynısı. Çarpmanın düz olduğu koordinatlarda bir toplama lifi artık bir çizgi değil, bir avuç dağınık nokta (Şekil E). Her asalın logaritmasını düz, toplamayı da sağlam tutan bir koordinat, eksik boyut olurdu.
-
-![Şekil E](../fig/explainer-s-units-tr.png)
-
-*Şekil E. 2^a·3^b sayıları için üs koordinatları (a, b). Sol: çarpma düz; 6 ile çarpmak (1, 1) adımı, 101'in Fermat bölümü bir şerit deseni. Sağ: toplama paramparça; bu sayılar arasında ortak çarpanı olmayan yalnızca dört x + y = z toplamı var (kalın). İnce kopyalar aynı dördünün 6, 36, 216 ve 1296 ile çarpılmışı. Kod dörtlü listeyi a < 36 ve b < 24 olan bütün 2^a·3^b sayılarına karşı denetliyor.*
-
-**Başka asallar ve abc.** 2 ile 3'ü seçmek tarafsız bir seçim değil (Şekil F). {2, 5} ya da {2, 7} ile böyle yalnızca iki toplam var: 1 + 1 = 2, yanında da 1 + 4 = 5 ya da 1 + 7 = 8. Yani öbür asalın bir kuvveti, 2'nin bir kuvvetinin hemen yanında. {3, 5} ile, ya da içinde 2 olmayan herhangi bir kümeyle, hiç yok: tek artı tek çifttir. Toplamanın gerçekleşebilmesi için önce 2 asalı gerekiyor. {2, 3} çifti en zengini, çünkü 3, 2'nin kuvvetlerinin iki yanında da duruyor (2 + 1 ve 4 − 1). Ayrıca 8 + 1 = 9, ardışık iki kuvvetin tek örneği (Catalan sanısı, Mihăilescu 2002'de kanıtladı). Üç asalla daha çok nokta var ama yine sonlu sayıda: {2, 3, 5} için 10⁹'a kadar 17 tane bulduk. Bu toplamlar tam olarak abc sanısının ham maddesi. Her birinde a, b ve c birkaç küçük asaldan yapılmış, bu yüzden rad(abc) radikali küçük kalırken c büyük olabiliyor. log c / log rad(abc) kalitesi en yüksek 3 + 125 = 128'de (1,43); ardından 1 + 80 = 81 (1,29), 1 + 8 = 9 (1,23) ve 5 + 27 = 32 (1,02) geliyor. abc sanısı, 1 + ε'nun üstündeki kalitelerin yalnızca sonlu sayıda kez görüldüğünü söylüyor. Bu sayfanın diliyle: üs koordinatlarında çarpma her yerde düz bir adım, ama toplama neredeyse hiç çalışmıyor. Birkaç küçük asaldan yapılmış iki sayıyı toplayın; sonuç neredeyse hiçbir zaman yine küçük asallardan yapılmış bir sayı olmuyor. abc sanısı, bu istisnaların ne kadar seyrek olduğunun kesin bir ifadesi.
-
-![Şekil F](../fig/explainer-s-unit-pairs-tr.png)
-
-*Şekil F. Şekil E'nin sağ panelinin dört asal çifti için aynısı. Kalın: ortak çarpanı olmayan toplamlar. İnce: aynı toplamların bir sayıyla çarpılmışı. 2 asalı yoksa düzlem boş.*
-
-**Tekrar eden şekiller.** Şekil E ve F'deki kopyalar birbirine benziyor, çünkü gerçekten aynılar. Bir x + y = z toplamını ortak bir g çarpanıyla çarpmak başka bir toplam verir, gx + gy = gz; üs koordinatlarında g ile çarpmak da bir öteleme. Yani kopyalar bir kafes oluşturuyor: her toplam türü için bir şekil, ortak çarpanın her adımında tekrar ediyor. Gözün sezdiği gibi bu üçüncü bir yön. Burada o yön ortak çarpanın kendisi; Şekil G'nin sol panelinde iki ölçek ekseni ve toplam türü için bir eksen olarak dizildi. Desen fraktal değil, bir kristal gibi periyodik: fraktal giderek küçülen ölçeklerde tekrar ederdi, bu ise sabit bir adımla tekrar ediyor. Ortak çarpanı bölünce bütün kopyalar x/z + y/z = 1 doğrusunun tek bir noktasına çöküyor (sağ panel). S-birim teoremi genellikle bu biçimde yazılıyor; abc'nin a, b ve c'yi ortak çarpansız istemesinin nedeni de bu. Fazladan yön gerçek, ama yine çarpmanın kendisi. Eksik boyutun gerektirdiği ikinci, bağımsız yön değil.
-
-![Şekil G](../fig/explainer-s-unit-scale-tr.png)
-
-*Şekil G. Sol: {2, 3} için her toplam dört türden biri (dikey eksen) çarpı bir 2^u·3^v ortak çarpanı (yatay eksenler); kopyalar bir kafesi dolduruyor. Sağ: ortak çarpan bölündükten sonra toplamlar x/z doğrusunun birkaç noktasına oturuyor (her toplam x/z ve y/z olmak üzere iki nokta veriyor).*
-
-**Neden x/z + y/z = 1 doğrusu.** Bu, x + y = z'nin z'ye bölünmüş hali; aynı denklem. Değişen bakış açısı. (x, y, z) üçlülerinin uzayında x + y = z'nin çözümleri orijinden geçen bir düzlem oluşturuyor. Bir çözümü ortak bir g çarpanıyla çarpmak onu orijinden çıkan ışın boyunca kaydırıyor: 1 + 2 = 3, 6 + 12 = 18, 36 + 72 = 108, … hepsi tek bir ışın üzerinde. x/z ve y/z oranları her şey g ile çarpılınca değişmiyor (6/18 = 1/3), bu yüzden z'ye bölmek her ışını doğrunun tek bir noktasına gönderiyor. 1 + 2 = 3 ailesinin tamamı (1/3, 2/3) noktasına iniyor. Bu, sol paneldeki üçüncü yönü ortadan kaldırıyor ve gerçekten farklı her toplam için bir nokta bırakıyor. Geometride buna izdüşümsel bakış deniyor: ışınlar nokta sayılıyor. S-birim teoreminin genellikle "x + y = 1'in S-birimlerinde sonlu sayıda çözümü var" diye yazılmasının, abc'nin de a, b, c'yi ortak çarpansız istemesinin nedeni bu: ikisi de her ışından tek bir temsilci seçiyor.
-
-Şimdi doğruya ikinci bir eksen verip ona log z'yi, Şekil A'nın sıkışan koordinatını koyalım (Şekil H). Her nokta yeniden dikey bir sütuna açılıyor: bir toplamın kopyaları, her biri kendi ölçeğinde. Sütun boyunca g ile çarpmak log g kadar düz bir adım. log(2^u·3^v) değerleri büyüdükçe birbirine yaklaşıyor, çünkü log 3 / log 2 irrasyonel. Bu yine sıkışan ızgara, bu kez kendi ekseninde. Yatayda ise yalnızca birkaç sabit konum var, toplamanın izin verdiği türler, ve aralarında hiçbir zaman yeni bir sütun belirmiyor. İki işlem ilk kez iki ayrı eksende duruyor: toplama yatayda, çarpma dikeyde. Resim iki lifin bir çarpımı gibi görünüyor, ama dengesiz bir çarpım: eksenlerden biri dolan bir ızgara, öteki bir avuç nokta. Daha çok asalla daha çok sütun çıkıyor, ama her zaman sonlu sayıda. Eksik boyut olsaydı, toplama ekseni çarpma ekseni kadar dolu olurdu.
-
-![Şekil H](../fig/explainer-projective-log-tr.png)
-
-*Şekil H. {2, 3} için: yatayda x/z, dikeyde log z. Dört toplamın her kopyası birkaç dikey sütundan birinde. Her sütunda yukarı çıktıkça ortak çarpan büyüyor ve noktalar sıklaşıyor; yatayda sütunların sayısı hiç artmıyor.*
 
 ## Rozetler nasıl okunur
 
@@ -138,13 +98,13 @@ Ayrıntı: makale §3 ve §4 (radikal ortalaması aynı sıfırları yarı yüks
 
 <span class="badge thm">teorem</span> <span class="badge heur">sezgi</span> <span class="badge conj">sanı</span> <span class="badge calc">hesap</span>
 
-Goldbach sorusu, s = i + j toplama lifinde iki koordinatı da asal olan bir hücre olup olmadığını soruyor <span class="badge conj">sanı</span>. Hardy–Littlewood formülü bu hücrelerin sayısını iyi tahmin ediyor <span class="badge heur">sezgi</span>; 20 000'e kadar oranın ortancası 0,955 (Şekil 4). Ama tahmin bir ispat değil: elek yöntemleri parite engeline çarpıyor <span class="badge thm">teorem</span>, ve Chen'in teoremi "bir asal artı en fazla iki asalın çarpımı"nda duruyor.
+Goldbach sorusu, s = i + j toplama lifinde iki koordinatı da asal olan bir hücre olup olmadığını soruyor <span class="badge conj">sanı</span>. Hardy–Littlewood formülü bu hücrelerin sayısını iyi tahmin ediyor <span class="badge heur">sezgi</span>; 20 000'e kadar oranın ortancası 0,955 (Şekil 4). Ama tahmin bir ispat değil: elek yöntemleri parite engeline çarpıyor, Selberg'in örnekleriyle desteklenen bir ilke <span class="badge heur">sezgi</span>, ve Chen'in teoremi "bir asal artı en fazla iki asalın çarpımı"nda duruyor.
 
 ![Şekil 4 (makaleden)](../fig/figure4-tr.png)
 
-*Şekil 4 (makaleden). (a) Goldbach sayısı: kuyruklu yıldız. (b) Hardy–Littlewood tahminine bölününce tek bir yatay bant. (c) Satırlar 1 + η'dan başlayınca ortaya çıkan ters köşegen bantlar (adım 8).*
+*Şekil 4 (makaleden). (a) Goldbach sayısı: kuyruklu yıldız. (b) Hardy–Littlewood tahminine bölününce tek bir yatay bant. (c) Satırlar 1 + η'dan başlayınca ortaya çıkan ters köşegen bantlar (aşağıda adım 8).*
 
-Sıfırlar toplama lifinde de var, en belirgin olarak ortalamada: Fujii, Riemann hipotezi altında, Goldbach sayısının *ortalamasının* sıfırlar üzerinden bir terim taşıdığını gösterdi <span class="badge thm">teorem</span>. log p · log q ile ağırlıklandırınca noktasal kalan da onları, daha zayıf olarak gösteriyor <span class="badge calc">hesap</span>.
+Sıfırlar toplama lifinde de var, en belirgin olarak ortalamada: Fujii, Riemann hipotezi altında, Goldbach sayısının *ortalamasının* sıfırlar üzerinden bir terim taşıdığını gösterdi <span class="badge thm">teorem</span>. log p · log q ile ağırlıklandırınca noktasal kalan da onları gösteriyor, ama daha zayıf: yalnızca asal sayma fonksiyonu ψ üzerinden, ve aralık büyüdükçe daha az belirgin (KS-24) <span class="badge calc">hesap</span>.
 
 Ayrıntı: makale §5.
 
@@ -152,7 +112,7 @@ Ayrıntı: makale §5.
 
 <span class="badge conj">sanı</span> <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>
 
-a + b = c, a, b, c aralarında asal. Toplama c'yi belirliyor; çarpma tarafı ise rad(abc), yani abc'yi bölen asalların çarpımı. abc sanısı c'nin rad(abc)'yi ancak biraz aşabileceğini söylüyor <span class="badge conj">sanı</span>. Polinomlarda aynı ifade bir teorem (Mason–Stothers) <span class="badge thm">teorem</span>, ve ispatı tek satır: polinomun türevini kullanıyor. Tamsayılarda böyle bir türev yok; ℤ üzerinde toplamsal olan sıfırdan farklı bir Leibniz türevi bulunmuyor. Kalite hesabı: 15 milyon üçlüde en yüksek değer 1,568 <span class="badge calc">hesap</span>.
+a + b = c, a, b, c aralarında asal. Toplama c'yi belirliyor; çarpma tarafı ise rad(abc), yani abc'yi bölen asalların çarpımı. abc sanısı c'nin rad(abc)'yi ancak biraz aşabileceğini söylüyor <span class="badge conj">sanı</span>. Polinomlarda aynı ifade bir teorem (Mason–Stothers) <span class="badge thm">teorem</span>, ve ispatı birkaç satır: polinomun türevini kullanıyor. Tamsayılarda böyle bir türev yok; ℤ üzerinde toplamsal olan sıfırdan farklı bir Leibniz türevi bulunmuyor. Kalite hesabı: 15 milyon üçlüde en yüksek değer 1,568 <span class="badge calc">hesap</span>.
 
 ![Şekil 5 (makaleden)](../fig/figure5-tr.png)
 
@@ -182,6 +142,60 @@ Merdivenin üst basamaklarında: ζ'nin sıfırlarının çift korelasyonu rastg
 
 Ayrıntı: makale §5 ve §8.
 
+## 9 · Bükülme nereye gidiyor
+
+<span class="badge thm">teorem</span> <span class="badge calc">hesap</span> <span class="badge heur">sezgi</span>
+
+Bu adım yukarıdaki sekiz adımın ötesine geçiyor. 3. adımdaki bükülmeyi başka koordinatlara taşıyıp nereye gittiğine bakıyor. İlk okumada atlanabilir; makale bunu §9'da ele alıyor.
+
+**Weil üzerine bir not.** (i, j) → (i + j, ij) dönüşümünün cebirsel geometride bir adı var: simetrik kare, yani bir eğrinin kendisiyle çarpımının iki çarpanın yer değiştirmesine göre bölümü. Şekil A'daki parabol köşegenin görüntüsü. Köşegen, Weil'in sonlu cisimler üzerindeki eğriler için Riemann hipotezi kanıtındaki iki nesneden biri. Öteki Frobenius'un grafiği, ve kanıt ikisinin C × C içinde nasıl kesiştiğine dayanıyor. Yani şekildeki kıvrım, Weil'in köşegeninin bir izi. Ama burada katlanan eğri doğru; noktaları i ve j tamsayıları, ve doğrunun bulunacak sıfırı yok. Weil'in yöntemi, zeta fonksiyonu incelenen eğrinin kendisini ister. ℤ için o eğri Spec ℤ, ve onun kendisiyle çarpımı yine Spec ℤ (makalenin 7. bölümü). Katlanacak bir yüzey yok. Şekil, Weil'in kullandığı işlemi yanlış eğri üzerinde gösteriyor. Doğru eğri üzerinde yapmak, eksik boyutun sağlayacağı şey.
+
+**Lifler neden eksik koordinatlar olamaz.** Mavi çizgiler ve kırmızı çizgiler birlikte bütün ızgarayı tarif ediyor: her hücre, her aileden tam bir çizginin kesiştiği yer. Koordinat olarak kullanıldıklarında Şekil A'nın (s, n) panelini veriyorlar. Ama ikisi de i ve j'den yapılmış, yani doğrunun iki yönü. Weil'in istediği başka bir şey: yüzeyde birbirinden ayrı iki nesne, x = y köşegeni ve y = x^q Frobenius grafiği, ve onların kesişme sayısı. Tamsayılarda bu ikisi çakışıyor. Fermat'nın küçük teoremine göre her i için i^p ≡ i (mod p); yani mod p'de Frobenius her hücreyi yerinde bırakıyor ve grafiği köşegenin üstüne düşüyor. Tablodaki hiçbir koordinat seçimi onları ayırmıyor. Onları ayıran tek şey, her seferinde tek bir asal için, Fermat bölümü: i^p − i farkının p'ye bölümü. Bu, Buium'un p yönündeki türevi (makalenin 7. bölümü), ve her asal için ayrı ayrı var. Şekil C, her asal için hesaplayıp satırları yan yana koyunca ne çıktığını gösteriyor.
+
+![Şekil C](../fig/explainer-fermat-quotient-tr.png)
+
+*Şekil C. Sol: q_p(i) = (i^(p−1) − 1)/p mod p, i ≤ 120 ve p ≤ 400 asalları için, q_p(i)/p ile renklendirilmiş. Beyaz hücreler p'nin katları, orada tanımsız; i = 1 sütunu hep 0. Her satır kendi içinde düzenli: çarpımı toplama çeviriyor, q_p(ab) = q_p(a) + q_p(b) (mod p); yani her asalın kendi logaritması var. Satırlar birbiriyle uyuşmuyor ve resim gürültü. Sağ: p ≤ 4000 için yalnızca i = 2 sütunu. Düzgün dağılıyor ve yalnızca Wieferich asalları 1093 ile 3511'de sıfıra değiyor. Bütün asallara birden hizmet eden bir türev, bütün bu satırların arkasında tek bir fonksiyon olurdu. Şekil, böyle bir fonksiyonun görünmediğini gösteriyor: asal sayısı kadar türev var ve birbirine uymuyorlar.*
+
+Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı satırı büyüklüğe göre değil asal çarpanlara göre dizin, 2^a · 3^b'yi (a, b) noktasına koyun: temiz bir dalga çıkıyor (Şekil D). Nedeni logaritma kuralı: q_p(2^a 3^b) = a·q_p(2) + b·q_p(3) (mod p), mod p'de sarılan bir düzlem dalgası. Yani bir satır tamamen asallardaki değerleriyle belirleniyor, ve Şekil C'nin bütün düzensizliği tek bir asal × asal tablosuna iniyor: satırlar p, sütunlar ℓ, hücreler q_p(ℓ). Şekil A'nın logaritmik paneli olağan logaritmayı kullanıyor; o, "sonsuzdaki asalın" logaritması. Şekil C'nin her satırı ise tek bir p asalının logaritması. Her asalın kendi logaritması var; her biri çarpmayı toplamaya çeviriyor, ama kendi ölçeğinde. Eksik boyut, bunları tek bir nesnede birleştiren şey olurdu. Satırlar birbirine bağlanıyor mu? İlk sınama hayır diyor: 3000'e kadar 91 806 tek asal çifti p < ℓ için, bir asalın öbüründeki logaritması q_p(ℓ), tersi q_ℓ(p) hakkında hiçbir şey söylemiyor. Korelasyon −0,001 ve çiftler bağımsız, düzgün dağılmış değerlerden ayırt edilemiyor (KS-34 deneyi). Kuadratik karşılıklılık (p/ℓ) ile (ℓ/p)'yi birbirine bağlıyor, ama burada iz bırakmıyor.
+
+![Şekil D](../fig/explainer-exponent-coordinates-tr.png)
+
+*Şekil D. Şekil C'nin tek bir satırı (p = 101), iki biçimde dizilmiş. Sol: büyüklüğe göre, i = 1…1600; gürültü gibi görünüyor. Sağ: üslere göre, i = 2^a · 3^b noktası (a, b); şeritler çıkıyor, çünkü her asalın Fermat bölümü bir logaritma.*
+
+Üs koordinatları Şekil A'nın (s, n) koordinatları değil. Onlar iki lifi eğri olarak düzleştirmişti. Bunlar ise çarpmayı işlem olarak düzleştiriyor, hem de logaritmadan daha kapsamlı biçimde, çünkü her asalın kendi ekseni var: 6 ile çarpmak (1, 1) adımı. Şimdiye kadar gördüğümüz her logaritma bu uzayın düz bir izdüşümü. Olağan logaritma eksenlere log 2, log 3, … ağırlıklarını veriyor ve onları tek bir çizgiye çöktürüyor; Şekil A'nın log paneli bu. p'nin Fermat bölümü q_p(2), q_p(3), … ağırlıklarını mod p kullanıyor; Şekil C'nin bir satırı bu. Bedel toplamada ödeniyor. Yalnızca 2 ve 3 eksenlerini tutun ve üç terimi de 2^a·3^b biçiminde olan x + y = z toplamlarını arayın. Ortak çarpan ayıklanınca tam dört tane var: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9. Geri kalan her çözüm bu dördünden birinin bir sayıyla çarpılmış hali. Listenin sonlu olması bir teorem, S-birim denklemi, ve makalenin abc bölümünün kurulduğu gerilimin aynısı. Çarpmanın düz olduğu koordinatlarda bir toplama lifi artık bir çizgi değil, bir avuç dağınık nokta (Şekil E). Her asalın logaritmasını düz, toplamayı da sağlam tutan bir koordinat, eksik boyut olurdu.
+
+![Şekil E](../fig/explainer-s-units-tr.png)
+
+*Şekil E. 2^a·3^b sayıları için üs koordinatları (a, b). Sol: çarpma düz; 6 ile çarpmak (1, 1) adımı, 101'in Fermat bölümü bir şerit deseni. Sağ: toplama paramparça; bu sayılar arasında ortak çarpanı olmayan yalnızca dört x + y = z toplamı var (kalın). İnce kopyalar aynı dördünün 6, 36, 216 ve 1296 ile çarpılmışı. Kod dörtlü listeyi a < 36 ve b < 24 olan bütün 2^a·3^b sayılarına karşı denetliyor.*
+
+**Başka asallar ve abc.** 2 ile 3'ü seçmek tarafsız bir seçim değil (Şekil F). {2, 5} ya da {2, 7} ile böyle yalnızca iki toplam var: 1 + 1 = 2, yanında da 1 + 4 = 5 ya da 1 + 7 = 8. Yani öbür asalın bir kuvveti, 2'nin bir kuvvetinin hemen yanında. {3, 5} ile, ya da içinde 2 olmayan herhangi bir kümeyle, hiç yok: tek artı tek çifttir. Toplamanın gerçekleşebilmesi için önce 2 asalı gerekiyor. {2, 3} çifti en zengini, çünkü 3, 2'nin kuvvetlerinin iki yanında da duruyor (2 + 1 ve 4 − 1). Ayrıca 8 + 1 = 9, ardışık iki kuvvetin tek örneği (Catalan sanısı, Mihăilescu 2002'de kanıtladı). Üç asalla daha çok nokta var ama yine sonlu sayıda: {2, 3, 5} için 10⁹'a kadar 17 tane bulduk. Bu toplamlar tam olarak abc sanısının ham maddesi. Her birinde a, b ve c birkaç küçük asaldan yapılmış, bu yüzden rad(abc) radikali küçük kalırken c büyük olabiliyor. log c / log rad(abc) kalitesi en yüksek 3 + 125 = 128'de (1,43); ardından 1 + 80 = 81 (1,29), 1 + 8 = 9 (1,23) ve 5 + 27 = 32 (1,02) geliyor. abc sanısı, 1 + ε'nun üstündeki kalitelerin yalnızca sonlu sayıda kez görüldüğünü söylüyor. Bu sayfanın diliyle: üs koordinatlarında çarpma her yerde düz bir adım, ama toplama neredeyse hiç çalışmıyor. Birkaç küçük asaldan yapılmış iki sayıyı toplayın; sonuç neredeyse hiçbir zaman yine küçük asallardan yapılmış bir sayı olmuyor. abc sanısı, bu istisnaların ne kadar seyrek olduğunun kesin bir ifadesi.
+
+![Şekil F](../fig/explainer-s-unit-pairs-tr.png)
+
+*Şekil F. Şekil E'nin sağ panelinin dört asal çifti için aynısı. Kalın: ortak çarpanı olmayan toplamlar. İnce: aynı toplamların bir sayıyla çarpılmışı. 2 asalı yoksa düzlem boş.*
+
+**Tekrar eden şekiller.** Şekil E ve F'deki kopyalar birbirine benziyor, çünkü gerçekten aynılar. Bir x + y = z toplamını ortak bir g çarpanıyla çarpmak başka bir toplam verir, gx + gy = gz; üs koordinatlarında g ile çarpmak da bir öteleme. Yani kopyalar bir kafes oluşturuyor: her toplam türü için bir şekil, ortak çarpanın her adımında tekrar ediyor. Gözün sezdiği gibi bu üçüncü bir yön. Burada o yön ortak çarpanın kendisi; Şekil G'nin sol panelinde iki ölçek ekseni ve toplam türü için bir eksen olarak dizildi. Desen fraktal değil, bir kristal gibi periyodik: fraktal giderek küçülen ölçeklerde tekrar ederdi, bu ise sabit bir adımla tekrar ediyor. Ortak çarpanı bölünce bütün kopyalar x/z + y/z = 1 doğrusunun tek bir noktasına çöküyor (sağ panel). S-birim teoremi genellikle bu biçimde yazılıyor; abc'nin a, b ve c'yi ortak çarpansız istemesinin nedeni de bu. Fazladan yön gerçek, ama yine çarpmanın kendisi. Eksik boyutun gerektirdiği ikinci, bağımsız yön değil.
+
+![Şekil G](../fig/explainer-s-unit-scale-tr.png)
+
+*Şekil G. Sol: {2, 3} için her toplam dört türden biri (dikey eksen) çarpı bir 2^u·3^v ortak çarpanı (yatay eksenler); kopyalar bir kafesi dolduruyor. Sağ: ortak çarpan bölündükten sonra toplamlar x/z doğrusunun birkaç noktasına oturuyor (her toplam x/z ve y/z olmak üzere iki nokta veriyor).*
+
+**Neden x/z + y/z = 1 doğrusu.** Bu, x + y = z'nin z'ye bölünmüş hali; aynı denklem. Değişen bakış açısı. (x, y, z) üçlülerinin uzayında x + y = z'nin çözümleri orijinden geçen bir düzlem oluşturuyor. Bir çözümü ortak bir g çarpanıyla çarpmak onu orijinden çıkan ışın boyunca kaydırıyor: 1 + 2 = 3, 6 + 12 = 18, 36 + 72 = 108, … hepsi tek bir ışın üzerinde. x/z ve y/z oranları her şey g ile çarpılınca değişmiyor (6/18 = 1/3), bu yüzden z'ye bölmek her ışını doğrunun tek bir noktasına gönderiyor. 1 + 2 = 3 ailesinin tamamı (1/3, 2/3) noktasına iniyor. Bu, sol paneldeki üçüncü yönü ortadan kaldırıyor ve gerçekten farklı her toplam için bir nokta bırakıyor. Geometride buna izdüşümsel bakış deniyor: ışınlar nokta sayılıyor. S-birim teoreminin genellikle "x + y = 1'in S-birimlerinde sonlu sayıda çözümü var" diye yazılmasının, abc'nin de a, b, c'yi ortak çarpansız istemesinin nedeni bu: ikisi de her ışından tek bir temsilci seçiyor.
+
+Şimdi doğruya ikinci bir eksen verip ona log z'yi, Şekil A'nın sıkışan koordinatını koyalım (Şekil H). Her nokta yeniden dikey bir sütuna açılıyor: bir toplamın kopyaları, her biri kendi ölçeğinde. Sütun boyunca g ile çarpmak log g kadar düz bir adım. log(2^u·3^v) değerleri büyüdükçe birbirine yaklaşıyor, çünkü log 3 / log 2 irrasyonel. Bu yine sıkışan ızgara, bu kez kendi ekseninde. Yatayda ise yalnızca birkaç sabit konum var, toplamanın izin verdiği türler, ve aralarında hiçbir zaman yeni bir sütun belirmiyor. İki işlem ilk kez iki ayrı eksende duruyor: toplama yatayda, çarpma dikeyde. Resim iki lifin bir çarpımı gibi görünüyor, ama dengesiz bir çarpım: eksenlerden biri dolan bir ızgara, öteki bir avuç nokta. Daha çok asalla daha çok sütun çıkıyor, ama her zaman sonlu sayıda. Eksik boyut olsaydı, toplama ekseni çarpma ekseni kadar dolu olurdu.
+
+![Şekil H](../fig/explainer-projective-log-tr.png)
+
+*Şekil H. {2, 3} için: yatayda x/z, dikeyde log z. Dört toplamın her kopyası birkaç dikey sütundan birinde. Her sütunda yukarı çıktıkça ortak çarpan büyüyor ve noktalar sıklaşıyor; yatayda sütunların sayısı hiç artmıyor.*
+
+**İki eksen de logaritmik.** Şekil H yatayda x/z'yi koruyor. Oranı da logaritmik ölçeğe koyun, h = log(y/x), ve resim bu sayfanın en yalın resmine dönüşür (Şekil I). İki eksen de artık u·log 2 + v·log 3 değerlerini alıyor: logaritmik koordinatın sıkışan ızgarası, iki yönde birden, ve çarpma bu ızgaranın içinde bir adım. Toplama tek bir sabit eğri oluyor. x + y = z'yi x'e bölüp logaritma alın: log(z/x) = log(1 + e^h). Bir çözüm, eğrinin tam üstünde duran bir ızgara noktası. log 3 / log 2 irrasyonel olduğu için ızgara değerleri yoğun, ve eğri pek çok ızgara noktasının çok yakınından geçiyor: şekildeki pencerede 8 nokta 0,004'ten az farkla ıskalanıyor. Tam isabet yalnızca dört kez var, Şekil E'deki dört toplam. Böyle bir eğrinin ızgarayı ne kadar yakından ıskalayabileceği Baker'ın logaritmalarda doğrusal formlar kuramının konusu; S-birim denkleminin sonluluğuna giden bilinen yol bu (burada yalnızca işaret olarak anılıyor; makale onu kullanmıyor). Daha çok asalla isabetler artıyor: ilk 2'den 6'ya kadar asal için 4, 17, 63, 190 ve 545, giderek yavaşlayarak <span class="badge calc">hesap</span> (KS-36). Her asal ızgaraya bütün bir yeni eksen veriyor; eğri ise yalnızca birkaç isabet kazanıyor. "Toplama, çarpmanın koordinatlarında bükülür" cümlesinin en yalın hâli bu: bükülme tek bir eğri, log(1 + e^h).
+
+![Şekil I](../fig/explainer-log-log-tr.png)
+
+*Şekil I. İki eksen de logaritmik; 2 ve 3'ten yapılmış oranlar için (|u|, |v| ≤ 12). Gri: ızgara. Mavi: log(z/x) = log(1 + e^h) eğrisi, yani x + y = z. Kırmızı: dört tam isabet, 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9 (kod bunları tam kesirlerle denetliyor). Turuncu: 0,004'ten yakın ıskalar.*
+
+Ayrıntı: makale §9 (Şekil 7–12; KS-34–KS-36 deneyleri).
+
 ## Yol ve üzerindeki altı fikir
 
 **tablo → boşluklar → bir kez saymak → spektrum → toplama lifi → buluşma → eksik boyut**
@@ -193,7 +207,7 @@ Ayrıntı: makale §5 ve §8.
 | 3 · Logaritma çarpmayı toplamaya çevirir: bütün tabloda ve 1'in çevresinde | Başlamadan önce; adım 2 ve 8 |
 | 4 · Tekrarla saymaktan bir kez saymaya: Möbius ve Fourier | Adım 3 ve 4 |
 | 5 · Büyüklüğe karşı bölünebilirlik | Adım 2 ve 6 |
-| 6 · Eksik boyut: iki işlem tek bir doğruda | Adım 5, 7 ve 8 |
+| 6 · Eksik boyut: iki işlem tek bir doğruda | Adım 5, 7, 8 ve 9 |
 
 ## Kendinizi sınayın
 
