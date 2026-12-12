@@ -28,6 +28,12 @@ description: "Çarpım Tablosunun İki Lifi makalesinin okuyucu anlatımı: soru
 
 *Şekil 1b (makaleden). Logaritmik koordinatlarda tablo: kırmızı çarpma lifi ij = 12 düz bir çizgi, mavi toplama lifi i + j = 14 bükülmüş.*
 
+![Şekil A](../fig/explainer-three-coordinates-tr.png)
+
+*Şekil A. Aynı tablo üç koordinatta. Normal: ızgara düzenli, toplama lifi düz. Logaritmik: çarpma lifi düz, toplama lifi bükülüyor ve ızgara sıkışıyor. (s, n) = (i + j, ij) koordinatında iki lif de düz, ama hücreler artık bir ızgara oluşturmuyor: köşegen s² = 4n parabolüne katlanıyor, toplama lifi boyunca bir adım n'yi bulunulan yere göre +11, +9, +7, … kadar değiştiriyor. Bükülme eğrilerden noktalara taşındı.*
+
+**Weil üzerine bir not.** (i, j) → (i + j, ij) dönüşümünün cebirsel geometride bir adı var: simetrik kare, yani bir eğrinin kendisiyle çarpımının iki çarpanın yer değiştirmesine göre bölümü. Şekil A'daki parabol köşegenin görüntüsü. Köşegen, Weil'in sonlu cisimler üzerindeki eğriler için Riemann hipotezi kanıtındaki iki nesneden biri. Öteki Frobenius'un grafiği, ve kanıt ikisinin C × C içinde nasıl kesiştiğine dayanıyor. Yani şekildeki kıvrım, Weil'in köşegeninin bir izi. Ama burada katlanan eğri doğru; noktaları i ve j tamsayıları, ve doğrunun bulunacak sıfırı yok. Weil'in yöntemi, zeta fonksiyonu incelenen eğrinin kendisini ister. ℤ için o eğri Spec ℤ, ve onun kendisiyle çarpımı yine Spec ℤ (makalenin 7. bölümü). Katlanacak bir yüzey yok. Şekil, Weil'in kullandığı işlemi yanlış eğri üzerinde gösteriyor. Doğru eğri üzerinde yapmak, eksik boyutun sağlayacağı şey.
+
 ## Rozetler nasıl okunur
 
 - <span class="badge thm">teorem</span> Kanıtlanmış, kaynaklı bir sonuç. Makalede kaynağı verilmiştir.
@@ -58,9 +64,9 @@ log p₁ + … + log p_k ≤ log |N|.
 
 Sol taraf *bölünebilirlik*, yani çarpma lifi; sağ taraf *büyüklük*, yani N'nin doğru üzerindeki yeri. İki tür bilgi karşılaşıyor. Erdős'ün biçimiyle: (n, 2n] aralığındaki her asal C(2n, n)'yi böler ve C(2n, n) < 4ⁿ; dolayısıyla o asalların log toplamı n log 4'ten küçük. Bu, Chebyshev'in asallar için üst sınırının çekirdeği. Depoda KS-09, bunu n ≤ 2000 için tam sayılarla kontrol etti.
 
-![Şekil A](../fig/explainer-divisibility-tr.png)
+![Şekil B](../fig/explainer-divisibility-tr.png)
 
-*Şekil A. Yeşil: (n, 2n] aralığındaki asalların çarpımının logu. Mavi: log C(2n, n). Kırmızı: n log 4. Yeşilin maviyi aşmaması bölünebilirlikten, mavinin kırmızıyı aşmaması büyüklükten geliyor; ikisi birlikte asallara bir üst sınır koyuyor. Karşılaştırmalar tam sayılarla yapıldı. `paper/fig/sekil_anlatim_bolunebilirlik.py` ile üretildi.*
+*Şekil B. Yeşil: (n, 2n] aralığındaki asalların çarpımının logu. Mavi: log C(2n, n). Kırmızı: n log 4. Yeşilin maviyi aşmaması bölünebilirlikten, mavinin kırmızıyı aşmaması büyüklükten geliyor; ikisi birlikte asallara bir üst sınır koyuyor. Karşılaştırmalar tam sayılarla yapıldı. `paper/fig/sekil_anlatim_bolunebilirlik.py` ile üretildi.*
 
 Ayrıntı: makale §6, "Büyüklüğe karşı bölünebilirlik".
 

@@ -28,6 +28,12 @@ description: "A reader's explainer for Two Fibers of the Multiplication Table: q
 
 *Figure 1b (from the paper). The table in logarithmic coordinates: the red multiplicative fiber ij = 12 is a straight line, the blue additive fiber i + j = 14 is bent.*
 
+![Figure A](../fig/explainer-three-coordinates-en.png)
+
+*Figure A. The same table in three coordinates. Ordinary: the grid is even and the additive fiber is straight. Logarithmic: the multiplicative fiber is straight, the additive one bends and the grid is squeezed. In (s, n) = (i + j, ij) both fibers are straight, but the cells no longer form a grid: the diagonal folds onto the parabola s² = 4n, and one step along the additive fiber changes n by +11, +9, +7, … depending on where one stands. The bending has moved from the curves into the points.*
+
+**A note on Weil.** The map (i, j) → (i + j, ij) has a name in algebraic geometry: it is the symmetric square, the quotient of the product of a curve with itself by the swap of the two factors. The parabola in Figure A is the image of the diagonal. The diagonal is one of the two objects in Weil's proof of the Riemann hypothesis for curves over finite fields. The other is the graph of the Frobenius, and the proof turns on how the two meet in C × C. So the fold in the figure is a trace of Weil's diagonal. But the curve folded here is the line, whose points are the integers i and j, and the line has no zeros to find. Weil's method needs the curve whose zeta function is being studied. For ℤ that curve is Spec ℤ, and its product with itself is Spec ℤ again (section 7 of the paper). There is no surface to fold. The figure shows the operation Weil used, on the wrong curve. Doing it on the right one is what the missing dimension would provide.
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
@@ -58,9 +64,9 @@ log p₁ + … + log p_k ≤ log |N|.
 
 The left side is *divisibility*, the multiplicative fiber; the right side is *size*, the position of N on the line. Two kinds of information meet. In Erdős's form: every prime in (n, 2n] divides C(2n, n), and C(2n, n) < 4ⁿ, so the sum of the logs of those primes is less than n log 4. This is the core of Chebyshev's upper bound for the primes. In the repository, KS-09 checked it in exact integers for n ≤ 2000.
 
-![Figure A](../fig/explainer-divisibility-en.png)
+![Figure B](../fig/explainer-divisibility-en.png)
 
-*Figure A. Green: log of the product of the primes in (n, 2n]. Blue: log C(2n, n). Red: n log 4. Green staying below blue is divisibility; blue staying below red is size; together they bound the primes from above. The comparisons are made in exact integers. Produced by `paper/fig/sekil_anlatim_bolunebilirlik.py`.*
+*Figure B. Green: log of the product of the primes in (n, 2n]. Blue: log C(2n, n). Red: n log 4. Green staying below blue is divisibility; blue staying below red is size; together they bound the primes from above. The comparisons are made in exact integers. Produced by `paper/fig/sekil_anlatim_bolunebilirlik.py`.*
 
 Details: paper §6, "Divisibility against size".
 
