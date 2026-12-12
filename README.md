@@ -4,7 +4,7 @@
 
 ## The paper
 
-**[Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory](https://xinmurat.github.io/sieve-to-spectrum/paper/en/two-fibers.html)** ([Markdown](paper/en/two-fibers.md) · [Turkish reading version](paper/tr/iki-lif.md)). The results of this repository, written up as one expository article: seven sections, five figures, every figure produced by a script in `paper/fig/`. Draft; no new theorem is claimed.
+**[Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory](https://xinmurat.github.io/sieve-to-spectrum/paper/en/two-fibers.html)** ([Markdown](paper/en/two-fibers.md) · [Turkish reading version](paper/tr/iki-lif.md)). The results of this repository, written up as one expository article: eight sections, six figures, every figure produced by a script in `paper/fig/`. Draft; no new theorem is claimed.
 
 ## From a Multiplication Table to Riemann's Zeros
 

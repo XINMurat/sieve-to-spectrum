@@ -14,7 +14,7 @@ description: "A map of classical prime number theory built from one multiplicati
 
 ## Abstract (draft)
 
-The multiplication table carries two families of level sets: the *multiplicative fibers* {(i, j) : ij = n} and the *additive fibers* {(i, j) : i + j = s}. We show how a large part of classical prime number theory can be organized as questions about these two fibers. The primes are the gaps of the multiplicative fibers; counting those fibers leads to the divisor function, the Erdős multiplication-table problem, Möbius inversion, the Euler product and the zeros of the zeta function, which reappear at half height in the average of the radical. The additive fibers lead to Goldbach and the Hardy–Littlewood singular series. The hard problems sit where the two fibers meet: the abc conjecture, its polynomial analogue Mason–Stothers, and Pasten's arithmetic derivatives. We end with the reason the proofs exist only over function fields: there the multiplication table is a surface, and over ℤ it is not. **No result in this article is new.** What we offer is a single object from which these results can be derived, with short computations that the reader can run.
+The multiplication table carries two families of level sets: the *multiplicative fibers* {(i, j) : ij = n} and the *additive fibers* {(i, j) : i + j = s}. We show how a large part of classical prime number theory can be organized as questions about these two fibers. The primes are the gaps of the multiplicative fibers; counting those fibers leads to the divisor function, the Erdős multiplication-table problem, Möbius inversion, the Euler product and the zeros of the zeta function, which reappear at half height in the average of the radical. The additive fibers lead to Goldbach and the Hardy–Littlewood singular series. The hard problems sit where the two fibers meet: the abc conjecture, its polynomial analogue Mason–Stothers, and Pasten's arithmetic derivatives. We end with the reason the proofs exist only over function fields: there the multiplication table is a surface, and over ℤ it is not. The same pattern recurs up a ladder of seven rungs, from the divisor function to the Langlands program; in the pair correlation of the zeros, the primes give the ramp and the Hardy–Littlewood prime pairs the plateau. **No result in this article is new.** What we offer is a single object from which these results can be derived, with short computations that the reader can run.
 
 ## Plan of the paper
 
@@ -27,6 +27,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 5 | Additive fibers | Goldbach fiber; Hardy–Littlewood; no zeros in the pointwise remainder (Fujii's average does carry them); moiré bands; Erdős–Szemerédi | Fig. 4: comet, comet / HL, moiré bands | 04, 24 |
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
+| 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -294,7 +295,7 @@ The product does not add a dimension. There is no surface, no diagonal inside it
 
 **The absolute shtuka.** Over function fields there is a further tool. Drinfeld's shtukas [Drinfeld 1974, 1987] are objects on products like C × C in which the Frobenius acts on one factor only. They are the engine of the Langlands correspondence for function fields [L. Lafforgue 2002; V. Lafforgue 2018]. An "absolute" version for ℤ, a shtuka over Spec ℤ ×_{𝔽₁} Spec ℤ, would need the product that collapses above to have a second dimension when taken over 𝔽₁. This is a hope rather than a construction, and we do not try to survey the proposals. It is, however, the precise form of the question that started the work behind this paper: whether the integers are the "shadow" of a richer two-dimensional object, in which the two fibers of the multiplication table would be two coordinates instead of two incompatible structures on one line.
 
-**The map, in one picture.** Collecting the sections:
+**The map, in one picture.** Collecting the sections (Section 8 adds the last row):
 
 | Question asked of the table | Classical answer | Section |
 |---|---|---|
@@ -305,9 +306,35 @@ The product does not add a dimension. There is no surface, no diagonal inside it
 | How do the gaps meet the additive fibers? | Goldbach; Hardy–Littlewood; no zeros | 5 |
 | How do both fibers constrain one triple? | abc; Mason–Stothers over function fields; Pasten | 6 |
 | Why do the proofs exist only over function fields? | C × C and the derivative; Spec ℤ has no second dimension; 𝔽₁ | 7 |
+| Does the pattern repeat up the ladder? | Pair correlation: ramp from primes, plateau from prime pairs; additive side missing or function-field-only | 8 |
 
 Every row is classical. What the table adds is that all of them are questions about the same object, and that the hard ones are hard for the same reason: the integers carry two structures, and no single coordinate makes both of them simple. That is the whole map; the open problems are the places where it has no road.
 
+
+## 8. The two fibers up the ladder
+
+The repository behind this paper arranges the same material as a ladder of seven rungs, each obtained from the one below by asking what produces it: the product (the divisor function d(n)), the phase (Fourier analysis in u = log x), the statistics of the zeros (the torus and random matrices), the zero set itself, an operator whose eigenvalues would be the zeros (Hilbert–Pólya), families of L-functions (Katz–Sarnak), and the Langlands program. Sections 1–4 climbed this ladder along the multiplicative fiber. Here we ask, rung by rung, what the additive fiber corresponds to.
+
+| Rung | Multiplicative side | Additive counterpart | Status |
+|---|---|---|---|
+| Phase | Explicit formula; zeros in the spectrum (§3) | The Hardy–Littlewood circle method | Classical; the main tool for Goldbach |
+| Zero statistics | Montgomery's pair correlation | Hardy–Littlewood for prime pairs p, p + h | Heuristic link (Bogomolny–Keating); demonstrated below |
+| Zero set | Waves in ψ(x) | Zeros in the average of the Goldbach count (Fujii, §5) | Theorem on RH |
+| Operator | A self-adjoint operator with the zeros as eigenvalues | None known | The operator itself is unknown |
+| Family | Katz–Sarnak symmetry types | Exponential sums mixing additive and multiplicative characters | Complete over finite fields [Deligne 1980]; not over ℤ |
+| Langlands | L-functions and functoriality | Shifted convolution sums; sums of Kloosterman sums via Kuznetsov's formula | Partial; binary Goldbach lies outside |
+
+**Where the fibers meet among the zeros.** Montgomery [Montgomery 1973] computed, assuming the Riemann hypothesis, the pair correlation of the zeros through its Fourier transform, the form factor F(α), for |α| < 1, and conjectured the rest. In that range the computation uses the primes one at a time: it is the "diagonal" term, a statement about the multiplicative fiber. He conjectured F(α) = 1 for |α| ≥ 1, which together with his theorem gives the pair correlation 1 − (sin πu/πu)² of the eigenvalues of random Hermitian matrices (GUE). Bogomolny and Keating [Bogomolny–Keating 1996] showed that this missing part follows, heuristically, from the Hardy–Littlewood conjecture for prime pairs p and p + h. That conjecture is a statement about the fibers of the difference j − i = h, the other family of lines in the table, with the same singular series as Goldbach's. So the plateau of the form factor is where an additive question about primes enters the statistics of the zeros. Goldston and Montgomery [Goldston–Montgomery 1987] made one direction of this precise: on the Riemann hypothesis, Montgomery's conjecture is equivalent to an estimate for the variance of primes in short intervals.
+
+Figure 6 shows both pieces for the 22 491 zeros with 0 < γ ≤ 20 000, computed from the Riemann–Siegel formula and checked against the exact zero count. Panel (a): the pair correlation, measured in units of the mean spacing, follows the GUE curve (mean absolute deviation 0.029) and not the value 1 of independent points (deviation 0.176). Panel (b): the form factor rises along the ramp K(τ) = τ and then stays at 1 (mean 1.009 on 1.2 ≤ τ ≤ 2.5); the grey squares are the same statistic for ten random GUE matrices. The largest departures sit just above τ = 1. Corrections of this kind at low height are known [Bogomolny–Keating 1996], but we did not test them. All of this was found numerically by Odlyzko [Odlyzko 1987] far higher up, and none of it is new; what the ladder adds is where to file it. The ramp is the multiplicative fiber; the plateau is the additive one; and the only route between them that we know runs through a conjecture.
+
+![Figure 6](../fig/figure6-en.png)
+
+*Figure 6.* (a) Pair correlation of the zeros of ζ with 0 < γ ≤ 20 000 (bars), against the GUE prediction 1 − (sin πu/πu)² (red) and independent points (dashed). (b) Form factor K(τ) = N⁻¹|Σ e^{2πiτx_n}|², averaged in bins of width 0.05, for the zeros (blue) and for ten GUE matrices (grey). The ramp τ < 1 comes from the primes one at a time; the plateau τ > 1 is the part derived from the Hardy–Littlewood prime-pair conjecture. Produced by `paper/fig/sekil6_cift_korelasyon.py` from the output of `code/tohum17_cift_korelasyon.py`.
+
+**The other rungs.** At the operator rung there is no additive counterpart because there is not yet an operator; the proposal H = xp of Berry and Keating [Berry–Keating 1999] is a guide, not a construction. At the family rung the counterpart is complete, but only over finite fields: there, sums that mix an additive and a multiplicative character are controlled by Deligne's theorem [Deligne 1980], and the families of Katz and Sarnak [Katz–Sarnak 1999] are built on the same cohomology. At the top rung, Kuznetsov's formula [Kuznetsov 1981] turns sums of Kloosterman sums, an additive object, into spectral data of automorphic forms, and shifted sums Σ a(n)a(n + h) are the standard way additive shifts enter. None of these reaches the binary Goldbach problem.
+
+**The pattern.** On every rung the multiplicative side has grown into a program. The additive side is a heuristic (zero statistics), a theorem only over function fields (families), a partial spectral transfer (Langlands), or absent (operator). This is the observation of Section 7 repeated along the ladder, and it is an observation, not a tested claim. If the two fibers were two coordinates of one object, as the absolute shtuka of Section 7 would require, one would expect the additive column of this table to fill in at the same rungs as the multiplicative one. It has filled in only where a second dimension is available.
 
 ## A note on method (draft)
 
@@ -317,9 +344,12 @@ The computations behind this article were preregistered: predictions, thresholds
 
 - V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
 - E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
+- M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
+- E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
+- P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
 - V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
 - V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
@@ -330,10 +360,13 @@ The computations behind this article were preregistered: predictions, thresholds
 - A. Fujii, An additive problem of prime numbers, *Acta Arith.* 58 (1991), 173–179.
 - A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Pure and Applied Mathematics 278, Chapman & Hall/CRC, 2006.
 - J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
+- D. A. Goldston and H. L. Montgomery, Pair correlation of zeros and primes in short intervals, in *Analytic Number Theory and Diophantine Problems*, Progr. Math., Birkhäuser, 1987, 183–203.
 - O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
 - X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height, preprint, 2004, http://numbers.computation.free.fr/Constants/Miscellaneous/zetazeros1e13-1e24.pdf
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
 - G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
+- N. M. Katz and P. Sarnak, Zeroes of zeta functions and symmetry, *Bull. Amer. Math. Soc.* 36 (1999), 1–26.
+- N. V. Kuznetsov, Petersson's conjecture for cusp forms of weight zero and Linnik's conjecture. Sums of Kloosterman sums, *Math. USSR-Sb.* 39 (1981), 299–342.
 - Laurent Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, *Invent. Math.* 147 (2002), 1–241.
 - Vincent Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale, *J. Amer. Math. Soc.* 31 (2018), 719–891.
 - R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
@@ -342,14 +375,16 @@ The computations behind this article were preregistered: predictions, thresholds
 - Yu. I. Manin, Lectures on zeta functions and motives (according to Deninger and Kurokawa), *Astérisque* 228 (1995), 121–163.
 - R. C. Mason, *Diophantine Equations over Function Fields*, London Math. Soc. Lecture Note Series 96, Cambridge University Press, 1984, doi:10.1017/CBO9780511752490.
 - D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
+- H. L. Montgomery, The pair correlation of zeros of the zeta function, in *Analytic Number Theory*, Proc. Sympos. Pure Math. 24, Amer. Math. Soc., 1973, 181–193.
+- A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, *Math. Comp.* 48 (1987), 273–308.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
-- H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
-- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
-- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, November 1859.
 - T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
+- H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
+- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, November 1859.
 - N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
 - W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370, doi:10.1093/qmath/32.3.349.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
 - J. Tits, Sur les analogues algébriques des groupes semi-simples complexes, in *Colloque d'algèbre supérieure*, Bruxelles 1956, Centre Belge de Recherches Mathématiques, Louvain, 1957.
 - V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.

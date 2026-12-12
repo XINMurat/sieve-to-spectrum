@@ -20,7 +20,8 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 - toplama lifleri Goldbach'a ve Hardy–Littlewood tekil serisine götürür;
 - radikallerin ortalaması aynı sıfırları yarı yükseklikte taşır;
 - zor problemler iki lifin buluştuğu yerde durur: abc sanısı, onun polinom karşılığı Mason–Stothers, ve Pasten'in aritmetik türevleri;
-- ispatların neden yalnızca fonksiyon cisimlerinde var olduğu: orada çarpım tablosu bir yüzey, ℤ'de değil.
+- ispatların neden yalnızca fonksiyon cisimlerinde var olduğu: orada çarpım tablosu bir yüzey, ℤ'de değil;
+- aynı desen bölen fonksiyonundan Langlands programına uzanan yedi basamaklı merdivende tekrarlanıyor: sıfırların çift korelasyonunda rampayı asallar, platoyu Hardy–Littlewood asal çiftleri veriyor.
 
 **Bu yazıdaki hiçbir sonuç yeni değildir.** Sunulan şey, bu sonuçların türetilebildiği tek bir nesne ve okurun kendisinin koşturabileceği kısa hesaplardır.
 
@@ -35,6 +36,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 5 | Toplama lifleri | Goldbach lifi; Hardy–Littlewood; noktasal kalanda sıfır yok (Fujii'nin ortalaması taşıyor); moiré bantları; Erdős–Szemerédi | Şekil 4: kuyruklu yıldız, yıldız / HL, moiré bantları | 04, 24 |
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
+| 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -302,7 +304,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 
 **Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi?
 
-**Harita, tek bir resimde.** Bölümleri bir araya toplarsak:
+**Harita, tek bir resimde.** Bölümleri bir araya toplarsak (son satırı 8. bölüm ekliyor):
 
 | Tabloya sorulan soru | Klasik cevap | Bölüm |
 |---|---|---|
@@ -313,9 +315,35 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 | Boşluklar toplama lifleriyle nasıl kesişiyor? | Goldbach; Hardy–Littlewood; sıfır yok | 5 |
 | İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
 | İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
+| Desen merdivenin üst basamaklarında da tekrarlanıyor mu? | Çift korelasyon: rampa asallardan, plato asal çiftlerinden; toplama tarafı ya eksik ya yalnızca fonksiyon cisimlerinde | 8 |
 
 Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden basit yapmıyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
+
+## 8. Merdivende iki lif
+
+Bu yazının arkasındaki depo aynı malzemeyi yedi basamaklı bir merdiven olarak düzenliyor. Her basamak, bir alttakinin "bunu ne üretir?" sorusuyla elde ediliyor: çarpım (bölen fonksiyonu d(n)), faz (u = log x'te Fourier analizi), sıfırların istatistiği (torus ve rastgele matrisler), sıfır kümesinin kendisi, özdeğerleri sıfırlar olacak bir operatör (Hilbert–Pólya), L-fonksiyonu aileleri (Katz–Sarnak) ve Langlands programı. 1–4. bölümler bu merdiveni çarpma lifi boyunca tırmandı. Burada her basamakta toplama lifinin neye karşılık geldiğini soruyoruz.
+
+| Basamak | Çarpma tarafı | Toplama tarafının karşılığı | Durum |
+|---|---|---|---|
+| Faz | Açık formül; spektrumdaki sıfırlar (§3) | Hardy–Littlewood daire yöntemi | Klasik; Goldbach'ın ana aracı |
+| Sıfır istatistiği | Montgomery'nin çift korelasyonu | p, p + h asal çiftleri için Hardy–Littlewood | Sezgisel bağ (Bogomolny–Keating); aşağıda gösteriliyor |
+| Sıfır kümesi | ψ(x)'teki dalgalar | Goldbach sayısının ortalamasındaki sıfırlar (Fujii, §5) | RH altında teorem |
+| Operatör | Özdeğerleri sıfırlar olan öz-eşlenik bir operatör | Bilinen yok | Operatörün kendisi bilinmiyor |
+| Aile | Katz–Sarnak simetri tipleri | Toplamsal ve çarpımsal karakterleri karıştıran üstel toplamlar | Sonlu cisimlerde tam [Deligne 1980]; ℤ'de değil |
+| Langlands | L-fonksiyonları ve işlevsellik | Kaydırılmış konvolüsyon toplamları; Kuznetsov formülüyle Kloosterman toplamlarının toplamları | Kısmi; ikili Goldbach dışarıda |
+
+**Sıfırlar arasında liflerin buluştuğu yer.** Montgomery [Montgomery 1973], Riemann hipotezini varsayarak, sıfırların çift korelasyonunu Fourier dönüşümü olan form faktörü F(α) üzerinden |α| < 1 için hesapladı, gerisini de sanı olarak ortaya koydu. Bu aralıkta hesap asalları tek tek kullanıyor: "köşegen" terim, yani çarpma lifi hakkında bir ifade. |α| ≥ 1 için F(α) = 1 olduğunu öne sürdü; bu, teoremiyle birlikte rastgele Hermitsel matrislerin (GUE) özdeğerlerinin çift korelasyonunu, 1 − (sin πu/πu)²'yi veriyor. Bogomolny ve Keating [Bogomolny–Keating 1996], eksik parçanın p ve p + h asal çiftleri için Hardy–Littlewood sanısından, sezgisel olarak, çıktığını gösterdi. O sanı, tablodaki öteki doğru ailesinin, j − i = h farkının lifleri hakkında bir ifade, ve tekil serisi Goldbach'ınkiyle aynı biçimde. Yani form faktörünün platosu, asallar hakkındaki bir toplama sorusunun sıfırların istatistiğine girdiği yer. Goldston ve Montgomery [Goldston–Montgomery 1987] bunun bir yönünü kesinleştirdi: Riemann hipotezi altında Montgomery'nin sanısı, kısa aralıklardaki asalların varyansı için bir tahmine denk.
+
+Şekil 6, 0 < γ ≤ 20 000 aralığındaki 22 491 sıfır için iki parçayı da gösteriyor; sıfırlar Riemann–Siegel formülüyle hesaplandı ve tam sıfır sayımıyla karşılaştırıldı. (a) paneli: ortalama aralık biriminde ölçülen çift korelasyon GUE eğrisini izliyor (ortalama mutlak sapma 0,029), bağımsız noktaların 1 değerini değil (sapma 0,176). (b) paneli: form faktörü K(τ) = τ rampası boyunca yükseliyor, sonra 1'de kalıyor (1,2 ≤ τ ≤ 2,5'te ortalama 1,009); gri kareler aynı istatistiğin on rastgele GUE matrisi için değerleri. En büyük sapmalar τ = 1'in hemen üstünde. Düşük yükseklikte bu türden düzeltmeler biliniyor [Bogomolny–Keating 1996], ama biz bunları sınamadık. Bunların hepsini Odlyzko [Odlyzko 1987] çok daha yukarıda sayısal olarak buldu, ve hiçbiri yeni değil; merdivenin eklediği, bunun nereye konacağı. Rampa çarpma lifi, plato toplama lifi; ikisi arasında bildiğimiz tek yol bir sanıdan geçiyor.
+
+![Şekil 6](../fig/figure6-tr.png)
+
+*Şekil 6.* (a) 0 < γ ≤ 20 000 aralığındaki ζ sıfırlarının çift korelasyonu (çubuklar); GUE tahmini 1 − (sin πu/πu)² (kırmızı) ve bağımsız noktalar (kesikli) ile. (b) Form faktörü K(τ) = N⁻¹|Σ e^{2πiτx_n}|², 0,05 genişliğinde bölmelerde ortalanmış; sıfırlar (mavi) ve on GUE matrisi (gri). τ < 1 rampası asallardan tek tek geliyor; τ > 1 platosu, Hardy–Littlewood asal çifti sanısından türetilen kısım. `code/tohum17_cift_korelasyon.py` çıktısından `paper/fig/sekil6_cift_korelasyon.py` ile üretildi.
+
+**Öteki basamaklar.** Operatör basamağında toplama karşılığı yok, çünkü henüz bir operatör yok; Berry ve Keating'in H = xp önerisi [Berry–Keating 1999] bir kılavuz, bir inşa değil. Aile basamağında karşılık tam, ama yalnızca sonlu cisimlerde: orada bir toplamsal ve bir çarpımsal karakteri karıştıran toplamlar Deligne teoremiyle [Deligne 1980] denetleniyor, Katz ve Sarnak'ın aileleri [Katz–Sarnak 1999] de aynı kohomoloji üzerine kurulu. En üst basamakta Kuznetsov formülü [Kuznetsov 1981], bir toplama nesnesi olan Kloosterman toplamlarının toplamlarını otomorf formların spektral verisine çeviriyor, ve Σ a(n)a(n + h) kaydırılmış toplamları toplamsal kaymaların standart giriş yolu. Bunların hiçbiri ikili Goldbach problemine ulaşmıyor.
+
+**Desen.** Her basamakta çarpma tarafı bir programa dönüşmüş. Toplama tarafı ise ya bir sezgi (sıfır istatistiği), ya yalnızca fonksiyon cisimlerinde bir teorem (aile), ya kısmi bir spektral aktarım (Langlands), ya da yok (operatör). Bu, 7. bölümün gözleminin merdiven boyunca tekrarı, ve bir gözlem, sınanmış bir iddia değil. İki lif, 7. bölümdeki mutlak shtuka'nın gerektirdiği gibi tek bir nesnenin iki koordinatı olsaydı, bu tablonun toplama sütununun çarpma sütunuyla aynı basamaklarda dolması beklenirdi. Yalnızca ikinci bir boyutun bulunduğu yerde doldu.
 
 ## Yöntem üzerine bir not (taslak)
 
@@ -327,9 +355,12 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 
 - V. Ramaswami Aiyar, Sundaram's sieve for prime numbers, *The Mathematics Student* 2 (1934), no. 2, 73.
 - E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
+- M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
+- E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
+- P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
 - V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
 - V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
@@ -340,10 +371,13 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - A. Fujii, An additive problem of prime numbers, *Acta Arith.* 58 (1991), 173–179.
 - A. Geroldinger and F. Halter-Koch, *Non-Unique Factorizations: Algebraic, Combinatorial and Analytic Theory*, Pure and Applied Mathematics 278, Chapman & Hall/CRC, 2006.
 - J. W. L. Glaisher, On the sums of the inverse powers of the prime numbers, *Quart. J. Pure Appl. Math.* 25 (1891), 347–362.
+- D. A. Goldston and H. L. Montgomery, Pair correlation of zeros and primes in short intervals, in *Analytic Number Theory and Diophantine Problems*, Progr. Math., Birkhäuser, 1987, 183–203.
 - O. Gorodetsky, K. Matomäki, M. Radziwiłł and B. Rodgers, On the variance of squarefree integers in short intervals and arithmetic progressions, *Geom. Funct. Anal.* 31 (2021), 111–149; arXiv:2006.04060.
 - X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height, preprint, 2004, http://numbers.computation.free.fr/Constants/Miscellaneous/zetazeros1e13-1e24.pdf
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
 - G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
+- N. M. Katz and P. Sarnak, Zeroes of zeta functions and symmetry, *Bull. Amer. Math. Soc.* 36 (1999), 1–26.
+- N. V. Kuznetsov, Petersson's conjecture for cusp forms of weight zero and Linnik's conjecture. Sums of Kloosterman sums, *Math. USSR-Sb.* 39 (1981), 299–342.
 - Laurent Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, *Invent. Math.* 147 (2002), 1–241.
 - Vincent Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale, *J. Amer. Math. Soc.* 31 (2018), 719–891.
 - R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
@@ -352,14 +386,16 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - Yu. I. Manin, Lectures on zeta functions and motives (according to Deninger and Kurokawa), *Astérisque* 228 (1995), 121–163.
 - R. C. Mason, *Diophantine Equations over Function Fields*, London Math. Soc. Lecture Note Series 96, Cambridge University Press, 1984, doi:10.1017/CBO9780511752490.
 - D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
+- H. L. Montgomery, The pair correlation of zeros of the zeta function, in *Analytic Number Theory*, Proc. Sympos. Pure Math. 24, Amer. Math. Soc., 1973, 181–193.
+- A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, *Math. Comp.* 48 (1987), 273–308.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
-- H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
-- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
-- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, November 1859.
 - T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
+- H. Pasten, Arithmetic derivatives through geometry of numbers, *Canad. Math. Bull.* 65 (2022), no. 4, 906–923; arXiv:2106.16165.
+- B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, November 1859.
 - N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
 - W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370, doi:10.1093/qmath/32.3.349.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
 - J. Tits, Sur les analogues algébriques des groupes semi-simples complexes, in *Colloque d'algèbre supérieure*, Bruxelles 1956, Centre Belge de Recherches Mathématiques, Louvain, 1957.
 - V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
+- C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.
