@@ -28,7 +28,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
-| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Explainer Figs. A, C–G | KS-26–34 |
+| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–10: three charts, Fermat quotients, S-units, the common factor | KS-26–34 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -346,6 +346,14 @@ This section gathers what the later experiments and the figures of the reader's 
 
 **The bending is moved, not removed.** Section 1 noted that ordinary coordinates make addition a translation and logarithmic ones make multiplication a translation. Two further charts confirm the pattern. In (s, n) = (i + j, ij) both families of fibers are straight lines, but the cells stop forming a grid. The table is folded along the diagonal, and a step along an additive fiber changes n by an amount that depends on the position. In exponent coordinates, where 2^a·3^b·… sits at (a, b, …), multiplication is a translation along a separate axis for each prime. The ordinary logarithm and the Fermat quotient of each prime are straight projections of that space. Addition, on the other hand, survives there only at isolated points. Among numbers built from 2 and 3 there are exactly four sums x + y = z without a common factor: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 and 1 + 8 = 9. Without the prime 2 there are none, since odd plus odd is even. With more primes there are more such sums but still finitely many, which is the classical S-unit equation. They are also the source of the highest-quality abc triples of Section 6, for example 3 + 125 = 128 at quality 1.43. Every chart we tried straightens one operation at the cost of the other, as curves, as a grid or as isolated points.
 
+![Figure 7](../fig/explainer-three-coordinates-en.png)
+
+*Figure 7.* The cells i, j ≤ 13 in three charts, with the additive fiber i + j = 14 (blue) and the multiplicative fiber ij = 12 (red). Ordinary: addition is straight. Logarithmic: multiplication is straight and the grid is squeezed. (s, n) = (i + j, ij): both fibers are straight lines, the diagonal folds onto the parabola s² = 4n, and steps along the additive fiber change n by +11, +9, +7, … Produced by `paper/fig/sekil_anlatim_uc_koordinat.py`.
+
+![Figure 8](../fig/explainer-s-units-en.png)
+
+*Figure 8.* Exponent coordinates for the numbers 2^a·3^b. Left: multiplication by 6 is the step (1, 1), and the Fermat quotient of 101 is a plane wave. Right: the only sums x + y = z without a common factor are 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 and 1 + 8 = 9 (thick); thin lines are the same sums multiplied by 6, 36, 216 and 1296. The script checks the list for a < 36, b < 24. Produced by `paper/fig/sekil_anlatim_s_birim.py`.
+
 **Coarse statistics see a multiplicative structure, not the primes.** Several preregistered experiments asked whether a matrix or table built from the fibers carries an imprint of the actual primes.
 - The Hankel matrix 1_{a+b prime} has Poisson-like spacings, like Cramér models (KS-27).
 - The symmetrised Dirichlet section of Λ first seemed to deviate, but matched controls absorbed the deviation (KS-29, KS-30).
@@ -355,7 +363,15 @@ This section gathers what the later experiments and the figures of the reader's 
 
 What does see the zeros is of a different kind: the explicit formula and averages (Sections 3–5), the additive convolution operator whose spectrum is the singular series (KS-26), and the shift operator of the prime signal (KS-28). The identity of the primes lies in the fine structure of the table, below what simple spectral statistics resolve.
 
-**The missing dimension in one sentence.** Weil's proof needs two distinct objects on C × C, the diagonal and the graph of the Frobenius, and it counts their intersection. On the integers, Fermat's little theorem gives i^p ≡ i (mod p), so modulo p the Frobenius fixes every cell and its graph falls on the diagonal. What separates the two is the Fermat quotient (i^p − i)/p. This is Buium's p-derivative of Section 7, and it exists for one prime at a time. For each p it is a logarithm, q_p(ab) ≡ q_p(a) + q_p(b) (mod p), but the logarithms of different primes do not bind to one another. The repetition visible in the exponent charts is a third direction. It is the common factor of a sum, which is multiplication again. The missing dimension, stated in the terms of this paper, would be a second arithmetic direction, independent of multiplication, in which the logarithms of all primes become one object. This is the object that the programs mentioned in Section 7 look for. The table does not supply it. The table shows, by elementary means, that this is the point where every one of our attempts stops.
+![Figure 9](../fig/explainer-fermat-quotient-en.png)
+
+*Figure 9.* Fermat quotients q_p(i) = (i^(p−1) − 1)/p mod p. Left: i ≤ 120 against primes p ≤ 400; each row is a logarithm modulo p, and the rows together look like noise. Right: q_p(2)/p for p ≤ 4000, evenly spread, zero only at the Wieferich primes 1093 and 3511. The script checks q_p(ab) ≡ q_p(a) + q_p(b). Produced by `paper/fig/sekil_anlatim_fermat.py`.
+
+**The missing dimension in one sentence.** Weil's proof needs two distinct objects on C × C, the diagonal and the graph of the Frobenius, and it counts their intersection. On the integers, Fermat's little theorem gives i^p ≡ i (mod p), so modulo p the Frobenius fixes every cell and its graph falls on the diagonal. What separates the two is the Fermat quotient (i^p − i)/p. This is Buium's p-derivative of Section 7, and it exists for one prime at a time. For each p it is a logarithm, q_p(ab) ≡ q_p(a) + q_p(b) (mod p), but the logarithms of different primes do not bind to one another. The repetition visible in the exponent charts is a third direction. It is the common factor of a sum, which is multiplication again (Figure 10). The missing dimension, stated in the terms of this paper, would be a second arithmetic direction, independent of multiplication, in which the logarithms of all primes become one object. This is the object that the programs mentioned in Section 7 look for. The table does not supply it. The table shows, by elementary means, that this is the point where every one of our attempts stops.
+
+![Figure 10](../fig/explainer-s-unit-scale-en.png)
+
+*Figure 10.* Left: for {2, 3} each sum is one of four types times a common factor 2^u·3^v, so the copies of Figure 8 fill a lattice; the repetition is periodic, not fractal. Right: dividing out the common factor puts every copy at one of a few points x/z on the line x/z + y/z = 1, for {2, 3} and for {2, 3, 5} (17 sums found up to 10⁹). Produced by `paper/fig/sekil_anlatim_s_birim_aileler.py`.
 
 ## A note on method (draft)
 

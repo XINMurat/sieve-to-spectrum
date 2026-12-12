@@ -37,7 +37,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Anlatım Şekil A, C–G | KS-26–34 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–10: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan | KS-26–34 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -355,6 +355,14 @@ Bu bölüm, sonraki deneylerin ve okur için hazırlanan anlatım sayfasındaki 
 
 **Bükülme ortadan kalkmıyor, yer değiştiriyor.** 1. bölümde, olağan koordinatların toplamayı, logaritmik koordinatların ise çarpmayı bir ötelemeye çevirdiğini not etmiştik. İki ayrı koordinat sistemi daha aynı deseni doğruluyor. (s, n) = (i + j, ij) koordinatlarında iki lif ailesi de düz çizgi, ama hücreler artık bir ızgara oluşturmuyor. Tablo köşegen boyunca katlanıyor, ve bir toplama lifi boyunca bir adım n'yi bulunulan yere bağlı bir miktar kadar değiştiriyor. Üs koordinatlarında 2^a·3^b·… sayısı (a, b, …) noktasında duruyor. Orada çarpma, her asal için ayrı bir eksen boyunca bir öteleme. Olağan logaritma ve her asalın Fermat bölümü bu uzayın düz izdüşümleri. Toplama ise orada yalnızca dağınık noktalarda ayakta kalıyor. 2 ve 3'ten yapılmış sayılar arasında ortak çarpanı olmayan tam dört x + y = z toplamı var: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9. 2 asalı olmadan hiç yok, çünkü tek artı tek çifttir. Daha çok asalla bu toplamların sayısı artıyor ama yine sonlu kalıyor; bu, klasik S-birim denklemi. Bu toplamlar aynı zamanda 6. bölümdeki en yüksek kaliteli abc üçlülerinin kaynağı; örneğin 3 + 125 = 128'in kalitesi 1,43. Denediğimiz her koordinat bir işlemi ötekinin pahasına düzleştiriyor; bedel eğrilerde, ızgarada ya da dağınık noktalarda ödeniyor.
 
+![Şekil 7](../fig/explainer-three-coordinates-tr.png)
+
+*Şekil 7.* i, j ≤ 13 hücreleri üç koordinatta; toplama lifi i + j = 14 (mavi) ve çarpma lifi ij = 12 (kırmızı). Olağan: toplama düz. Logaritmik: çarpma düz, ızgara sıkışıyor. (s, n) = (i + j, ij): iki lif de düz çizgi, köşegen s² = 4n parabolüne katlanıyor, toplama lifi boyunca adımlar n'yi +11, +9, +7, … kadar değiştiriyor. `paper/fig/sekil_anlatim_uc_koordinat.py` ile üretildi.
+
+![Şekil 8](../fig/explainer-s-units-tr.png)
+
+*Şekil 8.* 2^a·3^b sayıları için üs koordinatları. Sol: 6 ile çarpmak (1, 1) adımı, 101'in Fermat bölümü bir düzlem dalgası. Sağ: ortak çarpanı olmayan x + y = z toplamları yalnızca 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9 (kalın); ince çizgiler aynı toplamların 6, 36, 216 ve 1296 ile çarpılmışı. Kod listeyi a < 36, b < 24 için denetliyor. `paper/fig/sekil_anlatim_s_birim.py` ile üretildi.
+
 **Kaba istatistikler asalları değil, bir çarpma yapısını görüyor.** Önceden kaydedilmiş birkaç deney, liflerden kurulan bir matrisin ya da tablonun gerçek asalların izini taşıyıp taşımadığını sordu.
 - 1_{a+b asal} Hankel matrisinin aralıkları Poisson benzeri, Cramér modelleri gibi (KS-27).
 - Λ'nın simetrikleştirilmiş Dirichlet kesiti önce sapıyor gibi göründü, ama eşlenmiş kontroller sapmayı soğurdu (KS-29, KS-30).
@@ -364,7 +372,15 @@ Bu bölüm, sonraki deneylerin ve okur için hazırlanan anlatım sayfasındaki 
 
 Sıfırları gören araçlar başka türden: açık formül ve ortalamalar (3–5. bölümler), spektrumu tekil seri olan toplamsal konvolüsyon operatörü (KS-26), ve asal sinyalinin kaydırma operatörü (KS-28). Asalların kimliği tablonun ince yapısında duruyor, basit spektral istatistiklerin çözebildiği düzeyin altında.
 
-**Eksik boyut tek cümlede.** Weil'in kanıtı C × C üzerinde birbirinden ayrı iki nesneye ihtiyaç duyar, köşegen ve Frobenius'un grafiği, ve ikisinin kesişimini sayar. Tamsayılarda Fermat'nın küçük teoremi i^p ≡ i (mod p) verir. Yani mod p'de Frobenius her hücreyi yerinde bırakır ve grafiği köşegenin üstüne düşer. İkisini ayıran şey Fermat bölümü (i^p − i)/p. Bu, 7. bölümdeki Buium'un p-türevi, ve her seferinde tek bir asal için var. Her p için bir logaritma, q_p(ab) ≡ q_p(a) + q_p(b) (mod p), ama farklı asalların logaritmaları birbirine bağlanmıyor. Üs koordinatlarında görülen tekrar gerçekten üçüncü bir yön. O yön bir toplamın ortak çarpanı, yani yine çarpmanın kendisi. Bu yazının terimleriyle eksik boyut şu olurdu: çarpmadan bağımsız, bütün asalların logaritmalarının tek bir nesne olduğu ikinci bir aritmetik yön. 7. bölümde anılan programların aradığı nesne bu. Tablo onu vermiyor. Tablonun gösterdiği, elementer yollarla, denemelerimizin her birinin tam bu noktada durduğu.
+![Şekil 9](../fig/explainer-fermat-quotient-tr.png)
+
+*Şekil 9.* Fermat bölümleri q_p(i) = (i^(p−1) − 1)/p mod p. Sol: i ≤ 120, p ≤ 400 asalları; her satır mod p'de bir logaritma, satırlar birlikte gürültü gibi görünüyor. Sağ: p ≤ 4000 için q_p(2)/p; düzgün dağılıyor, yalnızca Wieferich asalları 1093 ve 3511'de sıfır. Kod q_p(ab) ≡ q_p(a) + q_p(b) kuralını denetliyor. `paper/fig/sekil_anlatim_fermat.py` ile üretildi.
+
+**Eksik boyut tek cümlede.** Weil'in kanıtı C × C üzerinde birbirinden ayrı iki nesneye ihtiyaç duyar, köşegen ve Frobenius'un grafiği, ve ikisinin kesişimini sayar. Tamsayılarda Fermat'nın küçük teoremi i^p ≡ i (mod p) verir. Yani mod p'de Frobenius her hücreyi yerinde bırakır ve grafiği köşegenin üstüne düşer. İkisini ayıran şey Fermat bölümü (i^p − i)/p. Bu, 7. bölümdeki Buium'un p-türevi, ve her seferinde tek bir asal için var. Her p için bir logaritma, q_p(ab) ≡ q_p(a) + q_p(b) (mod p), ama farklı asalların logaritmaları birbirine bağlanmıyor. Üs koordinatlarında görülen tekrar gerçekten üçüncü bir yön. O yön bir toplamın ortak çarpanı, yani yine çarpmanın kendisi (Şekil 10). Bu yazının terimleriyle eksik boyut şu olurdu: çarpmadan bağımsız, bütün asalların logaritmalarının tek bir nesne olduğu ikinci bir aritmetik yön. 7. bölümde anılan programların aradığı nesne bu. Tablo onu vermiyor. Tablonun gösterdiği, elementer yollarla, denemelerimizin her birinin tam bu noktada durduğu.
+
+![Şekil 10](../fig/explainer-s-unit-scale-tr.png)
+
+*Şekil 10.* Sol: {2, 3} için her toplam dört türden biri çarpı bir 2^u·3^v ortak çarpanı; Şekil 8'deki kopyalar bir kafesi dolduruyor, tekrar fraktal değil periyodik. Sağ: ortak çarpan bölününce her kopya x/z + y/z = 1 doğrusu üzerinde birkaç x/z noktasından birine düşüyor; {2, 3} ve {2, 3, 5} için (10⁹'a kadar 17 toplam bulundu). `paper/fig/sekil_anlatim_s_birim_aileler.py` ile üretildi.
 
 ## Yöntem üzerine bir not (taslak)
 
