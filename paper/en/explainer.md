@@ -206,7 +206,9 @@ Now give the line a second axis and put log z on it, the squeezed coordinate of 
 
 *Figure K. Quality against h. Left: integers, {2, 3, 5, 7}. Right: polynomials over 𝔽₂, with the solutions whose derivative is not zero in blue (all below the red line, quality 1) and squares in grey (experiment KS-37).*
 
-Details: paper §9 (Figures 7–14; experiments KS-34 to KS-37).
+**Infinity as a small prime.** Over polynomials the point at infinity is just one more prime: swapping t and 1/t exchanges them (KS-38). Over the integers nothing swaps them, but one measurement already puts them side by side <span class="badge calc">computation</span>. For each sum x + y = z built from the first eight primes, measure how close it comes to each place: at a prime, how high a power of p divides xyz; at infinity, how far out it lies on the far branch. The spread of these closenesses falls on a straight line against log p, and infinity lands on that line between 2 and 3. The one place that leaves the line of the odd primes is 2 (experiment KS-45, 3648 sums; the pattern was spotted after an earlier run and then checked on new data). One measurement is not a proof <span class="badge heur">heuristic</span>, but it points the same way as the polynomials: infinity behaves like a small prime, and 2 is the odd one out.
+
+Details: paper §9 (Figures 7–14; experiments KS-34 to KS-38, KS-45).
 
 **Holes in the table.** Can the primes be seen as holes of a shape? Björner built one: the squarefree numbers up to n as faces, the primes as corners <span class="badge thm">theorem</span>. Its holes are counted exactly, and each lives from an odd squarefree b to 2b, the same length log 2 on a log scale (Figure L, left; KS-40) <span class="badge calc">calculation</span>. Over a curve the holes feel the curve's Frobenius eigenvalue α, but only through how many points it has (Figure L, right; KS-41). Nothing acts on the holes themselves: the only natural move, multiplying by a prime, slides them along the log axis. Counting holes is not yet the missing dimension <span class="badge heur">heuristic</span>.
 

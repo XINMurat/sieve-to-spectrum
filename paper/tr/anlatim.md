@@ -206,7 +206,9 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 *Şekil K. Kaliteye karşı h. Sol: tamsayılar, {2, 3, 5, 7}. Sağ: 𝔽₂ üzerinde polinomlar; türevi sıfır olmayan çözümler mavi (hepsi kırmızı çizginin, kalite 1'in altında), kareler gri (KS-37 deneyi).*
 
-Ayrıntı: makale §9 (Şekil 7–14; KS-34–KS-37 deneyleri).
+**Küçük bir asal olarak sonsuz.** Polinomlarda sonsuzdaki nokta yalnızca bir asal daha: t ile 1/t'yi değiştirmek ikisinin yerini değiştiriyor (KS-38). Tamsayılarda onları değiştiren bir şey yok, ama tek bir ölçüm onları zaten yan yana koyuyor <span class="badge calc">hesap</span>. İlk sekiz asaldan kurulan her x + y = z toplamı için her yere ne kadar yaklaştığını ölçün: bir asalda xyz'yi p'nin ne kadar yüksek bir kuvvetinin böldüğünü, sonsuzda uzak kolda ne kadar ileride durduğunu. Bu yakınlıkların saçılımı log p'ye karşı düz bir çizgiye düşüyor, ve sonsuz bu çizgiye 2 ile 3 arasında oturuyor. Tek asalların çizgisinden ayrılan tek yer 2 (KS-45 deneyi, 3648 toplam; desen önceki bir koşudan sonra fark edildi, sonra yeni veride sınandı). Tek bir ölçüm kanıt değil <span class="badge heur">sezgi</span>, ama polinomlarla aynı yönü gösteriyor: sonsuz küçük bir asal gibi davranıyor, ve aykırı olan 2.
+
+Ayrıntı: makale §9 (Şekil 7–14; KS-34–KS-38, KS-45 deneyleri).
 
 **Tablodaki delikler.** Asallar bir şeklin delikleri olarak görülebilir mi? Björner böyle bir şekil kurdu: n'ye kadarki karesiz sayılar yüzler, asallar köşeler <span class="badge thm">teorem</span>. Delikleri tam olarak sayılıyor, ve her biri tek karesiz bir b'den 2b'ye kadar, log ölçeğinde hep aynı log 2 uzunluğunda yaşıyor (Şekil L, sol; KS-40) <span class="badge calc">hesap</span>. Bir eğri üzerinde delikler eğrinin Frobenius özdeğeri α'yı hissediyor, ama yalnızca eğrinin kaç noktası olduğu üzerinden (Şekil L, sağ; KS-41). Deliklerin kendisine hiçbir şey etki etmiyor: tek doğal hamle, bir asalla çarpmak, onları log ekseni boyunca kaydırıyor. Delik saymak henüz eksik boyut değil <span class="badge heur">sezgi</span>.
 
