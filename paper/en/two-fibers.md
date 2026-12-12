@@ -28,7 +28,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
-| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–10: three charts, Fermat quotients, S-units, the common factor | KS-26–34 |
+| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–11: three charts, Fermat quotients, S-units, the common factor, the two axes | KS-26–34 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -372,6 +372,12 @@ What does see the zeros is of a different kind: the explicit formula and average
 ![Figure 10](../fig/explainer-s-unit-scale-en.png)
 
 *Figure 10.* Left: for {2, 3} each sum is one of four types times a common factor 2^u·3^v, so the copies of Figure 8 fill a lattice; the repetition is periodic, not fractal. Right: dividing out the common factor puts every copy at one of a few points x/z on the line x/z + y/z = 1, for {2, 3} and for {2, 3, 5} (17 sums found up to 10⁹). Produced by `paper/fig/sekil_anlatim_s_birim_aileler.py`.
+
+Giving that line a second axis, log z, opens each point back into a column of copies (Figure 11). Addition and multiplication then sit on separate axes, but unevenly. Up each column, multiplying by a common factor is a straight step and the values crowd together, the squeezed grid of the logarithmic chart. Across, there are only the few positions that addition allows, and their number stays finite however many primes are used. A second arithmetic direction of the kind described above would make the horizontal axis as full as the vertical one.
+
+![Figure 11](../fig/explainer-projective-log-en.png)
+
+*Figure 11.* For {2, 3}: x/z across, log z up. Each copy of the four sums lies in one of a few vertical columns. The common factor grows up each column, where the points crowd together; the number of columns never grows. Produced by `paper/fig/sekil_anlatim_izdusum_log.py`.
 
 ## A note on method (draft)
 
