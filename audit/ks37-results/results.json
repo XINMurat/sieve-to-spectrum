@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-12T14:45:47.050181+00:00",
+  "python": "3.14.3",
+  "numpy": "2.4.4",
+  "protocol_sha256": "01d3546624a255f2c5397c5f5de32948acd9842d1803d48b1e531cb0582ff9b3",
+  "script_sha256": "83b52c1f059de18043618414c89ccae54d1797fcf081be82d6728a5754df6320",
+  "gate": true,
+  "rows": {
+    "2": {
+      "D": 30,
+      "units": 496,
+      "solutions": 5,
+      "primitive": 1,
+      "max_h_primitive": 1,
+      "max_deg_c_primitive": 1,
+      "deg_prod_S": 2,
+      "max_q_primitive": 0.5,
+      "max_q_all": 8.0,
+      "P1": true,
+      "P2": true,
+      "P3": true
+    },
+    "3": {
+      "D": 30,
+      "units": 2856,
+      "solutions": 29,
+      "primitive": 7,
+      "max_h_primitive": 3,
+      "max_deg_c_primitive": 3,
+      "deg_prod_S": 4,
+      "max_q_primitive": 0.75,
+      "max_q_all": 8.0,
+      "P1": true,
+      "P2": true,
+      "P3": true
+    },
+    "4": {
+      "D": 24,
+      "units": 4225,
+      "solutions": 98,
+      "primitive": 28,
+      "max_h_primitive": 5,
+      "max_deg_c_primitive": 6,
+      "deg_prod_S": 7,
+      "max_q_primitive": 0.8571428571428571,
+      "max_q_all": 8.0,
+      "P1": true,
+      "P2": true,
+      "P3": true
+    }
+  },
+  "primitive_k2": [
+    [
+      1,
+      2,
+      3
+    ]
+  ]
+}

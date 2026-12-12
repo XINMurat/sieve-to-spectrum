@@ -28,7 +28,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
-| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–13: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch | KS-27–36 |
+| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–14: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch, ℤ beside 𝔽₂[t] | KS-27–37 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -387,6 +387,12 @@ Following the curve further out (Figure 13) shows where the abc conjecture sits 
 ![Figure 13](../fig/explainer-far-branch-en.png)
 
 *Figure 13.* The far branch for {2, 3, 5, 7}, z ≤ 10¹⁰: all 63 exact hits, coloured by abc quality. Left: log(z/x) against h, with the diagonal. Right: the distance from the diagonal on a log scale, where the curve log(1 + e^−h) is nearly straight. Produced by `paper/fig/sekil_anlatim_uzak_kol.py`, which reuses the counting function of KS-36.
+
+The same picture over 𝔽₂[t] shows what the derivative does (Figure 14, experiment KS-37). Take the first four irreducibles, t, t + 1, t² + t + 1 and t³ + t + 1, in the role of 2, 3, 5 and 7, and measure h by degree. The primitive solutions, those whose derivatives are not all zero, number 28 (ℤ has 63). All of them have quality below 1, and all of them lie at h ≤ 5, a bound set by the degrees in S, as Mason–Stothers requires. Every point farther out is a Frobenius copy (a, b, c)^(2^m): a square, whose derivative vanishes, and whose quality is 2^m times that of the original. Over 𝔽₂[t] the far branch is therefore closed by the derivative and reopened only by the Frobenius, which kills the derivative. Over ℤ there is neither: the branch is open, and no mechanism explains its hits. In the language of Section 7, this is the place where the missing dimension would act. The comparison is consistent with that reading; it does not show that such a dimension exists.
+
+![Figure 14](../fig/explainer-far-branch-z-f2-en.png)
+
+*Figure 14.* The far branch over ℤ and over 𝔽₂[t], quality against h. Left: the 63 hits for {2, 3, 5, 7} up to 10¹⁰ (KS-36). Right: for {t, t + 1, t² + t + 1, t³ + t + 1} up to degree 24, the 28 primitive solutions (blue, all below quality 1) and the Frobenius copies (grey). Produced by `paper/fig/sekil_anlatim_z_f2.py`; the predictions were preregistered as KS-37.
 
 **The map, completed.** Sections 8 and 9 add the last two rows to the map of Section 7. In the last chart the reason the hard problems are hard has become a picture: multiplication is a grid, addition is one curve, and the two meet only finitely often. That is the whole map; the open problems are the places where it has no road.
 
