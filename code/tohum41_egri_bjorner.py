@@ -60,7 +60,7 @@ def betti(F):
     byd = {}
     for f in F: byd.setdefault(len(f) - 1, []).append(f)
     idx = {d: {f: i for i, f in enumerate(L)} for d, L in byd.items()}
-    top = max(byd); rk = {top + 1: 0}
+    top = max(byd); rk = {top + 1: 0, -1: 0}
     for d in range(0, top + 1):
         basis = {}; r = 0
         for f in byd[d]:
