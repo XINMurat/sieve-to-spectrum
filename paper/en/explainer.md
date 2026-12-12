@@ -46,6 +46,12 @@ The noise in each row is partly an artefact of the order. Lay the same row out b
 
 *Figure D. One row of Figure C (p = 101), laid out two ways. Left: by size, i = 1…1600, which looks like noise. Right: by exponents, i = 2^a · 3^b at (a, b), which gives stripes, because each prime's Fermat quotient is a logarithm.*
 
+The exponent coordinates are not the (s, n) coordinates of Figure A. Those straightened both fibers as curves. These straighten multiplication as an operation, and more thoroughly than the logarithm does, because every prime gets its own axis: multiplying by 6 is the step (1, 1). Every logarithm met so far is a straight projection of this space. The ordinary logarithm gives the axes the weights log 2, log 3, …, collapsing them onto one line, which is the log panel of Figure A. The Fermat quotient of p uses the weights q_p(2), q_p(3), … modulo p, which is a row of Figure C. The price is addition. Keep only the axes of 2 and 3 and ask which sums x + y = z have all three terms of the form 2^a·3^b. Up to a common factor there are exactly four: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 and 1 + 8 = 9. Every other solution is one of these four multiplied through. That the list is finite is a theorem, the S-unit equation, and it is the same tension the abc section of the paper is built on. In the coordinates where multiplication is straight, an additive fiber is no longer a line but a handful of isolated points (Figure E). A coordinate that kept every prime's logarithm straight and addition intact at the same time would be the missing dimension.
+
+![Figure E](../fig/explainer-s-units-en.png)
+
+*Figure E. Exponent coordinates (a, b) for the numbers 2^a·3^b. Left: multiplication is straight. Multiplying by 6 is the step (1, 1), and the Fermat quotient of 101 is a stripe pattern. Right: addition breaks up. Among these numbers there are only four sums x + y = z without a common factor (thick). The thin copies are the same four multiplied by 6, 36, 216 and 1296. The script checks the list of four against every number 2^a·3^b with a < 36 and b < 24.*
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.

@@ -46,6 +46,12 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 *Şekil D. Şekil C'nin tek bir satırı (p = 101), iki biçimde dizilmiş. Sol: büyüklüğe göre, i = 1…1600; gürültü gibi görünüyor. Sağ: üslere göre, i = 2^a · 3^b noktası (a, b); şeritler çıkıyor, çünkü her asalın Fermat bölümü bir logaritma.*
 
+Üs koordinatları Şekil A'nın (s, n) koordinatları değil. Onlar iki lifi eğri olarak düzleştirmişti. Bunlar ise çarpmayı işlem olarak düzleştiriyor, hem de logaritmadan daha kapsamlı biçimde, çünkü her asalın kendi ekseni var: 6 ile çarpmak (1, 1) adımı. Şimdiye kadar gördüğümüz her logaritma bu uzayın düz bir izdüşümü. Olağan logaritma eksenlere log 2, log 3, … ağırlıklarını veriyor ve onları tek bir çizgiye çöktürüyor; Şekil A'nın log paneli bu. p'nin Fermat bölümü q_p(2), q_p(3), … ağırlıklarını mod p kullanıyor; Şekil C'nin bir satırı bu. Bedel toplamada ödeniyor. Yalnızca 2 ve 3 eksenlerini tutun ve üç terimi de 2^a·3^b biçiminde olan x + y = z toplamlarını arayın. Ortak çarpan ayıklanınca tam dört tane var: 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9. Geri kalan her çözüm bu dördünden birinin bir sayıyla çarpılmış hali. Listenin sonlu olması bir teorem, S-birim denklemi, ve makalenin abc bölümünün kurulduğu gerilimin aynısı. Çarpmanın düz olduğu koordinatlarda bir toplama lifi artık bir çizgi değil, bir avuç dağınık nokta (Şekil E). Her asalın logaritmasını düz, toplamayı da sağlam tutan bir koordinat, eksik boyut olurdu.
+
+![Şekil E](../fig/explainer-s-units-tr.png)
+
+*Şekil E. 2^a·3^b sayıları için üs koordinatları (a, b). Sol: çarpma düz; 6 ile çarpmak (1, 1) adımı, 101'in Fermat bölümü bir şerit deseni. Sağ: toplama paramparça; bu sayılar arasında ortak çarpanı olmayan yalnızca dört x + y = z toplamı var (kalın). İnce kopyalar aynı dördünün 6, 36, 216 ve 1296 ile çarpılmışı. Kod dörtlü listeyi a < 36 ve b < 24 olan bütün 2^a·3^b sayılarına karşı denetliyor.*
+
 ## Rozetler nasıl okunur
 
 - <span class="badge thm">teorem</span> Kanıtlanmış, kaynaklı bir sonuç. Makalede kaynağı verilmiştir.
