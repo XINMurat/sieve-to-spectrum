@@ -28,6 +28,10 @@ description: "A reader's explainer for Two Fibers of the Multiplication Table: q
 
 *Figure 1b (from the paper). The table in logarithmic coordinates: the red multiplicative fiber ij = 12 is a straight line, the blue additive fiber i + j = 14 is bent.*
 
+![Figure A](../fig/explainer-three-coordinates-en.png)
+
+*Figure A. The same table in three coordinates. Ordinary: the grid is even and the additive fiber is straight. Logarithmic: the multiplicative fiber is straight, the additive one bends and the grid is squeezed. In (s, n) = (i + j, ij) both fibers are straight, but the cells no longer form a grid: the diagonal folds onto the parabola s² = 4n, and one step along the additive fiber changes n by +11, +9, +7, … depending on where one stands. The bending has moved from the curves into the points.*
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
@@ -58,9 +62,9 @@ log p₁ + … + log p_k ≤ log |N|.
 
 The left side is *divisibility*, the multiplicative fiber; the right side is *size*, the position of N on the line. Two kinds of information meet. In Erdős's form: every prime in (n, 2n] divides C(2n, n), and C(2n, n) < 4ⁿ, so the sum of the logs of those primes is less than n log 4. This is the core of Chebyshev's upper bound for the primes. In the repository, KS-09 checked it in exact integers for n ≤ 2000.
 
-![Figure A](../fig/explainer-divisibility-en.png)
+![Figure B](../fig/explainer-divisibility-en.png)
 
-*Figure A. Green: log of the product of the primes in (n, 2n]. Blue: log C(2n, n). Red: n log 4. Green staying below blue is divisibility; blue staying below red is size; together they bound the primes from above. The comparisons are made in exact integers. Produced by `paper/fig/sekil_anlatim_bolunebilirlik.py`.*
+*Figure B. Green: log of the product of the primes in (n, 2n]. Blue: log C(2n, n). Red: n log 4. Green staying below blue is divisibility; blue staying below red is size; together they bound the primes from above. The comparisons are made in exact integers. Produced by `paper/fig/sekil_anlatim_bolunebilirlik.py`.*
 
 Details: paper §6, "Divisibility against size".
 
