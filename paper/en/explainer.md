@@ -32,6 +32,8 @@ description: "A reader's explainer for Two Fibers of the Multiplication Table: q
 
 *Figure A. The same table in three coordinates. Ordinary: the grid is even and the additive fiber is straight. Logarithmic: the multiplicative fiber is straight, the additive one bends and the grid is squeezed. In (s, n) = (i + j, ij) both fibers are straight, but the cells no longer form a grid: the diagonal folds onto the parabola s² = 4n, and one step along the additive fiber changes n by +11, +9, +7, … depending on where one stands. The bending has moved from the curves into the points.*
 
+**A note on Weil.** The map (i, j) → (i + j, ij) has a name in algebraic geometry: it is the symmetric square, the quotient of the product of a curve with itself by the swap of the two factors. The parabola in Figure A is the image of the diagonal. The diagonal is one of the two objects in Weil's proof of the Riemann hypothesis for curves over finite fields. The other is the graph of the Frobenius, and the proof turns on how the two meet in C × C. So the fold in the figure is a trace of Weil's diagonal. But the curve folded here is the line, whose points are the integers i and j, and the line has no zeros to find. Weil's method needs the curve whose zeta function is being studied. For ℤ that curve is Spec ℤ, and its product with itself is Spec ℤ again (section 7 of the paper). There is no surface to fold. The figure shows the operation Weil used, on the wrong curve. Doing it on the right one is what the missing dimension would provide.
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
