@@ -52,6 +52,18 @@ The exponent coordinates are not the (s, n) coordinates of Figure A. Those strai
 
 *Figure E. Exponent coordinates (a, b) for the numbers 2^a·3^b. Left: multiplication is straight. Multiplying by 6 is the step (1, 1), and the Fermat quotient of 101 is a stripe pattern. Right: addition breaks up. Among these numbers there are only four sums x + y = z without a common factor (thick). The thin copies are the same four multiplied by 6, 36, 216 and 1296. The script checks the list of four against every number 2^a·3^b with a < 36 and b < 24.*
 
+**Other primes, and abc.** The choice of 2 and 3 is not neutral (Figure F). With {2, 5} or {2, 7} there are only two such sums: 1 + 1 = 2 together with 1 + 4 = 5 or 1 + 7 = 8, a power of the other prime next to a power of 2. With {3, 5}, or any set without 2, there are none at all, because odd plus odd is even. Addition needs the prime 2 before it can happen at all. The pair {2, 3} is the richest because 3 sits next to powers of 2 on both sides (2 + 1 and 4 − 1), and because 8 + 1 = 9 is the only case of two consecutive powers (Catalan's conjecture, proved by Mihăilescu in 2002). With three primes there are more points but still finitely many. For {2, 3, 5} we find 17 up to 10⁹. These sums are exactly the raw material of the abc conjecture. Each one has a, b and c made from a few small primes, so the radical rad(abc) is small while c can be large. The quality log c / log rad(abc) is highest for 3 + 125 = 128 (1.43), then 1 + 80 = 81 (1.29), 1 + 8 = 9 (1.23) and 5 + 27 = 32 (1.02). The abc conjecture says that qualities above 1 + ε occur only finitely often. In the language of this page, it says that the coordinates in which multiplication is straight leave room for addition only a handful of times.
+
+![Figure F](../fig/explainer-s-unit-pairs-en.png)
+
+*Figure F. The same picture as the right panel of Figure E for four pairs of primes. Thick: the sums without a common factor. Thin: the same sums multiplied through. Without the prime 2 the plane is empty.*
+
+**The repeating shapes.** The copies in Figures E and F look alike because they are alike. Multiplying a sum x + y = z by a common factor g gives another sum, gx + gy = gz, and in exponent coordinates multiplying by g is a translation. So the copies form a lattice: one shape for each type of sum, repeated at every step of the common factor. That is a third direction, as the eye suggests. Here it is the common factor, laid out in the left panel of Figure G as two axes of scale plus one axis for the type of sum. The pattern is periodic, like a crystal, rather than fractal: a fractal would repeat at ever smaller scales, while this repeats by a fixed step. Dividing out the common factor collapses every copy onto one point on the line x/z + y/z = 1 (right panel). That is the form in which the S-unit theorem is usually stated, and the reason abc asks for a, b and c without a common factor. The extra direction is real, but it is multiplication again. It is not the second, independent direction the missing dimension would need.
+
+![Figure G](../fig/explainer-s-unit-scale-en.png)
+
+*Figure G. Left: for {2, 3}, every sum is one of four types (vertical axis) times a common factor 2^u·3^v (horizontal axes); the copies fill a lattice. Right: after the common factor is divided out, the sums sit at a few points of the line x/z (each sum gives the two points x/z and y/z).*
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
