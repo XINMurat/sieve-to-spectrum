@@ -8,7 +8,7 @@ description: "A map of classical prime number theory built from one multiplicati
 
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11; references checked against web sources on 2026-12-12. Turkish reading version: [`paper/tr/iki-lif.md`](../tr/iki-lif.md).*
+*Draft, 2026-12-11; references checked against web sources on 2026-12-12. Turkish reading version: [`paper/tr/iki-lif.md`](../tr/iki-lif.md). Reader's explainer: [explainer.html](explainer.html).*
 
 **Author:** M. Çağlıyan
 
@@ -275,6 +275,8 @@ and the powerful part of c divides the second Wronskian but in general not the f
 
 **Where this leaves the two fibers.** The proof over polynomials uses one object, the derivative, that respects both fibers at once: multiplicative through Leibniz, additive by definition. Over ℤ every candidate respects the multiplicative fibers, and the price of the missing additivity is exactly the term aΔ. This is the sharpest form of the theme of Section 2, where the proof that irreducibles are prime needed subtraction. The abc conjecture asks whether the integers, which have no such derivative, nevertheless behave as if they had one.
 
+**Divisibility against size.** One more meeting point is older than all of these, and the simplest. A nonzero integer N divisible by distinct primes p₁, …, p_k satisfies p₁⋯p_k ≤ |N|, and the logarithm turns the product into a sum: log p₁ + … + log p_k ≤ log |N|. Divisibility is a statement about the multiplicative fiber; |N| is the position of N on the line, where addition lives. Chebyshev's estimates for the primes come from comparisons of this kind [Chebyshev 1852]. In the form Erdős gave the argument [Erdős 1932], every prime in (n, 2n] divides the central binomial coefficient C(2n, n), which is less than 4ⁿ, so the sum of log p over those primes is less than n log 4 (checked in exact integers in experiment KS-09). The abc conjecture asks for the comparison in the other direction: divisibility gives rad(abc) ≤ abc for free, and the conjecture asks how far c can exceed rad(abc). The same device appears in a recently announced Lean formalization of an argument about the zeros of ζ, whose strategy, as far as its source has been read, is described on a separate reader's page ([xinmurat.github.io/lean-ispat-anlatimi.html](https://xinmurat.github.io/lean-ispat-anlatimi.html)). This paper makes no assessment of that argument.
+
 **Reproducing Section 6.** Quality over ℤ: `code/tohum13_abc_kalite.py` (KS-13); Mason–Stothers over 𝔽₂[t] (and, in the repository, 𝔽₃[t]): `code/tohum14b_mason_stothers.py` (KS-14b); the additivity defect and the capture ratio: `code/tohum15_tablo_turevi.py` (KS-15); Pasten derivations: `code/pasten_turev.py`. Each experiment has its preregistered protocol under `audit/`.
 
 ---
@@ -346,6 +348,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
 - M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
+- P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
@@ -353,6 +356,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
 - V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
 - V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
+- P. Erdős, Beweis eines Satzes von Tschebyschef, *Acta Sci. Math. (Szeged)* 5 (1930–1932), 194–198.
 - P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), no. 13, 41–49.
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.

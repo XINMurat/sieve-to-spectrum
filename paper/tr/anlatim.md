@@ -1,0 +1,171 @@
+---
+layout: paper
+lang: tr
+other: ../en/explainer.html
+title: "Çarpım tablosu asallar hakkında ne söylüyor"
+description: "Çarpım Tablosunun İki Lifi makalesinin okuyucu anlatımı: sorular, rozetler, yol ve fikirler."
+---
+
+# Çarpım tablosu asallar hakkında ne söylüyor
+
+*Okuyucu anlatımı. Asıl metin: [Çarpım Tablosunun İki Lifi](iki-lif.html). Bu sayfa bir ispat değildir ve yeni bir sonuç iddia etmez; her adım, söylediği şeyin ne türden bir bilgi olduğunu bir rozetle belirtir.*
+
+## Bu sayfayı okumanın iki yolu
+
+**Hızlı yol:** en alttaki "Yol ve üzerindeki altı fikir" tablosunu okuyun, sonra "Kendinizi sınayın" sorularına bakın. On dakika.
+
+**Yavaş yol:** adımları sırayla okuyun. Her adım bir soruyla başlar, küçük bir örnekle devam eder, ve makalenin hangi bölümünde ayrıntının bulunduğunu söyler.
+
+## Başlamadan önce: üç kavram
+
+**1 · Çarpım tablosu.** Satırlara ve sütunlara 1, 2, 3, … yazın, (i, j) hücresine ij koyun. Her öğrencinin bildiği tablo. Bütün yazı bu tek nesne hakkında.
+
+**2 · İki lif.** Aynı değeri taşıyan hücreler bir *çarpma lifi* oluşturur: ij = 12 olan hücreler (1, 12), (2, 6), (3, 4), (4, 3), (6, 2), (12, 1). Aynı ters köşegendeki hücreler bir *toplama lifi* oluşturur: i + j = 14 olan hücreler. Tamsayıların iki işlemi, tablodaki iki eğri ailesi.
+
+**3 · Logaritma.** log(ij) = log i + log j. Satırları ve sütunları logaritmik konumlara yerleştirirseniz çarpma lifleri düz çizgilere, çarpım tablosu bir toplama tablosuna dönüşür. Ama o zaman toplama lifleri bükülür. Hiçbir koordinat iki lifi birden düz yapmaz; yazının tamamı bu cümlenin sonuçları.
+
+![Şekil 1b (makaleden)](../fig/figure1b-tr.png)
+
+*Şekil 1b (makaleden). Logaritmik koordinatlarda tablo: kırmızı çarpma lifi ij = 12 düz bir çizgi, mavi toplama lifi i + j = 14 bükülmüş.*
+
+## Rozetler nasıl okunur
+
+- <span class="badge thm">teorem</span> Kanıtlanmış, kaynaklı bir sonuç. Makalede kaynağı verilmiştir.
+- <span class="badge calc">hesap</span> Bu depoda önkayıtla yapılmış bir hesap (KS-xx). Sonlu bir aralıkta ne görüldüğünü söyler, kanıt değildir.
+- <span class="badge heur">sezgi</span> Bir sezgi ya da sezgisel bir türetme. Yön gösterir, kanıtlamaz.
+- <span class="badge conj">sanı</span> Açık bir problem. Doğru olduğu düşünülür, kanıtı yoktur.
+- <span class="badge ex">örnek</span> Bu sayfa için seçilmiş küçük bir örnek; makalenin iddiası değil.
+
+## 1 · Asallar tabloda nerede?
+
+<span class="badge ex">örnek</span> <span class="badge thm">teorem</span>
+
+İlk satırı ve ilk sütunu silin; 1 artık çarpan olamaz. 2'den 16'ya kadar kalan tabloda 12 dört kez görünür (2·6, 3·4, 4·3, 6·2). 7 hiç görünmez. Bir sayının bu tabloda hiç görünmemesi, iki çarpana ayrılamaması demek: **asallar tablonun boşluklarıdır.** Eratosthenes eleği de tam olarak budur: her i'nin katlarını silmek, tablonun i. satırını silmektir.
+
+![Şekil 1 (makaleden)](../fig/figure1-tr.png)
+
+*Şekil 1 (makaleden). 2'den 16'ya tablo: kırmızı hücreler 12'nin çarpma lifi, mavi hücreler i + j = 14 toplama lifi, yeşil eğri ij = 30 hiperbolü. Alttaki şerit, tabloda hiç görünmeyen sayıları, yani asalları gösteriyor.*
+
+Ayrıntı: makale §1 ve §2 (Sundaram eleği; indirgenemez ile asal arasındaki fark).
+
+## 2 · Bir sayı aynı anda ne kadar küçük ve ne kadar bölünebilir olabilir?
+
+<span class="badge ex">örnek</span> <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>
+
+2'ye, 3'e ve 5'e bölünen sıfırdan farklı bir sayı en az 30'dur. Genel olarak, N'yi farklı p₁, …, p_k asalları bölüyorsa p₁⋯p_k ≤ |N|; logaritma alınca
+
+log p₁ + … + log p_k ≤ log |N|.
+
+Sol taraf *bölünebilirlik*, yani çarpma lifi; sağ taraf *büyüklük*, yani N'nin doğru üzerindeki yeri. İki tür bilgi karşılaşıyor. Erdős'ün biçimiyle: (n, 2n] aralığındaki her asal C(2n, n)'yi böler ve C(2n, n) < 4ⁿ; dolayısıyla o asalların log toplamı n log 4'ten küçük. Bu, Chebyshev'in asallar için üst sınırının çekirdeği. Depoda KS-09, bunu n ≤ 2000 için tam sayılarla kontrol etti.
+
+![Şekil A](../fig/explainer-divisibility-tr.png)
+
+*Şekil A. Yeşil: (n, 2n] aralığındaki asalların çarpımının logu. Mavi: log C(2n, n). Kırmızı: n log 4. Yeşilin maviyi aşmaması bölünebilirlikten, mavinin kırmızıyı aşmaması büyüklükten geliyor; ikisi birlikte asallara bir üst sınır koyuyor. Karşılaştırmalar tam sayılarla yapıldı. `paper/fig/sekil_anlatim_bolunebilirlik.py` ile üretildi.*
+
+Ayrıntı: makale §6, "Büyüklüğe karşı bölünebilirlik".
+
+## 3 · Lifleri saymak asalları nasıl verir?
+
+<span class="badge thm">teorem</span>
+
+Tablo bir sayıyı *tekrarıyla* sayar: 12, kaç böleni varsa o kadar kez görünür. Asallar ise "bir kez say" sorusunun cevabı. Tekrarla saymaktan bir kez saymaya geçmenin aracı Möbius tersi; onun bir sonucu Λ = μ ∗ log özdeşliği, ve Euler çarpımı:
+
+ζ(s) = Σ n⁻ˢ = ∏ₚ (1 − p⁻ˢ)⁻¹.
+
+Sol taraf bütün tabloyu, sağ taraf yalnızca boşlukları kullanıyor. Asal sayılar kuramının analitik kısmı bu eşitliğin iki yanı arasında gidip geliyor.
+
+Ayrıntı: makale §3.
+
+## 4 · ζ'nin sıfırları tablodan nasıl okunur?
+
+<span class="badge thm">teorem</span> <span class="badge calc">hesap</span>
+
+Asal sayımının hatasını, ψ(x) − x'i, √x'e bölüp u = log x değişkeninde Fourier dönüşümünden geçirin. Tepeler 14,13; 21,02; 25,01; … konumlarında çıkar: ζ'nin sıfırlarının sanal kısımları (makalede Şekil 2). Bunun nedeni açık formül: hata terimi, her sıfır çifti için bir dalganın toplamı.
+
+![Şekil 2 (makaleden)](../fig/figure2-tr.png)
+
+*Şekil 2 (makaleden). Üstte (ψ(x) − x)/√x, altta onun u = log x'teki spektrumu. Kesikli çizgiler ζ'nin ilk on sıfırı; tepeler onların üzerine düşüyor.*
+
+Ama spektrum bir şeyi göstermez: sıfırların gerçel kısmını. Riemann hipotezi <span class="badge conj">sanı</span> her sıfır için gerçel kısmın ½ olduğunu söyler; aynı veriyi √x yerine x^0,3 ya da x^0,9'a bölmek tepeleri kaydırmıyor. Ölçüm frekansı okur, genliğin üssünü okumaz.
+
+Ayrıntı: makale §3 ve §4 (radikal ortalaması aynı sıfırları yarı yükseklikte taşıyor, Şekil 3).
+
+## 5 · Toplama lifi neden zor?
+
+<span class="badge thm">teorem</span> <span class="badge heur">sezgi</span> <span class="badge conj">sanı</span> <span class="badge calc">hesap</span>
+
+Goldbach sorusu, s = i + j toplama lifinde iki koordinatı da asal olan bir hücre olup olmadığını soruyor <span class="badge conj">sanı</span>. Hardy–Littlewood formülü bu hücrelerin sayısını iyi tahmin ediyor <span class="badge heur">sezgi</span>; 20 000'e kadar oranın ortancası 0,955 (Şekil 4). Ama tahmin bir ispat değil: elek yöntemleri parite engeline çarpıyor <span class="badge thm">teorem</span>, ve Chen'in teoremi "bir asal artı en fazla iki asalın çarpımı"nda duruyor.
+
+![Şekil 4 (makaleden)](../fig/figure4-tr.png)
+
+*Şekil 4 (makaleden). (a) Goldbach sayısı: kuyruklu yıldız. (b) Hardy–Littlewood tahminine bölününce tek bir yatay bant. (c) Satırlar 1 + η'dan başlayınca ortaya çıkan ters köşegen bantlar (adım 8).*
+
+Sıfırlar toplama lifinde de var, ama yalnızca ortalamada: Fujii, Riemann hipotezi altında, Goldbach sayısının *ortalamasının* sıfırlar üzerinden bir terim taşıdığını gösterdi <span class="badge thm">teorem</span>. Noktasal kalanda bizim ölçümümüz bir şey görmedi <span class="badge calc">hesap</span>.
+
+Ayrıntı: makale §5.
+
+## 6 · İki lif tek bir üçlüde karşılaşınca
+
+<span class="badge conj">sanı</span> <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>
+
+a + b = c, a, b, c aralarında asal. Toplama c'yi belirliyor; çarpma tarafı ise rad(abc), yani abc'yi bölen asalların çarpımı. abc sanısı c'nin rad(abc)'yi ancak biraz aşabileceğini söylüyor <span class="badge conj">sanı</span>. Polinomlarda aynı ifade bir teorem (Mason–Stothers) <span class="badge thm">teorem</span>, ve ispatı tek satır: polinomun türevini kullanıyor. Tamsayılarda böyle bir türev yok; ℤ üzerinde toplamsal olan sıfırdan farklı bir Leibniz türevi bulunmuyor. Kalite hesabı: 15 milyon üçlüde en yüksek değer 1,568 <span class="badge calc">hesap</span>.
+
+![Şekil 5 (makaleden)](../fig/figure5-tr.png)
+
+*Şekil 5 (makaleden). Kalite dağılımı: solda tamsayı üçlüleri, sağda 𝔽₂[t] polinom üçlüleri. Türevleri birden sıfır olmayan polinom üçlülerinde kalite 1'in altında kalıyor (Mason–Stothers); sağdaki yüksek değerler, türevi sıfır olan ve teoremin koşulu dışında kalan kare üçlüler. Tamsayılarda 1'i aşan birkaç üçlü var.*
+
+Ayrıntı: makale §6 (Şekil 5; Pasten'in üçlüye göre seçilen türevleri).
+
+## 7 · Neden: eksik boyut
+
+<span class="badge thm">teorem</span> <span class="badge heur">sezgi</span>
+
+Sonlu cisimler üzerindeki eğrilerde Riemann hipotezinin karşılığı bir teorem (Weil). İspat C × C yüzeyinde iki ayrı yön kullanıyor. ℤ için aynı çarpım Spec ℤ ×_ℤ Spec ℤ = Spec ℤ: ikinci boyut çöküyor. Tamsayıların iki işlemi tek bir doğru üzerinde yaşıyor; fonksiyon cisimlerinde iki koordinat olabiliyorlar. "Tek elemanlı cisim" programları bu eksik boyutu arıyor <span class="badge heur">sezgi</span>.
+
+Ayrıntı: makale §7.
+
+## 8 · 1'in çevresinde ve merdivenin üstünde
+
+<span class="badge thm">teorem</span> <span class="badge heur">sezgi</span> <span class="badge calc">hesap</span>
+
+1'e yakın sayılarda çarpma toplamaya dönüşür: (1 + ηx)(1 + ηy) = 1 + η(x + y) + η²xy. Logaritmanın yerel hali; tablonun satırlarını 1 + η'dan başlatınca ters köşegen bantlar çıkıyor (Şekil 4c) <span class="badge thm">teorem</span>.
+
+Merdivenin üst basamaklarında: ζ'nin sıfırlarının çift korelasyonu rastgele matrislerinkine benziyor. Form faktörünün rampasını asallar tek tek veriyor (Montgomery) <span class="badge thm">teorem</span>; platosunu Hardy–Littlewood asal çiftleri veriyor (Bogomolny–Keating) <span class="badge heur">sezgi</span>. 22 491 sıfırla gösterildi (Şekil 6) <span class="badge calc">hesap</span>.
+
+![Şekil 6 (makaleden)](../fig/figure6-tr.png)
+
+*Şekil 6 (makaleden). (a) 22 491 sıfırın çift korelasyonu, GUE eğrisini izliyor. (b) Form faktörü: rampa asallardan, plato asal çiftlerinden.*
+
+Ayrıntı: makale §5 ve §8.
+
+## Yol ve üzerindeki altı fikir
+
+**tablo → boşluklar → bir kez saymak → spektrum → toplama lifi → buluşma → eksik boyut**
+
+| Fikir | Bu sayfada nerede |
+|---|---|
+| 1 · Tek bir nesnede iki lif | Başlamadan önce; adım 1 |
+| 2 · Asallar boşluklar | Adım 1 |
+| 3 · Logaritma çarpmayı toplamaya çevirir: bütün tabloda ve 1'in çevresinde | Başlamadan önce; adım 2 ve 8 |
+| 4 · Tekrarla saymaktan bir kez saymaya: Möbius ve Fourier | Adım 3 ve 4 |
+| 5 · Büyüklüğe karşı bölünebilirlik | Adım 2 ve 6 |
+| 6 · Eksik boyut: iki işlem tek bir doğruda | Adım 5, 7 ve 8 |
+
+## Kendinizi sınayın
+
+<details><summary>1. 2'den 20'ye kadar olan tabloda 17 kaç kez görünür, 18 kaç kez?</summary><p>17 hiç görünmez (asal). 18 dört kez: 2·9, 3·6, 6·3, 9·2. d(18) = 6 böleninden 1·18 ve 18·1 silinmiş.</p></details>
+
+<details><summary>2. 2, 3, 5 ve 7'ye bölünen sıfırdan farklı en küçük tamsayı kaçtır, ve bu adım 2'deki eşitsizlikle nasıl ilişkili?</summary><p>210. log 2 + log 3 + log 5 + log 7 = log 210 ≤ log |N|: bölünebilirlik büyüklüğe alttan sınır koyuyor.</p></details>
+
+<details><summary>3. Şekil 2'deki spektrum Riemann hipotezini neden kanıtlamaz?</summary><p>Tepeler sıfırların sanal kısımlarını, yani frekansları okur. Hipotez gerçel kısım hakkında; veriyi farklı üslerle ölçeklemek tepeleri kaydırmıyor, dolayısıyla ölçüm gerçel kısma kör.</p></details>
+
+<details><summary>4. Mason–Stothers'ın ispatındaki araç tamsayılarda neden yok?</summary><p>İspat polinomun türevini kullanıyor. ℤ üzerinde Leibniz kuralına uyan türevler var (her asala bir ağırlık), ama toplamsal olan, yani D(a + b) = D(a) + D(b) sağlayan, sıfırdan farklı bir tane yok.</p></details>
+
+<details><summary>5. Form faktörünün platosu neden "toplama lifi" sayılıyor?</summary><p>Bogomolny–Keating platoyu, p ve p + h asal çiftleri için Hardy–Littlewood sanısından türetiyor. Bu, tablodaki j − i = h fark liflerinin bir sorusu; tekil serisi Goldbach'ınkiyle aynı biçimde.</p></details>
+
+## Bu sayfanın söyleyemedikleri
+
+- Burada hiçbir şey kanıtlanmıyor; makalede de yeni teorem yok. Rozetler, her cümlenin hangi türden bilgi olduğunu söylüyor.
+- <span class="badge calc">hesap</span> rozetli her şey sonlu bir aralıkta görülen bir şey. Depodaki önkayıtlar, neyin ne zaman öngörüldüğünü gösteriyor.
+- Lean sayfasının okuyucu sınaması (adları görmeyen okuyucular fikirleri geri kurabiliyor mu) bu sayfa için henüz yapılmadı.
+- Adım 2'deki araç, ζ'nin sıfırları hakkında yakın zamanda duyurulan bir Lean argümanında da kullanılıyor ([ayrı okuyucu sayfası](https://xinmurat.github.io/lean-ispat-anlatimi.html)); bu sayfa ve makale o argümanın doğruluğu hakkında bir şey söylemiyor.

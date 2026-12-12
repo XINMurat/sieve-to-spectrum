@@ -8,7 +8,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü. Taslak, 2026-12-11; kaynakça 2026-12-12'de doğrulandı. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md).*
+*Türkçe okuma sürümü. Taslak, 2026-12-11; kaynakça 2026-12-12'de doğrulandı. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
 
 **Yazar:** M. Çağlıyan
 
@@ -284,6 +284,8 @@ ve c'nin kuvvetli kısmı ikinci Wronskian'ı bölüyor, ama genelde birinciyi b
 
 **Bu, iki lifi nerede bırakıyor.** Polinomlardaki ispat, iki life birden saygı gösteren tek bir nesne kullanıyor, türevi: Leibniz üzerinden çarpımsal, tanım gereği toplamsal. ℤ'de her aday çarpma liflerine saygı gösteriyor, ve eksik toplamsallığın bedeli tam olarak aΔ terimi. Bu, 2. bölümdeki temanın, indirgenemezlerin asal olduğunun ispatının çıkarmaya ihtiyaç duyduğu yerdeki temanın, en keskin biçimi. abc sanısı, böyle bir türevi olmayan tamsayıların yine de varmış gibi davranıp davranmadığını soruyor.
 
+**Büyüklüğe karşı bölünebilirlik.** Bunların hepsinden eski ve en basit bir buluşma noktası daha var. Farklı p₁, …, p_k asallarına bölünen sıfırdan farklı bir N tamsayısı için p₁⋯p_k ≤ |N|, ve logaritma çarpımı toplama çeviriyor: log p₁ + … + log p_k ≤ log |N|. Bölünebilirlik çarpma lifi hakkında bir ifade; |N| ise N'nin doğru üzerindeki yeri, toplamanın yaşadığı yer. Chebyshev'in asallar için tahminleri bu türden karşılaştırmalardan geliyor [Chebyshev 1852]. Erdős'ün verdiği biçimde [Erdős 1932], (n, 2n] aralığındaki her asal merkezi binom katsayısı C(2n, n)'yi bölüyor, o da 4ⁿ'den küçük; dolayısıyla bu asallar üzerinden log p toplamı n log 4'ten küçük (KS-09 deneyinde tam sayılarla kontrol edildi). abc sanısı karşılaştırmayı öteki yönde istiyor: bölünebilirlik rad(abc) ≤ abc'yi bedavaya veriyor, sanı ise c'nin rad(abc)'yi ne kadar aşabileceğini soruyor. Aynı araç, ζ'nin sıfırları hakkındaki bir argümanın yakın zamanda duyurulan bir Lean biçimlendirmesinde de görünüyor; o argümanın stratejisi, kaynağı okunabildiği kadarıyla, ayrı bir okuyucu sayfasında anlatılıyor ([xinmurat.github.io/lean-ispat-anlatimi.html](https://xinmurat.github.io/lean-ispat-anlatimi.html)). Bu yazı o argüman hakkında bir değerlendirme yapmıyor.
+
 **6. bölümü yeniden üretmek.** ℤ'de kalite: `code/tohum13_abc_kalite.py` (KS-13); 𝔽₂[t]'de (depoda 𝔽₃[t]'de de) Mason–Stothers: `code/tohum14b_mason_stothers.py` (KS-14b); toplamsallık kusuru ve yakalama oranı: `code/tohum15_tablo_turevi.py` (KS-15); Pasten türevleri: `code/pasten_turev.py`. Her deneyin önkayıtlı protokolü `audit/` altında.
 
 ---
@@ -357,6 +359,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
 - M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
+- P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
@@ -364,6 +367,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
 - V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
 - V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
+- P. Erdős, Beweis eines Satzes von Tschebyschef, *Acta Sci. Math. (Szeged)* 5 (1930–1932), 194–198.
 - P. Erdős, An asymptotic inequality in the theory of numbers (in Russian), *Vestnik Leningrad. Univ.* 15 (1960), no. 13, 41–49.
 - P. Erdős, Some remarks on number theory (in Hebrew), *Riveon Lematematika* 9 (1955), 45–48.
 - P. Erdős and E. Szemerédi, On sums and products of integers, in *Studies in Pure Mathematics*, Birkhäuser, 1983, 213–218.
