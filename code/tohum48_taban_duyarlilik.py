@@ -41,7 +41,7 @@ def main():
     k45 = json.loads((ROOT / "audit/ks45-results/results.json").read_text(encoding="utf-8"))["S8"]
     obs = {int(k): v for k, v in k45["cv"].items()}; oinf = k45["cv_inf"]
     Z, _ = count(PR, 10**9); zs = np.array([z for _, _, z in Z])
-    def half(rng, c): return int(rng.integers(1, (c + 1) // 2))
+    def half(rng, c): return int(rng.integers(1, (c + 1) // 2)) if c >= 3 else 0  # z = 2 (1 + 1): rejected
     D = {
         "N1": lambda g: (lambda c: (lambda a: (a, c - a, c))(half(g, c)))(int(g.integers(3, 10**9 + 1))),
         "N2": lambda g: (lambda c: (lambda a: (a, c - a, c))(half(g, c)))(int(np.exp(g.uniform(log(3), log(1e9))))),
