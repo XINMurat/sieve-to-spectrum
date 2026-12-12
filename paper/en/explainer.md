@@ -1,0 +1,171 @@
+---
+layout: paper
+lang: en
+other: ../tr/anlatim.html
+title: "What the multiplication table says about primes"
+description: "A reader's explainer for Two Fibers of the Multiplication Table: questions, badges, the road and its ideas."
+---
+
+# What the multiplication table says about primes
+
+*A reader's explainer. The paper itself: [Two Fibers of the Multiplication Table](two-fibers.html). This page is not a proof and claims no new result; every step says, with a badge, what kind of knowledge it states.*
+
+## Two ways to read this page
+
+**Fast:** read the table "The road, and the six ideas on it" at the bottom, then try "Check yourself". Ten minutes.
+
+**Slow:** read the steps in order. Each opens with a question, works a small example, and says which section of the paper has the details.
+
+## Before you start: three ideas
+
+**1 · The multiplication table.** Write 1, 2, 3, … along the top and down the side, and put ij in cell (i, j). Everyone has seen it. The whole paper is about this one object.
+
+**2 · Two fibers.** Cells carrying the same value form a *multiplicative fiber*: the cells with ij = 12 are (1, 12), (2, 6), (3, 4), (4, 3), (6, 2), (12, 1). Cells on the same anti-diagonal form an *additive fiber*: the cells with i + j = 14. The two operations of the integers are two families of curves in the table.
+
+**3 · The logarithm.** log(ij) = log i + log j. Place the rows and columns at logarithmic positions and the multiplicative fibers become straight lines: the multiplication table becomes an addition table. But then the additive fibers bend. No coordinate makes both fibers straight at once; the whole paper is consequences of that sentence.
+
+![Figure 1b (from the paper)](../fig/figure1b-en.png)
+
+*Figure 1b (from the paper). The table in logarithmic coordinates: the red multiplicative fiber ij = 12 is a straight line, the blue additive fiber i + j = 14 is bent.*
+
+## How to read the badges
+
+- <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
+- <span class="badge calc">computation</span> A preregistered computation in the repository (KS-xx). It says what was seen on a finite range; it is not a proof.
+- <span class="badge heur">heuristic</span> An intuition or a heuristic derivation. It points the way; it does not prove.
+- <span class="badge conj">conjecture</span> An open problem, believed true, unproved.
+- <span class="badge ex">example</span> A small example chosen for this page; not a claim of the paper.
+
+## 1 · Where are the primes in the table?
+
+<span class="badge ex">example</span> <span class="badge thm">theorem</span>
+
+Delete the first row and column, so that 1 can no longer be a factor. In the table from 2 to 16, 12 appears four times (2·6, 3·4, 4·3, 6·2). 7 never appears. Not appearing in this table means having no factorization into two factors: **the primes are the gaps of the table.** The sieve of Eratosthenes is exactly this: deleting the multiples of i is deleting row i of the table.
+
+![Figure 1 (from the paper)](../fig/figure1-en.png)
+
+*Figure 1 (from the paper). The table from 2 to 16: red cells are the multiplicative fiber of 12, blue cells the additive fiber i + j = 14, the green curve the hyperbola ij = 30. The strip below shows the numbers that never appear in the table, the primes.*
+
+Details: paper §1 and §2 (Sundaram's sieve; irreducible versus prime).
+
+## 2 · How small and how divisible can a number be at once?
+
+<span class="badge ex">example</span> <span class="badge thm">theorem</span> <span class="badge calc">computation</span>
+
+A nonzero number divisible by 2, 3 and 5 is at least 30. In general, if distinct primes p₁, …, p_k divide N, then p₁⋯p_k ≤ |N|; taking logarithms,
+
+log p₁ + … + log p_k ≤ log |N|.
+
+The left side is *divisibility*, the multiplicative fiber; the right side is *size*, the position of N on the line. Two kinds of information meet. In Erdős's form: every prime in (n, 2n] divides C(2n, n), and C(2n, n) < 4ⁿ, so the sum of the logs of those primes is less than n log 4. This is the core of Chebyshev's upper bound for the primes. In the repository, KS-09 checked it in exact integers for n ≤ 2000.
+
+![Figure A](../fig/explainer-divisibility-en.png)
+
+*Figure A. Green: log of the product of the primes in (n, 2n]. Blue: log C(2n, n). Red: n log 4. Green staying below blue is divisibility; blue staying below red is size; together they bound the primes from above. The comparisons are made in exact integers. Produced by `paper/fig/sekil_anlatim_bolunebilirlik.py`.*
+
+Details: paper §6, "Divisibility against size".
+
+## 3 · How does counting fibers give the primes?
+
+<span class="badge thm">theorem</span>
+
+The table counts a number *with multiplicity*: 12 appears as many times as it has divisors. The primes answer the question "count once". The tool that passes from counting with multiplicity to counting once is Möbius inversion; one consequence is the identity Λ = μ ∗ log, and another is the Euler product:
+
+ζ(s) = Σ n⁻ˢ = ∏ₚ (1 − p⁻ˢ)⁻¹.
+
+The left side uses the whole table, the right side only the gaps. The analytic part of prime number theory moves back and forth between the two sides of this equation.
+
+Details: paper §3.
+
+## 4 · How are the zeros of ζ read from the table?
+
+<span class="badge thm">theorem</span> <span class="badge calc">computation</span>
+
+Take the error in the prime count, ψ(x) − x, divide it by √x, and pass it through a Fourier transform in the variable u = log x. The peaks appear at 14.13, 21.02, 25.01, …: the imaginary parts of the zeros of ζ (Figure 2 of the paper). The reason is the explicit formula: the error term is a sum of one wave per pair of zeros.
+
+![Figure 2 (from the paper)](../fig/figure2-en.png)
+
+*Figure 2 (from the paper). Top: (ψ(x) − x)/√x. Bottom: its spectrum in u = log x. The dashed lines are the first ten zeros of ζ; the peaks land on them.*
+
+But the spectrum does not show one thing: the real part of the zeros. The Riemann hypothesis <span class="badge conj">conjecture</span> says the real part is ½ for every zero; dividing the same data by x^0.3 or x^0.9 instead of √x does not move the peaks. The measurement reads frequencies, not the exponent of the amplitude.
+
+Details: paper §3 and §4 (the average of the radical carries the same zeros at half height, Figure 3).
+
+## 5 · Why is the additive fiber hard?
+
+<span class="badge thm">theorem</span> <span class="badge heur">heuristic</span> <span class="badge conj">conjecture</span> <span class="badge calc">computation</span>
+
+Goldbach asks whether the additive fiber s = i + j contains a cell with both coordinates prime <span class="badge conj">conjecture</span>. The Hardy–Littlewood formula predicts the number of such cells well <span class="badge heur">heuristic</span>; up to 20 000 the median ratio is 0.955 (Figure 4). But a prediction is not a proof: sieve methods run into the parity barrier <span class="badge thm">theorem</span>, and Chen's theorem stops at "a prime plus a product of at most two primes".
+
+![Figure 4 (from the paper)](../fig/figure4-en.png)
+
+*Figure 4 (from the paper). (a) The Goldbach count: the comet. (b) Divided by the Hardy–Littlewood prediction, a single horizontal band. (c) The anti-diagonal bands that appear when the rows start at 1 + η (step 8).*
+
+The zeros are present in the additive fiber too, but only on average: Fujii showed, assuming the Riemann hypothesis, that the *average* of the Goldbach count carries a term given by the zeros <span class="badge thm">theorem</span>. In the pointwise remainder our measurement saw nothing <span class="badge calc">computation</span>.
+
+Details: paper §5.
+
+## 6 · When the two fibers meet in one triple
+
+<span class="badge conj">conjecture</span> <span class="badge thm">theorem</span> <span class="badge calc">computation</span>
+
+a + b = c with a, b, c coprime. Addition fixes c; the multiplicative side is rad(abc), the product of the primes dividing abc. The abc conjecture says c can exceed rad(abc) only slightly <span class="badge conj">conjecture</span>. For polynomials the same statement is a theorem (Mason–Stothers) <span class="badge thm">theorem</span>, and its proof is one line: it uses the derivative of a polynomial. The integers have no such derivative; over ℤ there is no nonzero Leibniz derivation that is also additive. The quality computation: the highest value among 15 million triples is 1.568 <span class="badge calc">computation</span>.
+
+![Figure 5 (from the paper)](../fig/figure5-en.png)
+
+*Figure 5 (from the paper). Distribution of quality: integer triples on the left, 𝔽₂[t] polynomial triples on the right. For polynomial triples whose derivatives are not all zero, quality stays below 1 (Mason–Stothers); the high values on the right are square triples with zero derivative, outside the theorem's hypothesis. For integers a few triples exceed 1.*
+
+Details: paper §6 (Figure 5; Pasten's derivations chosen per triple).
+
+## 7 · Why: the missing dimension
+
+<span class="badge thm">theorem</span> <span class="badge heur">heuristic</span>
+
+For curves over finite fields the analogue of the Riemann hypothesis is a theorem (Weil). The proof uses two separate directions on the surface C × C. For ℤ the same product is Spec ℤ ×_ℤ Spec ℤ = Spec ℤ: the second dimension collapses. The two operations of the integers live on a single line; over function fields they can be two coordinates. The "field with one element" programs look for that missing dimension <span class="badge heur">heuristic</span>.
+
+Details: paper §7.
+
+## 8 · Near 1, and up the ladder
+
+<span class="badge thm">theorem</span> <span class="badge heur">heuristic</span> <span class="badge calc">computation</span>
+
+Near 1, multiplication turns into addition: (1 + ηx)(1 + ηy) = 1 + η(x + y) + η²xy. It is the local form of the logarithm; starting the rows of the table at 1 + η produces anti-diagonal bands (Figure 4c) <span class="badge thm">theorem</span>.
+
+Higher up the ladder: the pair correlation of the zeros of ζ looks like that of random matrices. The ramp of the form factor comes from the primes one at a time (Montgomery) <span class="badge thm">theorem</span>; the plateau comes from Hardy–Littlewood prime pairs (Bogomolny–Keating) <span class="badge heur">heuristic</span>. Shown with 22 491 zeros (Figure 6) <span class="badge calc">computation</span>.
+
+![Figure 6 (from the paper)](../fig/figure6-en.png)
+
+*Figure 6 (from the paper). (a) Pair correlation of 22 491 zeros, following the GUE curve. (b) The form factor: the ramp from the primes, the plateau from prime pairs.*
+
+Details: paper §5 and §8.
+
+## The road, and the six ideas on it
+
+**table → gaps → counting once → spectrum → additive fiber → meeting → missing dimension**
+
+| Idea | Where on this page |
+|---|---|
+| 1 · Two fibers in one object | Before you start; step 1 |
+| 2 · The primes are gaps | Step 1 |
+| 3 · The logarithm turns multiplication into addition: on the whole table, and near 1 | Before you start; steps 2 and 8 |
+| 4 · From counting with multiplicity to counting once: Möbius and Fourier | Steps 3 and 4 |
+| 5 · Divisibility against size | Steps 2 and 6 |
+| 6 · The missing dimension: two operations on one line | Steps 5, 7 and 8 |
+
+## Check yourself
+
+<details><summary>1. In the table from 2 to 20, how many times does 17 appear, and 18?</summary><p>17 never (it is prime). 18 four times: 2·9, 3·6, 6·3, 9·2. Of its d(18) = 6 divisors, 1·18 and 18·1 are removed.</p></details>
+
+<details><summary>2. What is the smallest nonzero integer divisible by 2, 3, 5 and 7, and how does it relate to the inequality of step 2?</summary><p>210. log 2 + log 3 + log 5 + log 7 = log 210 ≤ log |N|: divisibility puts a lower bound on size.</p></details>
+
+<details><summary>3. Why does the spectrum of Figure 2 not prove the Riemann hypothesis?</summary><p>The peaks read the imaginary parts of the zeros, the frequencies. The hypothesis is about the real part; rescaling the data with other exponents does not move the peaks, so the measurement is blind to the real part.</p></details>
+
+<details><summary>4. Why is the tool of the Mason–Stothers proof missing over the integers?</summary><p>The proof uses the derivative of a polynomial. Over ℤ there are derivations obeying the Leibniz rule (one weight per prime), but none that is nonzero and additive, D(a + b) = D(a) + D(b).</p></details>
+
+<details><summary>5. Why does the plateau of the form factor count as the "additive fiber"?</summary><p>Bogomolny and Keating derive the plateau from the Hardy–Littlewood conjecture for prime pairs p and p + h. That is a question about the difference fibers j − i = h of the table, with a singular series of the same form as Goldbach's.</p></details>
+
+## What this page cannot tell you
+
+- Nothing here is proved, and the paper has no new theorem. The badges say what kind of knowledge each sentence is.
+- Everything with a <span class="badge calc">computation</span> badge is something seen on a finite range. The repository's preregistrations show what was predicted, and when.
+- The reader test of the Lean page (can readers who see no names reconstruct the ideas?) has not yet been run for this page.
+- The device of step 2 is also used in a recently announced Lean argument about the zeros of ζ ([separate reader's page](https://xinmurat.github.io/lean-ispat-anlatimi.html)); neither this page nor the paper says anything about the correctness of that argument.
