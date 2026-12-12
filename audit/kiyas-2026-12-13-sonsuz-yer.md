@@ -47,3 +47,17 @@ On the projective line ∞ is a point like the others: the substitution t ↦ 1/
 ## Generation
 
 seed: fresh; host: claude-opus-5-5; refuted_patterns_source: not consulted.
+
+## Y6 update: prior-art search (2026-12-13, after KS-38)
+
+The search turned up a close relative:
+- B. de Weger, *On the approximation gain for abc-triples*, arXiv:2602.08051 (v1 Feb 2026, v2 Aug 2026), not peer reviewed.
+  - It defines a real (archimedean) approximation gain and p-adic gains for every abc-triple.
+  - It computes them for about 24 million triples from de Smit's tables.
+  - It proves that the multiple p-adic gain is never smaller than the real gain.
+  - Read via the abstract and a partly truncated full text; the last point comes from a summary of the unread part.
+- Vojta's dictionary (Vojta 1987, LNM 1239) is the theoretical frame: abc is the truncated form of Roth's theorem, with archimedean and non-archimedean local heights.
+
+**Decision.** Y6's comparison of archimedean and p-adic closeness over ℤ is already carried out, on a scale four orders of magnitude larger than our 63 triples, together with an inequality between the two sides. A run on the KS-36 solutions would add nothing. Y6 is closed as "covered by prior art"; it is not run.
+
+**What remains open from this file.** Neither source, as read, sets the 𝔽₂[t] symmetry of KS-38 beside the ℤ asymmetry. That contrast is the only part not found in the literature. It is a remark, not a testable seed.
