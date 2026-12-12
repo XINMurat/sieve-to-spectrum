@@ -37,7 +37,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–10: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan | KS-26–34 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–11: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen | KS-26–34 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -381,6 +381,12 @@ Sıfırları gören araçlar başka türden: açık formül ve ortalamalar (3–
 ![Şekil 10](../fig/explainer-s-unit-scale-tr.png)
 
 *Şekil 10.* Sol: {2, 3} için her toplam dört türden biri çarpı bir 2^u·3^v ortak çarpanı; Şekil 8'deki kopyalar bir kafesi dolduruyor, tekrar fraktal değil periyodik. Sağ: ortak çarpan bölününce her kopya x/z + y/z = 1 doğrusu üzerinde birkaç x/z noktasından birine düşüyor; {2, 3} ve {2, 3, 5} için (10⁹'a kadar 17 toplam bulundu). `paper/fig/sekil_anlatim_s_birim_aileler.py` ile üretildi.
+
+Bu doğruya ikinci bir eksen, log z, verince her nokta yeniden bir kopya sütununa açılıyor (Şekil 11). Toplama ve çarpma ayrı eksenlere oturuyor, ama dengesiz biçimde. Her sütunda ortak çarpanla çarpmak düz bir adım ve değerler birbirine yaklaşıyor: logaritmik koordinatın sıkışan ızgarası. Yatayda ise yalnızca toplamanın izin verdiği birkaç konum var, ve kaç asal kullanılırsa kullanılsın sayıları sonlu kalıyor. Yukarıda tarif edilen türden ikinci bir aritmetik yön, yatay ekseni dikey eksen kadar dolu yapardı.
+
+![Şekil 11](../fig/explainer-projective-log-tr.png)
+
+*Şekil 11.* {2, 3} için: yatayda x/z, dikeyde log z. Dört toplamın her kopyası birkaç dikey sütundan birinde. Ortak çarpan her sütunda yukarı doğru büyüyor ve noktalar sıklaşıyor; sütunların sayısı hiç artmıyor. `paper/fig/sekil_anlatim_izdusum_log.py` ile üretildi.
 
 ## Yöntem üzerine bir not (taslak)
 
