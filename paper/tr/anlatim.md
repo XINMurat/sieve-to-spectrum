@@ -208,6 +208,14 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 Ayrıntı: makale §9 (Şekil 7–14; KS-34–KS-37 deneyleri).
 
+**Tablodaki delikler.** Asallar bir şeklin delikleri olarak görülebilir mi? Björner böyle bir şekil kurdu: n'ye kadarki karesiz sayılar yüzler, asallar köşeler <span class="badge thm">teorem</span>. Delikleri tam olarak sayılıyor, ve her biri tek karesiz bir b'den 2b'ye kadar, log ölçeğinde hep aynı log 2 uzunluğunda yaşıyor (Şekil L, sol; KS-40) <span class="badge calc">hesap</span>. Bir eğri üzerinde delikler eğrinin Frobenius özdeğeri α'yı hissediyor, ama yalnızca eğrinin kaç noktası olduğu üzerinden (Şekil L, sağ; KS-41). Deliklerin kendisine hiçbir şey etki etmiyor: tek doğal hamle, bir asalla çarpmak, onları log ekseni boyunca kaydırıyor. Delik saymak henüz eksik boyut değil <span class="badge heur">sezgi</span>.
+
+![Şekil L](../fig/explainer-holes-tr.png)
+
+*Şekil L. Sol: Björner kompleksinin her deliği log n ekseninde b'den 2b'ye bir çubuk; kesikli çizgiyi kesen çubuklar n = 100'deki delikler. Sağ: 𝔽₂ üzerinde iki eliptik eğri eksi projektif doğru, dereceye göre nokta sayıları; çizgiler α'lı formül.*
+
+Ayrıntı: makale §9 (Şekil 15; KS-40, KS-41 deneyleri).
+
 ## Yol ve üzerindeki altı fikir
 
 **tablo → boşluklar → bir kez saymak → spektrum → toplama lifi → buluşma → eksik boyut**

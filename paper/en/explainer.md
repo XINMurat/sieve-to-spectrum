@@ -208,6 +208,14 @@ Now give the line a second axis and put log z on it, the squeezed coordinate of 
 
 Details: paper §9 (Figures 7–14; experiments KS-34 to KS-37).
 
+**Holes in the table.** Can the primes be seen as holes of a shape? Björner built one: the squarefree numbers up to n as faces, the primes as corners <span class="badge thm">theorem</span>. Its holes are counted exactly, and each lives from an odd squarefree b to 2b, the same length log 2 on a log scale (Figure L, left; KS-40) <span class="badge calc">calculation</span>. Over a curve the holes feel the curve's Frobenius eigenvalue α, but only through how many points it has (Figure L, right; KS-41). Nothing acts on the holes themselves: the only natural move, multiplying by a prime, slides them along the log axis. Counting holes is not yet the missing dimension <span class="badge heur">heuristic</span>.
+
+![Figure L](../fig/explainer-holes-en.png)
+
+*Figure L. Left: each hole of Björner's complex is a bar from b to 2b on the log n axis; the bars that cross the dashed line are the holes at n = 100. Right: over 𝔽₂, two elliptic curves minus the projective line, point counts by degree; the lines are the formula with α.*
+
+Details: paper §9 (Figure 15; experiments KS-40, KS-41).
+
 ## The road, and the six ideas on it
 
 **table → gaps → counting once → spectrum → additive fiber → meeting → missing dimension**
