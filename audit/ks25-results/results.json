@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-12T09:54:54.314451+00:00",
+  "python": "3.14.3",
+  "protocol_sha256": "d7889639865f7790c3c519e8de3afce69e4a725f65c5e2a61ada556fadfc6f39",
+  "script_sha256": "67beb6b5e2ad002502e2cfc45c7cc844fe5e901e7e4f020ec9ce471dafc88664",
+  "gate": {
+    "G1": true,
+    "G2": true,
+    "passed": true
+  },
+  "P1": {
+    "cases": 616990,
+    "exceptions": 0,
+    "passed": true
+  },
+  "P2": {
+    "cases": 633817,
+    "exceptions": 0,
+    "passed": true
+  },
+  "descriptive": {
+    "triples_with_powerful_c": 1123551,
+    "share_two_or_more_powerful_primes": 0.10965234332931928,
+    "ks15_median_kappa_arithmetic_derivative": 0.0
+  }
+}
