@@ -64,6 +64,8 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 *Şekil G. Sol: {2, 3} için her toplam dört türden biri (dikey eksen) çarpı bir 2^u·3^v ortak çarpanı (yatay eksenler); kopyalar bir kafesi dolduruyor. Sağ: ortak çarpan bölündükten sonra toplamlar x/z doğrusunun birkaç noktasına oturuyor (her toplam x/z ve y/z olmak üzere iki nokta veriyor).*
 
+**Neden x/z + y/z = 1 doğrusu.** Bu, x + y = z'nin z'ye bölünmüş hali; aynı denklem. Değişen bakış açısı. (x, y, z) üçlülerinin uzayında x + y = z'nin çözümleri orijinden geçen bir düzlem oluşturuyor. Bir çözümü ortak bir g çarpanıyla çarpmak onu orijinden çıkan ışın boyunca kaydırıyor: 1 + 2 = 3, 6 + 12 = 18, 36 + 72 = 108, … hepsi tek bir ışın üzerinde. x/z ve y/z oranları her şey g ile çarpılınca değişmiyor (6/18 = 1/3), bu yüzden z'ye bölmek her ışını doğrunun tek bir noktasına gönderiyor. 1 + 2 = 3 ailesinin tamamı (1/3, 2/3) noktasına iniyor. Bu, sol paneldeki üçüncü yönü ortadan kaldırıyor ve gerçekten farklı her toplam için bir nokta bırakıyor. Geometride buna izdüşümsel bakış deniyor: ışınlar nokta sayılıyor. S-birim teoreminin genellikle "x + y = 1'in S-birimlerinde sonlu sayıda çözümü var" diye yazılmasının, abc'nin de a, b, c'yi ortak çarpansız istemesinin nedeni bu: ikisi de her ışından tek bir temsilci seçiyor.
+
 ## Rozetler nasıl okunur
 
 - <span class="badge thm">teorem</span> Kanıtlanmış, kaynaklı bir sonuç. Makalede kaynağı verilmiştir.

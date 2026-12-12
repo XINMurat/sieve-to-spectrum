@@ -64,6 +64,8 @@ The exponent coordinates are not the (s, n) coordinates of Figure A. Those strai
 
 *Figure G. Left: for {2, 3}, every sum is one of four types (vertical axis) times a common factor 2^u·3^v (horizontal axes); the copies fill a lattice. Right: after the common factor is divided out, the sums sit at a few points of the line x/z (each sum gives the two points x/z and y/z).*
 
+**Why the line x/z + y/z = 1.** It is the same equation as x + y = z, divided by z. What changes is the view. In the space of triples (x, y, z), the solutions of x + y = z form a plane through the origin. Multiplying a solution by a common factor g moves it along the ray from the origin: 1 + 2 = 3, 6 + 12 = 18, 36 + 72 = 108, … all lie on one ray. The ratios x/z and y/z do not change when everything is multiplied by g (6/18 = 1/3), so dividing by z sends each ray to a single point of the line. The whole family of 1 + 2 = 3 lands on (1/3, 2/3). This removes the third direction of the left panel and leaves one point per genuinely different sum. Geometers call this the projective view: rays are counted as points. It is why the S-unit theorem is usually stated as "x + y = 1 has finitely many solutions in S-units", and why abc asks for a, b, c without a common factor: both pick one representative from each ray.
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
