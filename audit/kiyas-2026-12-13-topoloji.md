@@ -47,3 +47,19 @@ T1 and T2 contradict each other. One test decides both, so they are 1 independen
 ## Base rate (AD6)
 
 Björner already wrote about the individual b_k. The honest expectation is that the answer is in the paper, and the seed reduces to reading it.
+
+## Step 0 done (2026-12-13): full text read; T1 and T2 closed by prior art
+
+Björner's full text was read: sections 1–5 verbatim (ar5iv), the rest of section 6 only as a summary.
+
+- **Theorem 3.1.** Δ_n is shifted. Its reduced Betti number β_k is the number of **odd squarefree b with n/2 < b ≤ n and k+1 prime factors**.
+  - We checked this independently by GF(2) homology (`code/kontrol_bjorner_betti.py`) at n = 30, 100, 211, 500 and 1000. It matched exactly in every case.
+- **Theorem 3.6.** For fixed k, β_k ~ (n/(2 log n))·(log log n)^k/k!, a Landau count.
+- **Theorem 5.4 / Cor. 5.5.** tΔ_n is a wedge of suspensions of the Δ_{n/r²}.
+- **The paper's own reading.** The Betti results do not shed new light on M(n). It suggests "deeper topological invariants" might.
+
+**T1.** It is closed by prior art, not by a test. β_k is a Landau-type count in a dyadic window, and the error terms of such counts are known to carry the zeros of ζ (Selberg–Delange). So the waves are there by known theory. The topology adds nothing beyond the count.
+
+**T2.** Refuted as stated. The dimension split carries more than M(n): it carries each Landau count. But that extra information is classical, not topological.
+
+**Remaining direction [S].** Björner's "deeper invariants" means something that acts on the holes, such as an operator whose eigenvalues would be the γ. This is a topological form of Hilbert–Pólya. No test can be designed for it, so it stays [S].
