@@ -22,7 +22,7 @@ description: "Çarpım Tablosunun İki Lifi makalesinin okuyucu anlatımı: soru
 
 **2 · İki lif.** Aynı değeri taşıyan hücreler bir *çarpma lifi* oluşturur: ij = 12 olan hücreler (1, 12), (2, 6), (3, 4), (4, 3), (6, 2), (12, 1). Aynı ters köşegendeki hücreler bir *toplama lifi* oluşturur: i + j = 14 olan hücreler. Tamsayıların iki işlemi, tablodaki iki eğri ailesi.
 
-**3 · Logaritma.** log(ij) = log i + log j. Satırları ve sütunları logaritmik konumlara yerleştirirseniz çarpma lifleri düz çizgilere, çarpım tablosu bir toplama tablosuna dönüşür. Ama o zaman toplama lifleri bükülür. Hiçbir koordinat iki lifi birden düz yapmaz; yazının tamamı bu cümlenin sonuçları.
+**3 · Logaritma.** log(ij) = log i + log j. Satırları ve sütunları logaritmik konumlara yerleştirirseniz çarpma lifleri düz çizgilere, çarpım tablosu bir toplama tablosuna dönüşür. Ama o zaman toplama lifleri bükülür. Hiçbir koordinat iki işlemi birden düz yapmaz; yazının tamamı bu cümlenin sonuçları. (Eğri olarak iki lif de düzleştirilebilir, (i + j, ij) koordinat alınarak; ama o zaman hücreler bir ızgara olmaktan çıkar ve bükülme hangi noktaların var olduğunda yeniden ortaya çıkar.)
 
 ![Şekil 1b (makaleden)](../fig/figure1b-tr.png)
 

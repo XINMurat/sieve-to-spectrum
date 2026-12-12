@@ -22,7 +22,7 @@ description: "A reader's explainer for Two Fibers of the Multiplication Table: q
 
 **2 · Two fibers.** Cells carrying the same value form a *multiplicative fiber*: the cells with ij = 12 are (1, 12), (2, 6), (3, 4), (4, 3), (6, 2), (12, 1). Cells on the same anti-diagonal form an *additive fiber*: the cells with i + j = 14. The two operations of the integers are two families of curves in the table.
 
-**3 · The logarithm.** log(ij) = log i + log j. Place the rows and columns at logarithmic positions and the multiplicative fibers become straight lines: the multiplication table becomes an addition table. But then the additive fibers bend. No coordinate makes both fibers straight at once; the whole paper is consequences of that sentence.
+**3 · The logarithm.** log(ij) = log i + log j. Place the rows and columns at logarithmic positions and the multiplicative fibers become straight lines: the multiplication table becomes an addition table. But then the additive fibers bend. No coordinate makes both operations straight at once; the whole paper is consequences of that sentence. (As curves both fibers can be straightened, by using (i + j, ij) as coordinates; but then the cells stop forming a grid, and the bending reappears in which points exist.)
 
 ![Figure 1b (from the paper)](../fig/figure1b-en.png)
 
