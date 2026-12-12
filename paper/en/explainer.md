@@ -128,9 +128,9 @@ Details: paper §7.
 
 <span class="badge thm">theorem</span> <span class="badge heur">heuristic</span> <span class="badge calc">computation</span>
 
-Near 1, multiplication turns into addition: (1 + ηx)(1 + ηy) = 1 + η(x + y) + η²xy. It is the local form of the logarithm; starting the rows of the table at 1 + η produces anti-diagonal bands (Figure 4c) <span class="badge thm">theorem</span>.
+Near 1, multiplication turns into addition: (1 + ηx)(1 + ηy) = 1 + η(x + y) + η²xy. It is the local form of the logarithm; starting the rows of the table at 1 + η produces anti-diagonal bands (Figure 4c). The identity is elementary; that the bands carry nothing beyond Hardy–Littlewood is a check (KS-16) <span class="badge calc">computation</span>.
 
-Higher up the ladder: the pair correlation of the zeros of ζ looks like that of random matrices. The ramp of the form factor comes from the primes one at a time (Montgomery) <span class="badge thm">theorem</span>; the plateau comes from Hardy–Littlewood prime pairs (Bogomolny–Keating) <span class="badge heur">heuristic</span>. Shown with 22 491 zeros (Figure 6) <span class="badge calc">computation</span>.
+Higher up the ladder: the pair correlation of the zeros of ζ looks like that of random matrices. The ramp of the form factor comes from the primes one at a time (Montgomery, assuming the Riemann hypothesis) <span class="badge thm">theorem on RH</span>; the plateau comes from Hardy–Littlewood prime pairs (Bogomolny–Keating) <span class="badge heur">heuristic</span>. Shown with 22 491 zeros (Figure 6) <span class="badge calc">computation</span>.
 
 ![Figure 6 (from the paper)](../fig/figure6-en.png)
 
@@ -165,7 +165,7 @@ Details: paper §5 and §8.
 
 ## What this page cannot tell you
 
-- Nothing here is proved, and the paper has no new theorem. The badges say what kind of knowledge each sentence is.
+- Nothing new is proved here, and the paper has no new theorem. The badges say what kind of knowledge each sentence is.
 - Everything with a <span class="badge calc">computation</span> badge is something seen on a finite range. The repository's preregistrations show what was predicted, and when.
 - The reader test of the Lean page (can readers who see no names reconstruct the ideas?) has not yet been run for this page.
 - The device of step 2 is also used in a recently announced Lean argument about the zeros of ζ ([separate reader's page](https://xinmurat.github.io/lean-ispat-anlatimi.html)); neither this page nor the paper says anything about the correctness of that argument.
