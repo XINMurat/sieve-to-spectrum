@@ -8,7 +8,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü. Taslak, 2026-12-11; kaynakça 2026-12-12'de doğrulandı. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
+*Türkçe okuma sürümü. Taslak, 2026-12-11, gözden geçirme 2026-12-13; kaynakça 2026-12-12'de doğrulandı. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
 
 **Yazar:** M. Çağlıyan
 
@@ -17,10 +17,11 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 Çarpım tablosu iki ayrı düzey kümesi ailesi taşır: *çarpma lifleri* {(i, j) : ij = n} ve *toplama lifleri* {(i, j) : i + j = s}. Bu yazı, klasik asal sayılar kuramının büyük bir kısmının bu iki lif üzerine sorulan sorular olarak düzenlenebileceğini gösteriyor:
 - asallar çarpma liflerinin boşluklarıdır;
 - bu lifleri saymak bölen fonksiyonuna, Erdős'ün çarpım tablosu problemine, Möbius tersine, Euler çarpımına ve zeta fonksiyonunun sıfırlarına götürür;
-- toplama lifleri Goldbach'a ve Hardy–Littlewood tekil serisine götürür;
+- toplama lifleri Goldbach'a ve Hardy–Littlewood tekil serisine götürür; sıfırlar Goldbach sayısının ortalamasında yeniden görünür (Fujii);
 - radikallerin ortalaması aynı sıfırları yarı yükseklikte taşır;
 - zor problemler iki lifin buluştuğu yerde durur: abc sanısı, onun polinom karşılığı Mason–Stothers, ve Pasten'in aritmetik türevleri;
 - ispatların neden yalnızca fonksiyon cisimlerinde var olduğu: orada çarpım tablosu bir yüzey, ℤ'de değil;
+- son bölüm bükülmenin nereye gittiğini izliyor: denenen her koordinat bir işlemi ötekinin pahasına düzleştiriyor, ve çarpmanın ızgara olduğu yerde toplama, ızgarayla yalnızca sonlu kez buluşan tek bir eğri (S-birim denklemi);
 - aynı desen bölen fonksiyonundan Langlands programına uzanan yedi basamaklı merdivende tekrarlanıyor: sıfırların çift korelasyonunda rampayı asallar, platoyu Hardy–Littlewood asal çiftleri veriyor.
 
 **Bu yazıdaki hiçbir sonuç yeni değildir.** Sunulan şey, bu sonuçların türetilebildiği tek bir nesne ve okurun kendisinin koşturabileceği kısa hesaplardır.
@@ -37,7 +38,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–11: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen | KS-26–34 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–12: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen | KS-27–36 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -293,7 +294,7 @@ ve c'nin kuvvetli kısmı ikinci Wronskian'ı bölüyor, ama genelde birinciyi b
 
 ## 7. Neden: eksik boyut
 
-Bu yazıda görünen iki ispat, 6. bölümdeki Mason–Stothers ve 3. bölümün arkasındaki, sonlu cisimler üzerindeki eğriler için Riemann hipotezi, ikisi de fonksiyon cisimlerinde yaşıyor. Hiçbirinin ℤ'de bir karşılığı yok. Bu son bölüm, tablonun diliyle, fonksiyon cismi ispatlarının sahip olup tamsayıların sahip olmadığı şeyi açıklıyor. Burada yeni bir şey yok, ve bir kısmı bir teorem değil bir program.
+Bu yazıda görünen iki ispat, 6. bölümdeki Mason–Stothers ve 3. bölümün arkasındaki, sonlu cisimler üzerindeki eğriler için Riemann hipotezi, ikisi de fonksiyon cisimlerinde yaşıyor. Hiçbirinin ℤ'de bir karşılığı yok. Bu bölüm, tablonun diliyle, fonksiyon cismi ispatlarının sahip olup tamsayıların sahip olmadığı şeyi açıklıyor. Burada yeni bir şey yok, ve bir kısmı bir teorem değil bir program.
 
 **Weil'in ispatı tabloyu kullanıyor.** Sonlu bir cisim üzerindeki bir C eğrisi için Riemann hipotezinin karşılığını Weil kanıtladı [Weil 1948]. İspat, eğrinin kendisiyle çarpımı olan C × C yüzeyinde geçiyor: satırları ve sütunları C'nin noktaları olan bir çarpım tablosu. Üzerinde iki eğri var, köşegen ve Frobenius dönüşümünün grafiği, ve sıfırlar üzerindeki sınır, bunların kesişim sayılarının bir pozitiflik özelliğinden geliyor (modern biçimiyle, yüzey üzerindeki Hodge indeks teoremi). İki bileşen bir çarpım ve onun köşegeni; 1. bölümdeki, karelerin tablonun köşegeninde durduğu aynı iki nesne. 3. bölümün ölçümle elde edemediği iptal, fonksiyon cisimlerinde bu yüzeyin geometrisinden geliyor.
 
@@ -307,7 +308,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 
 **Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi?
 
-**Harita, tek bir resimde.** Bölümleri bir araya toplarsak (son satırı 8. bölüm ekliyor):
+**Harita, tek bir resimde.** Bölümleri bir araya toplarsak (son iki satırı 8. ve 9. bölümler ekliyor):
 
 | Tabloya sorulan soru | Klasik cevap | Bölüm |
 |---|---|---|
@@ -315,12 +316,13 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 | Lifler ortalamada ne kadar büyük? | Dirichlet'nin hiperbolü; Erdős–Ford | 1 |
 | Boşlukları lif sayımlarından nasıl okuruz? | Möbius tersi; Euler çarpımı; açık formül; ζ'nin sıfırları | 3 |
 | Bir sayı, ortalamada, hangi boşluklardan yapılıyor? | Σ rad(n) ~ Cx²/2; γ/2'de sıfırlar | 4 |
-| Boşluklar toplama lifleriyle nasıl kesişiyor? | Goldbach; Hardy–Littlewood; sıfır yok | 5 |
+| Boşluklar toplama lifleriyle nasıl kesişiyor? | Goldbach; Hardy–Littlewood; sıfırlar ortalamada (Fujii), noktasal olarak yalnızca ψ üzerinden | 5 |
 | İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
 | İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
 | Desen merdivenin üst basamaklarında da tekrarlanıyor mu? | Çift korelasyon: rampa asallardan, plato asal çiftlerinden; toplama tarafı yalnızca fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş | 8 |
+| Bükülme nereye gidiyor? | Koordinatlar; Fermat bölümleri; S-birim denklemi; çarpma ızgarasında tek bir eğri olarak toplama | 9 |
 
-Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden basit yapmıyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
+Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden aynı anda öteleme yapmıyor.
 
 
 ## 8. Merdivende iki lif
@@ -347,7 +349,7 @@ Bu yazının arkasındaki depo aynı malzemeyi yedi basamaklı bir merdiven olar
 
 **Öteki basamaklar.** Operatör basamağında roller tersine dönüyor. Aynı Λ iki konvolüsyon operatörü tanımlıyor. Dirichlet konvolüsyonu n^{−s} çarpımsal karakterleriyle köşegenleşiyor, tekillikleri sıfırlar; özdeğerleri sıfırlar olan öz-eşlenik bir operatör ise hâlâ bilinmiyor, ve Berry ile Keating'in H = xp önerisi [Berry–Keating 1999] bir kılavuz, bir inşa değil. ℤ/N üzerindeki toplamsal konvolüsyon toplamsal karakterlerle köşegenleşiyor, spektrumu da daire yönteminin üstel toplamı: ℤ/2²⁴ üzerinde en büyük yirmi değeri q ≤ 10 olan a/q kesirlerinde, büyüklükleri |μ(q)|/φ(q) çarpı Dirichlet çekirdeğine %0,05 içinde uyuyor (KS-26 deneyi). Yani toplama hücresi klasik olan; boş hücre çarpma operatörü. Benzetmenin bir sınırı var: toplamsal operatör öz-eşlenik değil ve spektrumu bir sıfırlar kümesi değil. Toplama lifi kendi başına bir rastgele matris operatörü de vermiyor: 4000 boyutlu gerçek simetrik 1_{a+b asal} matrisinin aralıkları Poisson benzeri (ortalama oran 0,394), yirmi Cramér modelinden ayırt edilemez (0,374–0,405) ve GOE ile GUE'den uzak (KS-27 deneyi). Çarpma kesiti de aynı davranıyor: 1 ≤ i, j ≤ 4000 üzerinde Λ ile Dirichlet konvolüsyonunun simetrik hali 0,503 ortalama oran veriyor; bu önce Cramér kontrollerine göre bir fazlalık gibi göründü (z = 2,6, KS-29), ama kontroller de ağırlıklarını Λ gibi asal kuvvetlerinde tekrarlayınca aralığın içine düştü (z = 1,8, KS-30). Verinin verdiği şey bir operatör değil, bir ölçüm aracı: (ψ(e^u) − e^u)e^{−u/2} sinyalinin kaydırma operatörüne 10⁷'ye kadar uydurulan bir matrix pencil, ilk sıfırlar için β ≈ ½'yi yaklaşık 0,01 içinde okuyor ve eklenen β = 0,6'lık çizgi dışı bir sıfırı 0,599 olarak geri buluyor (KS-28 deneyi). Üniterliği ölçüyor; kanıtlamıyor. Aile basamağında karşılık tam, ama yalnızca sonlu cisimlerde: orada bir toplamsal ve bir çarpımsal karakteri karıştıran toplamlar Deligne teoremiyle [Deligne 1980] denetleniyor, Katz ve Sarnak'ın aileleri [Katz–Sarnak 1999] de aynı kohomoloji üzerine kurulu. En üst basamakta Kuznetsov formülü [Kuznetsov 1981], bir toplama nesnesi olan Kloosterman toplamlarının toplamlarını otomorf formların spektral verisine çeviriyor, ve Σ a(n)a(n + h) kaydırılmış toplamları toplamsal kaymaların standart giriş yolu. Bunların hiçbiri ikili Goldbach problemine ulaşmıyor.
 
-**Desen.** Her basamakta çarpma tarafı bir programa dönüşmüş. Önceki bir taslak, toplama tarafının ancak ikinci bir *geometrik* boyutun bulunduğu yerde dolduğunu söylüyordu. Bu, faz basamağında yanlış: daire yöntemi üç asal için eksiksiz bir program, ve üçlü Goldbach ℤ üzerinde koşulsuz bir teorem (Vinogradov 1937'de bütün büyük tek sayılar için; 5'ten büyük her tek sayı için [Helfgott 2013]), ortada hiçbir yüzey yokken. Önceden sabitlenmiş ölçütlerle yazıldığında (depoda `audit/ok01-madde6-merdiven-olcutu.md`), tablo başka bir çizgiyi destekliyor. Toplama tarafı tam olarak fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş: üçlü Goldbach'ta üçüncü asal, Fujii teoreminde s üzerinden toplam, sonlu cisimlerde aile parametresi. Tek bir toplama lifinde kalan her ifade açık ya da sezgisel: ikili Goldbach, sabit bir h kayması için plato. Chen teoremi sınır durumu; noktasal, ama bedelini bir asalı neredeyse-asalla değiştirerek ödüyor. KS-19 ve KS-24 deneyleri aynı çizgiyi sayısal olarak gösteriyor: sıfırlar s üzerinden ortalamada temiz, noktasal olarak ise yalnızca ψ'nin görüntüsü ve aralık büyüdükçe gürültüye gömülüyor. Bu, tablonun yazarı tarafından yapılmış bir okuma, bir teorem değil; ℤ üzerinde tek bir toplama lifindeki herhangi bir noktasal ifadenin koşulsuz kanıtı, büyük s için ikili Goldbach da dahil, onu çürütür. Bu tür kanıtların bilinen teknik engeli elek kuramının parite engeli; bu okumayla ilişkisini incelemedik.
+**Desen.** Her basamakta çarpma tarafı bir programa dönüşmüş. Önceki bir taslak, toplama tarafının ancak ikinci bir *geometrik* boyutun bulunduğu yerde dolduğunu söylüyordu. Bu, faz basamağında yanlış: daire yöntemi üç asal için eksiksiz bir program, ve üçlü Goldbach ℤ üzerinde koşulsuz bir teorem (bütün büyük tek sayılar için [Vinogradov 1937]; 5'ten büyük her tek sayı için [Helfgott 2013]), ortada hiçbir yüzey yokken. Önceden sabitlenmiş ölçütlerle yazıldığında (depoda `audit/ok01-madde6-merdiven-olcutu.md`), tablo başka bir çizgiyi destekliyor. Toplama tarafı tam olarak fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş: üçlü Goldbach'ta üçüncü asal, Fujii teoreminde s üzerinden toplam, sonlu cisimlerde aile parametresi. Tek bir toplama lifinde kalan her ifade açık ya da sezgisel: ikili Goldbach, sabit bir h kayması için plato. Chen teoremi sınır durumu; noktasal, ama bedelini bir asalı neredeyse-asalla değiştirerek ödüyor. KS-19 ve KS-24 deneyleri aynı çizgiyi sayısal olarak gösteriyor: sıfırlar s üzerinden ortalamada temiz, noktasal olarak ise yalnızca ψ'nin görüntüsü ve aralık büyüdükçe gürültüye gömülüyor. Bu, tablonun yazarı tarafından yapılmış bir okuma, bir teorem değil; ℤ üzerinde tek bir toplama lifindeki herhangi bir noktasal ifadenin koşulsuz kanıtı, büyük s için ikili Goldbach da dahil, onu çürütür. Bu tür kanıtların bilinen teknik engeli elek kuramının parite engeli; bu okumayla ilişkisini incelemedik.
 
 ## 9. Bükülme nereye gidiyor
 
@@ -364,11 +366,7 @@ Bu bölüm, sonraki deneylerin ve okur için hazırlanan anlatım sayfasındaki 
 *Şekil 8.* 2^a·3^b sayıları için üs koordinatları. Sol: 6 ile çarpmak (1, 1) adımı, 101'in Fermat bölümü bir düzlem dalgası. Sağ: ortak çarpanı olmayan x + y = z toplamları yalnızca 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9 (kalın); ince çizgiler aynı toplamların 6, 36, 216 ve 1296 ile çarpılmışı. Kod listeyi a < 36, b < 24 için denetliyor. `paper/fig/sekil_anlatim_s_birim.py` ile üretildi.
 
 **Kaba istatistikler asalları değil, bir çarpma yapısını görüyor.** Önceden kaydedilmiş birkaç deney, liflerden kurulan bir matrisin ya da tablonun gerçek asalların izini taşıyıp taşımadığını sordu.
-- 1_{a+b asal} Hankel matrisinin aralıkları Poisson benzeri, Cramér modelleri gibi (KS-27).
-- Λ'nın simetrikleştirilmiş Dirichlet kesiti önce sapıyor gibi göründü, ama eşlenmiş kontroller sapmayı soğurdu (KS-29, KS-30).
-- Rastgele Beurling asallarından kurulan tablolar gerçeğinden ayırt edilemiyor (KS-31).
-- Yalnızca büyük asalları oynatmak sınırda bir sonuç verdi; bu muhtemelen çakışan özdeğerlerden gelen bir yapay etki (KS-33).
-- 91 806 asal çiftinin q_p(ℓ) ve q_ℓ(p) Fermat bölümleri birbirinden bağımsız (KS-34).
+Hiçbiri bulamadı. Asalların Hankel matrisi, Λ'nın simetrikleştirilmiş Dirichlet kesiti, rastgele Beurling asallarından kurulan tablolar ve asal çiftlerinin Fermat bölümleri rastgele modellerine benziyor; bunun dışında bir sınırda çürütme (KS-33) ve eşlemeden sonra kalan küçük bir artık (KS-30) var. Liste yöntem notunda.
 
 Sıfırları gören araçlar başka türden: açık formül ve ortalamalar (3–5. bölümler), spektrumu tekil seri olan toplamsal konvolüsyon operatörü (KS-26), ve asal sinyalinin kaydırma operatörü (KS-28). Asalların kimliği tablonun ince yapısında duruyor, basit spektral istatistiklerin çözebildiği düzeyin altında.
 
@@ -382,15 +380,31 @@ Sıfırları gören araçlar başka türden: açık formül ve ortalamalar (3–
 
 *Şekil 10.* Sol: {2, 3} için her toplam dört türden biri çarpı bir 2^u·3^v ortak çarpanı; Şekil 8'deki kopyalar bir kafesi dolduruyor, tekrar fraktal değil periyodik. Sağ: ortak çarpan bölününce her kopya x/z + y/z = 1 doğrusu üzerinde birkaç x/z noktasından birine düşüyor; {2, 3} ve {2, 3, 5} için (10⁹'a kadar 17 toplam bulundu). `paper/fig/sekil_anlatim_s_birim_aileler.py` ile üretildi.
 
-Bu doğruya ikinci bir eksen, log z, verince her nokta yeniden bir kopya sütununa açılıyor (Şekil 11). Toplama ve çarpma ayrı eksenlere oturuyor, ama dengesiz biçimde. Her sütunda ortak çarpanla çarpmak düz bir adım ve değerler birbirine yaklaşıyor: logaritmik koordinatın sıkışan ızgarası. Yatayda ise yalnızca toplamanın izin verdiği birkaç konum var, ve kaç asal kullanılırsa kullanılsın sayıları sonlu kalıyor. Yukarıda tarif edilen türden ikinci bir aritmetik yön, yatay ekseni dikey eksen kadar dolu yapardı. Aradaki farkı iki sayım ölçüyor. İlk k asalla, k = 2, …, 6, ortak çarpanı olmayan toplamların sayısı 4, 17, 63, 190 ve 545; z için sınır 10¹⁰'dan 10¹¹'e çıkarılınca değişmiyor. log N(k)/k 1,05 civarında düzleşiyor; yani her yeni asal çarpma tarafına bütün bir eksen eklerken toplama tarafına yalnızca yaklaşık üç kat sütun ekliyor, ve fark açılıyor (KS-36 deneyi). Öbür yönde, 10⁷'ye kadarki 664 576 asal boyunca 2'nin ve 3'ün Fermat bölümleri bağımsız, düzgün dağılmış rastgele yürüyüşler gibi davranıyor: birikmiyorlar, ve iki sütun birbirinden bağımsız (KS-35 deneyi).
+Bu doğruya ikinci bir eksen, log z, verince her nokta yeniden bir kopya sütununa açılıyor (Şekil 11). Toplama ve çarpma ayrı eksenlere oturuyor, ama dengesiz biçimde. Her sütunda ortak çarpanla çarpmak düz bir adım ve değerler birbirine yaklaşıyor: logaritmik koordinatın sıkışan ızgarası. Yatayda ise yalnızca toplamanın izin verdiği birkaç konum var, ve kaç asal kullanılırsa kullanılsın sayıları sonlu kalıyor. Yukarıda tarif edilen türden ikinci bir aritmetik yön, yatay ekseni dikey eksen kadar dolu yapardı. Aradaki farkı iki sayım ölçüyor. İlk k asalla, k = 2, …, 6, ortak çarpanı olmayan toplamların sayısı 4, 17, 63, 190 ve 545; z için sınır 10¹⁰'dan 10¹¹'e çıkarılınca değişmiyor. Büyüme yavaşlayarak artıyor: log N(k)/k sırasıyla 0,69, 0,94, 1,04, 1,05, 1,05; önceden kaydedilen doğrusal model çürüdü, ve bu beş noktada her yeni asal çarpma tarafına bütün bir eksen eklerken toplama tarafına yalnızca yaklaşık üç kat sütun ekliyor (KS-36 deneyi). Öbür yönde, 10⁷'ye kadarki 664 576 asal boyunca 2'nin ve 3'ün Fermat bölümleri bağımsız, düzgün dağılmış rastgele yürüyüşler gibi davranıyor: birikmiyorlar, ve iki sütun birbirinden bağımsız (KS-35 deneyi).
 
 ![Şekil 11](../fig/explainer-projective-log-tr.png)
 
 *Şekil 11.* {2, 3} için: yatayda x/z, dikeyde log z. Dört toplamın her kopyası birkaç dikey sütundan birinde. Ortak çarpan her sütunda yukarı doğru büyüyor ve noktalar sıklaşıyor; sütunların sayısı hiç artmıyor. `paper/fig/sekil_anlatim_izdusum_log.py` ile üretildi.
 
+Oranı da logaritmik ölçeğe koymak, h = log(y/x), bu bölümün en yalın biçimini veriyor (Şekil 12). İki eksen de u·log 2 + v·log 3 değerlerini alıyor, yani logaritmik koordinatın sıkışan ızgarası iki yönde birden, ve çarpma bu ızgaranın içinde bir öteleme. Toplama tek bir sabit eğriye dönüşüyor: x + y = z, x'e bölününce log(z/x) = log(1 + e^h) oluyor. Bir çözüm, eğrinin tam üstünde duran bir ızgara noktası. log 3 / log 2 irrasyonel olduğu için ızgara değerleri yoğun, ve eğri pek çok ızgara noktasının çok yakınından geçiyor, ama yalnızca dördüne tam isabet ediyor. Böyle bir eğrinin ızgarayı ne kadar yakından ıskalayabileceği Baker'ın logaritmalarda doğrusal formlar kuramının konusu; S-birim denkleminin sonluluğuna giden bilinen yol bu. Burada yalnızca bir işaret olarak anıyoruz, kullanmıyoruz. Bu koordinatta 1. bölümün bulduğu bükülme tek bir eğri: log(1 + e^h).
+
+![Şekil 12](../fig/explainer-log-log-tr.png)
+
+*Şekil 12.* İki eksen de logaritmik; 2 ve 3'ten yapılmış oranlar için (|u|, |v| ≤ 12). Gri: u·log 2 + v·log 3 ızgarası. Mavi: log(z/x) = log(1 + e^h) eğrisi, yani x + y = z. Kırmızı: dört tam isabet 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9, tam kesirlerle denetlendi. Turuncu: bu pencerede 0,004'ten yakın 8 ıska. `paper/fig/sekil_anlatim_log_log.py` ile üretildi.
+
+**Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
+
 ## Yöntem üzerine bir not (taslak)
 
 Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve çürütme koşulları her koşudan önce yazıldı, çürüyen hipotezler saklandı. Protokoller, kod ve sonuçlar, hash'lerle birbirine bağlı olarak eşlik eden depoda duruyor. Türetmeler, kod ve denetim bir yapay zekâ modelinin (Claude, Anthropic) desteğiyle yapıldı; sorular, yön ve her ifadenin sorumluluğu yazara aittir. Literatür taraması, çalışma sırasında yapılan iki yenilik iddiasını düzeltti: 6. bölümdeki toplamsallık kusuru Pasten'in sorusunun sabit türevli, saf bir hali çıktı, ve Pasten türevleri Laniewski ve Müller tarafından zaten hesaplanmıştı. İki düzeltme de depoda saklanıyor.
+
+**9. bölümün arkasındaki deneyler.**
+- 1_{a+b asal} Hankel matrisinin aralıkları Poisson benzeri, Cramér modelleri gibi (KS-27).
+- Λ'nın simetrikleştirilmiş Dirichlet kesiti önce kontrolünden saptı (z = 2,6, KS-29). Eşlenmiş kontroller tekrarlanan ağırlıkların bir karıştırıcı olduğunu gösterdi; 2σ'nın altında, eşiği tanımlanmamış z = 1,8'lik bir artık kalıyor (KS-30).
+- Rastgele Beurling asallarından kurulan tablolar gerçeğinden ayırt edilemiyor (KS-31). İkinci, eşlenmiş bir şema geçidini iki kez geçemedi ve hüküm vermedi (KS-32).
+- Yalnızca büyük asalları oynatmak taban oranını sınırda çürüttü (z = 2,92); küçük kesimli koşu geçidini geçemedi. Çakışan özdeğerlerin bu oynatmada ayrıştığı, koşudan sonra yapılmış bir okuma (KS-33).
+- 91 806 asal çiftinin q_p(ℓ) ve q_ℓ(p) Fermat bölümleri birbirinden bağımsız (KS-34). 2'nin ve 3'ün 10⁷'ye kadarki 664 576 asal boyunca Fermat bölümleri bağımsız, düzgün dağılmış rastgele yürüyüşler gibi davranıyor (KS-35).
+- İlk k asalın çarpımlarından oluşan, ortak çarpanı olmayan x + y = z toplamlarının sayısı k = 2, …, 6 için 4, 17, 63, 190 ve 545; sınır 10¹⁰'dan 10¹¹'e çıkınca değişmiyor. Önceden kaydedilen eğim sınırı tuttu, doğrusal model çürüdü: büyüme yavaşlayarak artıyor (KS-36).
 
 ## Kaynaklar
 
@@ -445,4 +459,5 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - J. Tits, Sur les analogues algébriques des groupes semi-simples complexes, in *Colloque d'algèbre supérieure*, Bruxelles 1956, Centre Belge de Recherches Mathématiques, Louvain, 1957.
 - V. Ufnarovski and B. Åhlander, How to differentiate a number, *J. Integer Seq.* 6 (2003), Article 03.3.4.
 - C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
+- I. M. Vinogradov, Representation of an odd number as a sum of three primes, *Comptes Rendus (Doklady) de l'Académie des Sciences de l'URSS* (1937).
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.
