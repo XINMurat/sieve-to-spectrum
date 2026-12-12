@@ -100,7 +100,7 @@ Goldbach sorusu, s = i + j toplama lifinde iki koordinatı da asal olan bir hüc
 
 *Şekil 4 (makaleden). (a) Goldbach sayısı: kuyruklu yıldız. (b) Hardy–Littlewood tahminine bölününce tek bir yatay bant. (c) Satırlar 1 + η'dan başlayınca ortaya çıkan ters köşegen bantlar (adım 8).*
 
-Sıfırlar toplama lifinde de var, ama yalnızca ortalamada: Fujii, Riemann hipotezi altında, Goldbach sayısının *ortalamasının* sıfırlar üzerinden bir terim taşıdığını gösterdi <span class="badge thm">teorem</span>. Noktasal kalanda bizim ölçümümüz bir şey görmedi <span class="badge calc">hesap</span>.
+Sıfırlar toplama lifinde de var, en belirgin olarak ortalamada: Fujii, Riemann hipotezi altında, Goldbach sayısının *ortalamasının* sıfırlar üzerinden bir terim taşıdığını gösterdi <span class="badge thm">teorem</span>. log p · log q ile ağırlıklandırınca noktasal kalan da onları, daha zayıf olarak gösteriyor <span class="badge calc">hesap</span>.
 
 Ayrıntı: makale §5.
 

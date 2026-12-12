@@ -100,7 +100,7 @@ Goldbach asks whether the additive fiber s = i + j contains a cell with both coo
 
 *Figure 4 (from the paper). (a) The Goldbach count: the comet. (b) Divided by the Hardy–Littlewood prediction, a single horizontal band. (c) The anti-diagonal bands that appear when the rows start at 1 + η (step 8).*
 
-The zeros are present in the additive fiber too, but only on average: Fujii showed, assuming the Riemann hypothesis, that the *average* of the Goldbach count carries a term given by the zeros <span class="badge thm">theorem</span>. In the pointwise remainder our measurement saw nothing <span class="badge calc">computation</span>.
+The zeros are present in the additive fiber too, most clearly on average: Fujii showed, assuming the Riemann hypothesis, that the *average* of the Goldbach count carries a term given by the zeros <span class="badge thm">theorem</span>. Weighted by log p · log q, the pointwise remainder shows them too, more weakly <span class="badge calc">computation</span>.
 
 Details: paper §5.
 
