@@ -40,6 +40,12 @@ description: "A reader's explainer for Two Fibers of the Multiplication Table: q
 
 *Figure C. Left: q_p(i) = (i^(p−1) − 1)/p mod p, for i ≤ 120 and primes p ≤ 400, coloured by q_p(i)/p. White cells are the multiples of p, where it is undefined; the column i = 1 is always 0. Each row on its own is orderly: it turns products into sums, q_p(ab) = q_p(a) + q_p(b) (mod p), so each prime has its own logarithm. The rows do not agree with each other, and the picture is noise. Right: the single column i = 2 for p ≤ 4000. It scatters evenly, and it hits zero only at the Wieferich primes 1093 and 3511. A derivative serving all primes at once would be one function behind all these rows. The figure shows that none is visible: there are as many derivatives as primes, and they do not fit together.*
 
+The noise in each row is partly an artefact of the order. Lay the same row out by prime factorisation instead of by size, putting 2^a · 3^b at the point (a, b), and it becomes a clean wave (Figure D). The reason is the logarithm rule: q_p(2^a 3^b) = a·q_p(2) + b·q_p(3) (mod p), a plane wave wrapped modulo p. A row is therefore fixed entirely by its values at the primes, and all the disorder of Figure C reduces to one prime-by-prime table, with rows p, columns ℓ and entries q_p(ℓ). The logarithmic panel of Figure A uses the ordinary logarithm, which belongs to the "prime at infinity"; each row of Figure C is the logarithm belonging to one prime p. Every prime has its own logarithm. Each of them turns multiplication into addition, at its own scale, and the missing dimension would be what binds them into one object. Whether the prime-by-prime table hides a relation between its rows is an open seed in the repository (`audit/kiyas-2026-12-13-fermat-tablosu.md`), not a result.
+
+![Figure D](../fig/explainer-exponent-coordinates-en.png)
+
+*Figure D. One row of Figure C (p = 101), laid out two ways. Left: by size, i = 1…1600, which looks like noise. Right: by exponents, i = 2^a · 3^b at (a, b), which gives stripes, because each prime's Fermat quotient is a logarithm.*
+
 ## How to read the badges
 
 - <span class="badge thm">theorem</span> A proved result with a source, cited in the paper.
