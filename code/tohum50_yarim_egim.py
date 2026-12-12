@@ -18,11 +18,11 @@ def vp(n, p):
     while n % p == 0: n //= p; k += 1
     return k
 
-def slope(v, smin):
+def slope(v, smin, minpts=4):
     v = np.sort(np.array(v)); n = len(v)
     t, idx = np.unique(v, return_index=True); S = 1 - idx / n
     keep = S >= smin; t, S = t[keep][1:], S[keep][1:]
-    return float(np.polyfit(t, np.log(S), 1)[0]) if len(t) >= 4 else None
+    return float(np.polyfit(t, np.log(S), 1)[0]) if len(t) >= minpts else None
 
 def main():
     res = {"utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
@@ -48,7 +48,8 @@ def main():
             P3 &= d_inf is not None and abs(d_inf) <= 0.15
             row[w] = {"slopes": s, "mean": mean, "inf_minus_primes": d_inf}
             if (k, B, w) == (8, 10**9, "long"):
-                G = all(abs(s[str(p)] - k49[str(p)]) < 1e-9 for p in PR + ["inf"])
+                # gate uses KS-49's own rule (>= 2 points), not the >= 4 rule of the predictions
+                G = all(abs(slope(m[p], 1e-3, 2) - k49[str(p)]) < 1e-9 for p in PR + ["inf"])
         res["runs"].append(row)
         print(k, B, len(Z), {w: (round(row[w]["mean"], 3) if row[w]["mean"] is not None else None,
                                  round(row[w]["inf_minus_primes"], 3) if row[w]["inf_minus_primes"] is not None else None) for w in ("short", "long")}, flush=True)
