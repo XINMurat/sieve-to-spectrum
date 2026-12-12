@@ -194,7 +194,13 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 *Şekil I. İki eksen de logaritmik; 2 ve 3'ten yapılmış oranlar için (|u|, |v| ≤ 12). Gri: ızgara. Mavi: log(z/x) = log(1 + e^h) eğrisi, yani x + y = z. Kırmızı: dört tam isabet, 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9 (kod bunları tam kesirlerle denetliyor). Turuncu: 0,004'ten yakın ıskalar.*
 
-Ayrıntı: makale §9 (Şekil 7–12; KS-34–KS-36 deneyleri).
+**Uzak kol.** Eğriyi sağa doğru izleyin (Şekil J). h büyüdükçe eğri köşegene yapışıyor: aradaki fark yaklaşık e^−h, üstel hızla küçülüyor. Orada bir isabet, y ile z'nin komşu olması demek, 8 ile 9 ya da 4374 ile 4375 gibi; ve bunlar tam olarak en yüksek kaliteli abc üçlüleri: küçük asallardan yapılmış büyük bir c. 2, 3, 5 ve 7 ile 10¹⁰'a kadar 63 isabet var; en uzağı h = 8,38'de 1 + 4374 = 4375 (kalite 1,57), ve ötesinde kol boş <span class="badge calc">hesap</span>. Eğri köşegene, birkaç asalın çarpımlarının birbirine yaklaşabildiğinden daha hızlı yaklaşıyor; abc sanısı bu yarışla ilgili <span class="badge conj">sanı</span>. Uzakta olmak tek başına yetmiyor: 3 + 125 = 128, radikali 30 küçük olduğu için h = 3,73'te 1,43 kaliteye ulaşıyor.
+
+![Şekil J](../fig/explainer-far-branch-tr.png)
+
+*Şekil J. {2, 3, 5, 7} için 63 isabet, abc kalitesine göre renkli. Sol: eğri ve köşegen. Sağ: köşegene uzaklık log ölçekte; eğri neredeyse düz bir çizgiye dönüşüyor, en yüksek kaliteli üçlüler en sağda.*
+
+Ayrıntı: makale §9 (Şekil 7–13; KS-34–KS-36 deneyleri).
 
 ## Yol ve üzerindeki altı fikir
 

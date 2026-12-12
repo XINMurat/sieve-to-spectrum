@@ -194,7 +194,13 @@ Now give the line a second axis and put log z on it, the squeezed coordinate of 
 
 *Figure I. Both axes logarithmic, for ratios built from 2 and 3 (|u|, |v| ≤ 12). Grey: the grid. Blue: the curve log(z/x) = log(1 + e^h), which is x + y = z. Red: the four exact hits, 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 and 1 + 8 = 9 (the script checks them with exact fractions). Orange: near misses, closer than 0.004.*
 
-Details: paper §9 (Figures 7–12; experiments KS-34 to KS-36).
+**The far branch.** Follow the curve to the right (Figure J). For large h it hugs the diagonal: the gap is about e^−h, shrinking exponentially. A hit out there means y and z are neighbours, like 8 and 9 or 4374 and 4375, and these are exactly the abc triples of highest quality: a large c made of small primes. With 2, 3, 5 and 7 there are 63 hits up to 10¹⁰; the farthest is 1 + 4374 = 4375 at h = 8.38 (quality 1.57), and beyond it the branch is empty <span class="badge calc">computation</span>. The curve closes in on the diagonal faster than products of a few primes can come close to each other, and that race is what the abc conjecture is about <span class="badge conj">conjecture</span>. Being far out is not enough on its own: 3 + 125 = 128 has quality 1.43 at h = 3.73 because its radical, 30, is small.
+
+![Figure J](../fig/explainer-far-branch-en.png)
+
+*Figure J. The 63 hits for {2, 3, 5, 7}, coloured by abc quality. Left: the curve and the diagonal. Right: the distance from the diagonal on a log scale; the curve becomes nearly a straight line, and the highest-quality triples sit farthest to the right.*
+
+Details: paper §9 (Figures 7–13; experiments KS-34 to KS-36).
 
 ## The road, and the six ideas on it
 
