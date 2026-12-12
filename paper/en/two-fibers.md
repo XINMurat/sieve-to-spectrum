@@ -28,7 +28,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
-| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–14: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch, ℤ beside 𝔽₂[t] | KS-27–37 |
+| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes | Figs. 7–15: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch, ℤ beside 𝔽₂[t], Björner's holes | KS-27–41 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -296,7 +296,7 @@ The product does not add a dimension. There is no surface, no diagonal inside it
 
 **The field with one element.** The idea that ℤ should nevertheless be a curve over some deeper base, a "field with one element" 𝔽₁, goes back to Tits [Tits 1957] and was developed into a program by Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes and Consani [Connes–Consani 2016] and others. Two features of these theories match the picture of this paper. First, many of them start from the multiplicative monoid alone: Deitmar's schemes over 𝔽₁ are built from monoids, and the "arithmetic site" of Connes and Consani is built on the multiplicative semigroup ℕ^× with a tropical structure. In our terms, they keep the multiplicative fibers and set the additive ones aside, and then must find a way to bring addition back. Lorscheid's blueprints do this by recording, next to the monoid, which additive relations hold. Second, "count once" has an idempotent form that needs no Möbius signs at all, the union, in which 1 + 1 = 1; the Boolean semiring {0, 1} and the tropical semirings of these theories live in that world, "characteristic one". There nothing cancels, because there is no subtraction, and the statement of the Riemann hypothesis, a statement about cancellation, cannot be written directly. The structures exist and carry the data; the theorem has not followed.
 
-**The absolute shtuka.** Over function fields there is a further tool. Drinfeld's shtukas [Drinfeld 1974, 1987] are objects on products like C × C in which the Frobenius acts on one factor only. They are the engine of the Langlands correspondence for function fields [L. Lafforgue 2002; V. Lafforgue 2018]. An "absolute" version for ℤ, a shtuka over Spec ℤ ×_{𝔽₁} Spec ℤ, would need the product that collapses above to have a second dimension when taken over 𝔽₁. This is a hope rather than a construction, and we do not try to survey the proposals. It is, however, the precise form of the question that started the work behind this paper: whether the integers are the "shadow" of a richer two-dimensional object, in which the two fibers of the multiplication table would be two coordinates instead of two incompatible structures on one line.
+**The absolute shtuka.** Over function fields there is a further tool. Drinfeld's shtukas [Drinfeld 1974, 1987] are objects on products like C × C in which the Frobenius acts on one factor only. They are the engine of the Langlands correspondence for function fields [L. Lafforgue 2002; V. Lafforgue 2018]. An "absolute" version for ℤ, a shtuka over Spec ℤ ×_{𝔽₁} Spec ℤ, would need the product that collapses above to have a second dimension when taken over 𝔽₁. This is a hope rather than a construction, and we do not try to survey the proposals. It is, however, the precise form of the question that started the work behind this paper: whether the integers are the "shadow" of a richer two-dimensional object, in which the two fibers of the multiplication table would be two coordinates instead of two incompatible structures on one line. Section 9 ends with a topological check of the same point: the holes of the multiplication table can be counted, but nothing acts on them (Figure 15).
 
 **The map, in one picture.** Collecting the sections (Sections 8 and 9 add the last two rows):
 
@@ -310,7 +310,7 @@ The product does not add a dimension. There is no surface, no diagonal inside it
 | How do both fibers constrain one triple? | abc; Mason–Stothers over function fields; Pasten | 6 |
 | Why do the proofs exist only over function fields? | C × C and the derivative; Spec ℤ has no second dimension; 𝔽₁ | 7 |
 | Does the pattern repeat up the ladder? | Pair correlation: ramp from primes, plateau from prime pairs; additive side settled only where an extra variable is averaged | 8 |
-| Where does the bending go? | Charts; Fermat quotients; S-unit equation; addition as one curve in the grid of multiplication | 9 |
+| Where does the bending go? | Charts; Fermat quotients; S-unit equation; addition as one curve in the grid of multiplication; holes with nothing acting on them | 9 |
 
 Every row is classical. What the table adds is that all of them are questions about the same object, and that the hard ones are hard for the same reason: the integers carry two structures, and no single coordinate makes both of them translations at once.
 
@@ -394,6 +394,12 @@ The same picture over 𝔽₂[t] shows what the derivative does (Figure 14, expe
 
 *Figure 14.* The far branch over ℤ and over 𝔽₂[t], quality against h. Left: the 63 hits for {2, 3, 5, 7} up to 10¹⁰ (KS-36). Right: for {t, t + 1, t² + t + 1, t³ + t + 1} up to degree 24, the 28 primitive solutions (blue, all below quality 1) and the Frobenius copies (grey). Produced by `paper/fig/sekil_anlatim_z_f2.py`; the predictions were preregistered as KS-37.
 
+**Holes, and nothing acting on them.** Topology offers one more reading of "the primes are gaps". Björner's complex Δ_n has the squarefree numbers up to n as its faces and the primes as its vertices; its Euler characteristic is the Mertens function, and it is a wedge of spheres whose k-dimensional holes are counted exactly by the odd squarefree b in (n/2, n] with k + 1 prime factors [Björner 2011, Thm 3.1]. Growing n, every hole is born at b and dies at 2b: in u = log n each lives exactly log 2 (Figure 15a; experiment KS-40, whose preregistered rule missed only the boundary bar of b = 1). Two consequences follow. Every operator compatible with the growth is triangular in the order of birth, with one free number per hole on its diagonal, so nothing in this structure forces the zeros as eigenvalues; and the only natural maps that leave it, multiplication by an odd prime p, are translations by log p, the shift operator of Section 3 again. Over a curve the same complex is built from squarefree divisors (Figure 15b; KS-41). Its holes carry the Frobenius eigenvalue α exactly through the point counts, but Frobenius fixes every closed point and so acts trivially on them. The holes count what the missing dimension produces; they are not that dimension.
+
+![Figure 15](../fig/explainer-holes-en.png)
+
+*Figure 15.* (a) Persistence bars of Björner's complex for odd squarefree b ≤ 150, in u = log n, coloured by dimension; the bars crossing the dashed line are the holes of Δ₁₀₀, and the arrow is multiplication by 3. (b) Over 𝔽₂, the number of degree-D points of two elliptic curves minus that of ℙ¹ (dots), against −(1/D) Σ μ(D/e)·2Re(αᵉ) (lines): equal at every D. Produced by `paper/fig/sekil_anlatim_delikler.py`; experiments KS-40 and KS-41.
+
 **The map, completed.** Sections 8 and 9 add the last two rows to the map of Section 7. In the last chart the reason the hard problems are hard has become a picture: multiplication is a grid, addition is one curve, and the two meet only finitely often. That is the whole map; the open problems are the places where it has no road.
 
 ## A note on method (draft)
@@ -407,6 +413,8 @@ The computations behind this article were preregistered: predictions, thresholds
 - Perturbing only the large primes refuted its base rate, marginally (z = 2.92); the run with the smaller cutoff failed its gate. That degenerate eigenvalues split under the perturbation is a reading made after the run (KS-33).
 - The Fermat quotients q_p(ℓ) and q_ℓ(p) of 91 806 prime pairs are independent (KS-34). Those of 2 and of 3 across the 664 576 primes up to 10⁷ behave like independent uniform random walks (KS-35).
 - The coprime sums x + y = z among products of the first k primes number 4, 17, 63, 190 and 545 for k = 2, …, 6, unchanged from bound 10¹⁰ to 10¹¹. The preregistered slope bound held and the linear model was refuted: the growth is concave (KS-36).
+- Moitra's separation bound orders which zero pairs the matrix pencil of Section 3 splits, but is not a hard threshold; the 0.025 error on γ₄ in KS-28 stays near 0.02 whatever the window or model order (KS-39, both seeds refuted).
+- Björner's complex: every persistence bar is [b, 2b); the preregistered rule missed only the bar of b = 1 (KS-40). Over 𝔽₂[t] and two elliptic curves the same complex is shifted, and its Betti numbers carry α through the point counts (KS-41).
 
 ## References
 
@@ -415,6 +423,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
 - A. Buium, *Arithmetic Differential Equations*, Mathematical Surveys and Monographs 118, American Mathematical Society, 2005.
+- A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.

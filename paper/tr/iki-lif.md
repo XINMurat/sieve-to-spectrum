@@ -38,7 +38,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–14: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana | KS-27–37 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–15: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana, Björner'in delikleri | KS-27–41 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -306,7 +306,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 
 **Tek elemanlı cisim.** ℤ'nin yine de daha derin bir taban, bir "tek elemanlı cisim" 𝔽₁ üzerinde bir eğri olması gerektiği fikri Tits'e uzanıyor [Tits 1957], ve Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes ve Consani [Connes–Consani 2016] ve başkaları tarafından bir programa dönüştürüldü. Bu kuramların iki özelliği bu yazının resmiyle örtüşüyor. Birincisi, birçoğu yalnızca çarpma monoidinden başlıyor: Deitmar'ın 𝔽₁ üzerindeki şemaları monoidlerden kuruluyor, Connes ve Consani'nin "aritmetik site"si de tropik bir yapıyla ℕ^× çarpma yarıgrubu üzerine kuruluyor. Bizim dilimizle, çarpma liflerini tutup toplama liflerini bir kenara koyuyorlar, ve sonra toplamayı geri getirmenin bir yolunu bulmak zorunda kalıyorlar. Lorscheid'in blueprint'leri bunu, monoidin yanına hangi toplama ilişkilerinin geçerli olduğunu kaydederek yapıyor. İkincisi, "bir kez say"ın Möbius işaretlerine hiç ihtiyaç duymayan idempotent bir biçimi var, birleşim: orada 1 + 1 = 1; Boole yarıhalkası {0, 1} ve bu kuramların tropik yarıhalkaları o dünyada, "karakteristik bir"de yaşıyor. Orada hiçbir şey birbirini götürmüyor, çünkü çıkarma yok, ve bir iptal ifadesi olan Riemann hipotezi doğrudan yazılamıyor. Yapılar var ve veriyi taşıyorlar; teorem gelmedi.
 
-**Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi?
+**Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi? 9. bölüm aynı noktanın topolojik bir sınamasıyla bitiyor: çarpım tablosunun delikleri sayılabiliyor, ama onlara hiçbir şey etki etmiyor (Şekil 15).
 
 **Harita, tek bir resimde.** Bölümleri bir araya toplarsak (son iki satırı 8. ve 9. bölümler ekliyor):
 
@@ -320,7 +320,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 | İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
 | İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
 | Desen merdivenin üst basamaklarında da tekrarlanıyor mu? | Çift korelasyon: rampa asallardan, plato asal çiftlerinden; toplama tarafı yalnızca fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş | 8 |
-| Bükülme nereye gidiyor? | Koordinatlar; Fermat bölümleri; S-birim denklemi; çarpma ızgarasında tek bir eğri olarak toplama | 9 |
+| Bükülme nereye gidiyor? | Koordinatlar; Fermat bölümleri; S-birim denklemi; çarpma ızgarasında tek bir eğri olarak toplama; etki edilmeyen delikler | 9 |
 
 Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden aynı anda öteleme yapmıyor.
 
@@ -404,6 +404,12 @@ Aynı resim 𝔽₂[t] üzerinde türevin ne yaptığını gösteriyor (Şekil 1
 
 *Şekil 14.* ℤ ve 𝔽₂[t] üzerinde uzak kol, kaliteye karşı h. Sol: {2, 3, 5, 7} için 10¹⁰'a kadar 63 isabet (KS-36). Sağ: {t, t + 1, t² + t + 1, t³ + t + 1} için 24. dereceye kadar 28 ilkel çözüm (mavi, hepsi kalite 1'in altında) ve Frobenius kopyaları (gri). `paper/fig/sekil_anlatim_z_f2.py` ile üretildi; tahminler KS-37 olarak önceden kaydedildi.
 
+**Delikler, ve onlara etki eden hiçbir şey.** Topoloji "asallar boşluktur" cümlesine bir okuma daha sunuyor. Björner'in Δ_n kompleksinin yüzleri n'ye kadarki karesiz sayılar, köşeleri asallar; Euler karakteristiği Mertens fonksiyonu, ve kendisi bir küre demeti. k boyutlu deliklerini (n/2, n] aralığındaki, k + 1 asal çarpanlı tek karesiz b sayıları tam olarak sayıyor [Björner 2011, Teorem 3.1]. n büyürken her delik b'de doğuyor ve 2b'de ölüyor: u = log n ekseninde her biri tam log 2 yaşıyor (Şekil 15a; KS-40 deneyi, önceden kaydedilen kural yalnızca b = 1'in sınır çubuğunu kaçırdı). Bundan iki sonuç çıkıyor. Büyümeyle uyumlu her operatör doğum sırasında üçgen biçimli, köşegeninde her delik için serbest bir sayı var; yani bu yapı sıfırları özdeğer olarak zorlamıyor. Yapının dışına çıkan tek doğal eşleme, tek bir p asalıyla çarpmak, log p kadar bir kaydırma; yani yine 3. bölümün kaydırma operatörü. Bir eğri üzerinde aynı kompleks karesiz bölenlerden kuruluyor (Şekil 15b; KS-41). Delikleri Frobenius özdeğeri α'yı tam olarak nokta sayıları üzerinden taşıyor, ama Frobenius her kapalı noktayı sabit bıraktığı için onlara özdeşlik olarak etki ediyor. Delikler eksik boyutun ürettiğini sayıyor; o boyutun kendisi değiller.
+
+![Şekil 15](../fig/explainer-holes-tr.png)
+
+*Şekil 15.* (a) Björner kompleksinin kalıcılık çubukları, b ≤ 150 tek karesiz sayılar için, u = log n ekseninde, boyuta göre renkli; kesikli çizgiyi kesen çubuklar Δ₁₀₀'ün delikleri, ok 3 ile çarpma. (b) 𝔽₂ üzerinde iki eliptik eğrinin derece-D nokta sayısı eksi ℙ¹'inki (noktalar), −(1/D) Σ μ(D/e)·2Re(αᵉ) ile karşılaştırmalı (çizgiler): her D'de eşit. `paper/fig/sekil_anlatim_delikler.py` ile üretildi; KS-40 ve KS-41 deneyleri.
+
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
 ## Yöntem üzerine bir not (taslak)
@@ -417,6 +423,8 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - Yalnızca büyük asalları oynatmak taban oranını sınırda çürüttü (z = 2,92); küçük kesimli koşu geçidini geçemedi. Çakışan özdeğerlerin bu oynatmada ayrıştığı, koşudan sonra yapılmış bir okuma (KS-33).
 - 91 806 asal çiftinin q_p(ℓ) ve q_ℓ(p) Fermat bölümleri birbirinden bağımsız (KS-34). 2'nin ve 3'ün 10⁷'ye kadarki 664 576 asal boyunca Fermat bölümleri bağımsız, düzgün dağılmış rastgele yürüyüşler gibi davranıyor (KS-35).
 - İlk k asalın çarpımlarından oluşan, ortak çarpanı olmayan x + y = z toplamlarının sayısı k = 2, …, 6 için 4, 17, 63, 190 ve 545; sınır 10¹⁰'dan 10¹¹'e çıkınca değişmiyor. Önceden kaydedilen eğim sınırı tuttu, doğrusal model çürüdü: büyüme yavaşlayarak artıyor (KS-36).
+- Moitra'nın ayrım sınırı, 3. bölümün matris kaleminin hangi sıfır çiftlerini ayırdığını sıralıyor ama keskin bir eşik değil; KS-28'deki γ₄ hatası pencere ya da model derecesi ne olursa olsun 0,02 civarında kalıyor (KS-39, iki tohum da çürüdü).
+- Björner kompleksi: her kalıcılık çubuğu [b, 2b); önceden kaydedilen kural yalnızca b = 1'in çubuğunu kaçırdı (KS-40). 𝔽₂[t] ve iki eliptik eğri üzerinde aynı kompleks shifted, ve Betti sayıları α'yı nokta sayıları üzerinden taşıyor (KS-41).
 
 ## Kaynaklar
 
@@ -427,6 +435,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
 - A. Buium, *Arithmetic Differential Equations*, Mathematical Surveys and Monographs 118, American Mathematical Society, 2005.
+- A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
