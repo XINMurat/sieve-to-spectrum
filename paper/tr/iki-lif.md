@@ -317,7 +317,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 | Boşluklar toplama lifleriyle nasıl kesişiyor? | Goldbach; Hardy–Littlewood; sıfır yok | 5 |
 | İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
 | İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
-| Desen merdivenin üst basamaklarında da tekrarlanıyor mu? | Çift korelasyon: rampa asallardan, plato asal çiftlerinden; toplama tarafı ya eksik ya yalnızca fonksiyon cisimlerinde | 8 |
+| Desen merdivenin üst basamaklarında da tekrarlanıyor mu? | Çift korelasyon: rampa asallardan, plato asal çiftlerinden; toplama tarafı yalnızca fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş | 8 |
 
 Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden basit yapmıyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
@@ -346,7 +346,7 @@ Bu yazının arkasındaki depo aynı malzemeyi yedi basamaklı bir merdiven olar
 
 **Öteki basamaklar.** Operatör basamağında toplama karşılığı yok, çünkü henüz bir operatör yok; Berry ve Keating'in H = xp önerisi [Berry–Keating 1999] bir kılavuz, bir inşa değil. Aile basamağında karşılık tam, ama yalnızca sonlu cisimlerde: orada bir toplamsal ve bir çarpımsal karakteri karıştıran toplamlar Deligne teoremiyle [Deligne 1980] denetleniyor, Katz ve Sarnak'ın aileleri [Katz–Sarnak 1999] de aynı kohomoloji üzerine kurulu. En üst basamakta Kuznetsov formülü [Kuznetsov 1981], bir toplama nesnesi olan Kloosterman toplamlarının toplamlarını otomorf formların spektral verisine çeviriyor, ve Σ a(n)a(n + h) kaydırılmış toplamları toplamsal kaymaların standart giriş yolu. Bunların hiçbiri ikili Goldbach problemine ulaşmıyor.
 
-**Desen.** Her basamakta çarpma tarafı bir programa dönüşmüş. Toplama tarafı ise ya bir sezgi (sıfır istatistiği), ya yalnızca fonksiyon cisimlerinde bir teorem (aile), ya kısmi bir spektral aktarım (Langlands), ya da yok (operatör). Bu, 7. bölümün gözleminin merdiven boyunca tekrarı, ve bir gözlem, sınanmış bir iddia değil. İki lif, 7. bölümdeki mutlak shtuka'nın gerektirdiği gibi tek bir nesnenin iki koordinatı olsaydı, bu tablonun toplama sütununun çarpma sütunuyla aynı basamaklarda dolması beklenirdi. Yalnızca ikinci bir boyutun bulunduğu yerde doldu.
+**Desen.** Her basamakta çarpma tarafı bir programa dönüşmüş. Önceki bir taslak, toplama tarafının ancak ikinci bir *geometrik* boyutun bulunduğu yerde dolduğunu söylüyordu. Bu, faz basamağında yanlış: daire yöntemi üç asal için eksiksiz bir program, ve üçlü Goldbach ℤ üzerinde koşulsuz bir teorem (Vinogradov 1937'de bütün büyük tek sayılar için; 5'ten büyük her tek sayı için [Helfgott 2013]), ortada hiçbir yüzey yokken. Önceden sabitlenmiş ölçütlerle yazıldığında (depoda `audit/ok01-madde6-merdiven-olcutu.md`), tablo başka bir çizgiyi destekliyor. Toplama tarafı tam olarak fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş: üçlü Goldbach'ta üçüncü asal, Fujii teoreminde s üzerinden toplam, sonlu cisimlerde aile parametresi. Tek bir toplama lifinde kalan her ifade açık ya da sezgisel: ikili Goldbach, sabit bir h kayması için plato, operatör. Chen teoremi sınır durumu; noktasal, ama bedelini bir asalı neredeyse-asalla değiştirerek ödüyor. KS-19 ve KS-24 deneyleri aynı çizgiyi sayısal olarak gösteriyor: sıfırlar s üzerinden ortalamada temiz, noktasal olarak ise yalnızca ψ'nin görüntüsü ve aralık büyüdükçe gürültüye gömülüyor. Bu, tablonun yazarı tarafından yapılmış bir okuma, bir teorem değil; ℤ üzerinde tek bir toplama lifindeki herhangi bir noktasal ifadenin koşulsuz kanıtı, büyük s için ikili Goldbach da dahil, onu çürütür. Bu tür kanıtların bilinen teknik engeli elek kuramının parite engeli; bu okumayla ilişkisini incelemedik.
 
 ## Yöntem üzerine bir not (taslak)
 
@@ -382,6 +382,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - X. Gourdon, The 10¹³ first zeros of the Riemann zeta function, and zeros computation at very large height, preprint, 2004, http://numbers.computation.free.fr/Constants/Miscellaneous/zetazeros1e13-1e24.pdf
 - J. Hadamard, Sur la distribution des zéros de la fonction ζ(s) et ses conséquences arithmétiques, *Bull. Soc. Math. France* 24 (1896), 199–220.
 - G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III: On the expression of a number as a sum of primes, *Acta Math.* 44 (1923), 1–70.
+- H. A. Helfgott, The ternary Goldbach conjecture is true, arXiv:1312.7748 (2013).
 - N. M. Katz and P. Sarnak, Zeroes of zeta functions and symmetry, *Bull. Amer. Math. Soc.* 36 (1999), 1–26.
 - N. V. Kuznetsov, Petersson's conjecture for cusp forms of weight zero and Linnik's conjecture. Sums of Kloosterman sums, *Math. USSR-Sb.* 39 (1981), 299–342.
 - Laurent Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, *Invent. Math.* 147 (2002), 1–241.
