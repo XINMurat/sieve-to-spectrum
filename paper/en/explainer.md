@@ -210,13 +210,37 @@ Now give the line a second axis and put log z on it, the squeezed coordinate of 
 
 Details: paper §9 (Figures 7–14; experiments KS-34 to KS-38, KS-45 to KS-49).
 
-**Holes in the table.** Can the primes be seen as holes of a shape? Björner built one: the squarefree numbers up to n as faces, the primes as corners <span class="badge thm">theorem</span>. Its holes are counted exactly, and each lives from an odd squarefree b to 2b, the same length log 2 on a log scale (Figure L, left; KS-40) <span class="badge calc">calculation</span>. Over a curve the holes feel the curve's Frobenius eigenvalue α, but only through how many points it has (Figure L, right; KS-41). Nothing acts on the holes themselves: the only natural move, multiplying by a prime, slides them along the log axis. Counting holes is not yet the missing dimension <span class="badge heur">heuristic</span>.
+**Holes in the table.** Can the primes be seen as holes of a shape? Björner built one: the squarefree numbers up to n as faces, the primes as corners <span class="badge thm">theorem</span>. Its holes are counted exactly, and each lives from an odd squarefree b to 2b, the same length log 2 on a log scale (Figure L, left; KS-40) <span class="badge calc">computation</span>. Over a curve the holes feel the curve's Frobenius eigenvalue α, but only through how many points it has (Figure L, right; KS-41). Nothing acts on the holes themselves: the only natural move, multiplying by a prime, slides them along the log axis. Counting holes is not yet the missing dimension <span class="badge heur">heuristic</span>.
 
 ![Figure L](../fig/explainer-holes-en.png)
 
 *Figure L. Left: each hole of Björner's complex is a bar from b to 2b on the log n axis; the bars that cross the dashed line are the holes at n = 100. Right: over 𝔽₂, two elliptic curves minus the projective line, point counts by degree; the lines are the formula with α.*
 
 Details: paper §9 (Figure 15; experiments KS-40, KS-41).
+
+**What is being looked for is a positivity.** So far the missing dimension was described as a direction. The last experiments narrow it to something smaller <span class="badge thm">theorem</span> <span class="badge calc">computation</span>. Putting the two operations of the table into one group is not enough: the maps x ↦ ax + b mix the numbers, but more and more slowly (KS-51). One more move, x ↦ −1/x, stops the slowdown (KS-52). Repeating that move gives continued fractions, and in their operator two kinds of zero appear on two different lines: the vibrations of the modular surface itself on Re s = ½, and the zeros of ζ a quarter to the left, at γ/2 (KS-53, KS-54). What holds the first kind in place is a positivity: the eigenvalues of a self-adjoint operator have to be real. No such necessity is known for the zeros of ζ.
+
+**Measuring the positivity.** Weil wrote down what that necessity would have to be <span class="badge thm">theorem</span>: the Riemann hypothesis is true exactly when a certain quadratic form, built from the primes, the pole and the place at infinity, is never negative. We built the form from the primes and looked at its smallest value (Figure M) <span class="badge calc">computation</span>. With the true primes it is zero. Delete one prime, 2 or 10 007: it turns negative. Move one zero off the line by a thousandth: it turns negative. Choose the primes at random: it turns very negative (KS-55). This is the first measurement here that tells the primes from random sets at once; but the reason is a theorem, not a discovery. Splitting the form into its parts shows a balance: the place at infinity gives, the primes take away, and the pole closes the difference (KS-56).
+
+![Figure M](../fig/explainer-weil-form-en.png)
+
+*Figure M. Left: the smallest eigenvalue of the Weil form, on a log scale and with its sign reversed. Blue: the true primes, zero at rounding level. Red, orange, yellow: one prime deleted. Purple: one zero moved off the line by δ. Grey: random primes. Middle and right: the shares of the primes, the pole and ∞ in the form; on the right the three cancel.*
+
+**Thirteen zeros from six primes.** The form does more than say "yes, positive"; it also carries the positions of the zeros <span class="badge calc">computation</span>. Build the form from the primes 2, 3, 5, 7, 11 and 13 only, find the function that gives its smallest value, and look at its decomposition into waves. It vanishes at exactly 13 places, and those places are the 13 zeros of ζ below 60, the first to 43 digits (Figure N; KS-57). No zero went into the computation. The result is not ours; it is a small reproduction of one announced by Connes, Consani and Moscovici in 2025.
+
+![Figure N](../fig/explainer-minimal-eigenvector-en.png)
+
+*Figure N. Left: the transform of the minimal eigenvector of the form (blue) and the zeros of ζ (red); the blue curve dips exactly at the red lines. Right: the error at each zero. Blue: with 120 digits. Grey: with ordinary machine precision. Red: with the prime 13 deleted.*
+
+**Closing the cusp.** One can also try from the other side: build a positive structure first and see where its zeros fall <span class="badge thm">theorem</span> <span class="badge calc">computation</span>. Cut the end of the modular surface that runs off to infinity, the cusp, at height y. The zeros that appear are all on the line Re s = ½; this is a theorem, and we confirmed it by counting (KS-58). But they are not the zeros of ζ: they move when the height of the cut changes. There was a surprise: at y = 1 they sit right next to the zeros of ζ (Figure O, left), and we had not expected that. A second test showed why (KS-59): at y = 1 the cut looks at ζ from half a unit to the right of the critical line and sees each zero as a shadow. As the viewpoint moves towards the line the shadow settles on the zero; higher up, it fades.
+
+![Figure O](../fig/explainer-shadow-en.png)
+
+*Figure O. Left: zeros on the ½ line. Red: the zeros of ζ (γ/2). Blue: those that appear when cutting at y = 1, right next to the red ones. Grey: those at y = 2 and y = 5, unrelated. Middle: the distance shrinks as the viewpoint moves towards the line. Right: the same distance grows for zeros higher up; the dashed line is the value unrelated points would give.*
+
+There are two halves in hand <span class="badge heur">heuristic</span>. The zeros can be read from the form, and a positive structure can put zeros on the line. What is missing is one object that does both: a structure on which the form is positive for a reason. None of these measurements shows that the structure is a surface; the form is positive for every system whose zeros lie on the line. At the end of this page, the missing dimension has narrowed to that reason.
+
+Details: paper §9 (Figures 16–18; experiments KS-51 to KS-59).
 
 ## The road, and the six ideas on it
 
