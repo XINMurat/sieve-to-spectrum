@@ -255,6 +255,14 @@ Elde iki yarım var <span class="badge heur">sezgi</span>. Sıfırlar formdan ok
 
 Gölgelerden nesnenin dış hatları çıkıyor: asalların ve sıfırların birlikte yaşadığı bir akış, üç katman, sonsuzun da bir asal sayıldığı bir yapı. Bu tarif yeni değil; Deninger'in ve Connes'un programları tam böyle bir nesneyi arıyor. Tarifin son parçası, sıfırları doğruda durmaya zorlayan şey, hiçbir gölgede görünmüyor: sekiz ışığın hiçbiri oraya düşmedi. Ve gölgeler, böyle bir nesne hiç olmasa da aynı olurdu; yeter ki sıfırlar doğruda dursun. Tablo nesnenin neye benzeyeceğini söylüyor, var olduğunu değil.
 
+**Üç tür ışık.** Her gölge aynı türden değil <span class="badge heur">sezgi</span>. Gündelik ışık bir cismin yalnızca dış hatlarını gösterir. Röntgen içinden geçer ve içerideki noktaları gösterir. MR cismi çınlatır ve frekanslarını dinler. Bizim ölçümlerimiz de böyle ayrılıyor.
+
+- **Dış hat.** Formun pozitif çıkması ve parçalarının dengesi (Şekil M). Sıfırları doğruda duran her nesne için aynı görünürdü.
+- **Röntgen.** Altı asaldan on üç sıfır (Şekil N). Formu her seferinde başka bir fonksiyonla yoklamak, cisme başka bir yönden bakmak gibi; yönler bir araya gelince sıfırlar tek tek yerlerine oturuyor. Bakış uzaktan; 120 basamak bu yüzden gerekti, ve sıradan duyarlık bu yüzden dört sahte sıfır ekledi.
+- **Rezonans.** Sıfırların asalların dalgalarında frekans olarak (4. adım), modüler yüzeyde de yankı olarak görünmesi. Burada benzetme neredeyse harfi harfine doğru.
+
+Benzetmenin durduğu yer şu: röntgen kemiğin nerede olduğunu gösterir, neden orada olduğunu göstermez. Bizde resim ilke olarak zaten eksiksiz, çünkü asallar sıfırları tam olarak belirliyor. Eksik olan daha keskin bir resim değil, neden; yani hiçbir ışığın düşmediği o son parça.
+
 Ayrıntı: makale §9 (Şekil 16–18; KS-51–KS-59 deneyleri).
 
 ## Yol ve üzerindeki altı fikir
