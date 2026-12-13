@@ -65,3 +65,7 @@ The three zeros of c = 5, followed in c until they join the line:
 ## Added on 2026-12-13, after the results were committed
 
 - **A zero with Re s > 1 on one of the stored paths.** Seen while drawing the figure for the paper, in `results.json`: the pair that is at 0.938 + 29.98i for c = 5 has Re s > 1 for 4.60 ≤ c ≤ 4.94, with the largest value 1.083 at c = 4.76. At that point |F_c| = 5·10⁻¹⁵ with the stored double-precision coordinates, against 0.2 at a distance of 0.05, by the same evaluator. Not preregistered, and not checked by a second method.
+
+## Added on 2026-12-13 (later): prior art
+
+The quiet values and the way zeros leave the line are in McPhedran (arXiv:1601.01724) and Bétermin–Šamaj–Travěnec (arXiv:2110.09368). See the note added to `../ks63-results/README.md`.

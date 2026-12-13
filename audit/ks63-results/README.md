@@ -44,3 +44,18 @@ Zeros off the line at each offset (0 = quiet). Every loud row has at least one o
 - One window, heights up to 40. "Interval" means in this window. With more height closer pairs are expected, and the intervals can only shrink.
 - Offsets are a fixed list; each edge is known only between two neighbours of the list.
 - The lower side of 1 was not run; it mirrors the upper side by F_c = c^{−s}·F_{1/c}.
+
+## Added on 2026-12-13 (later): prior art for the quiet intervals
+
+A literature search was made after KS-61 and KS-63 were written. Two sources, read as HTML text extracted by a tool (the second truncated; about two thirds of it known only in summary):
+
+- **R. C. McPhedran, arXiv:1601.01724 (2016).** Same sum, parameter λ² in place of c. Zeros leave the line in pairs through a point where the first derivative vanishes (his Theorem 1). The transition above 4 lies between 4.0007109410 and 4.0007109411, at a height between 16.342539 and 16.384603; the same pair returns to the line near 6.343472. The single-product values 1, 2, 3, 4, 7 are listed.
+- **L. Bétermin, L. Šamaj, I. Travěnec, arXiv:2110.09368 (2021).** Same family (their Δ² is our c, with a factor ½), heights below 21. "Edge" zeros where two zeros on the line merge, a square-root law beside them, and a figure with dashed lines at 1, 2, 3, 4, 7 "with no off-critical zeros".
+
+What follows for this repository:
+
+- **The mechanism of KS-63 (pairs through a double zero) and the list of quiet values of KS-61 are known.** They are reproductions.
+- **The post-hoc extrapolation of KS-63 above 4 (about 4.0007, height 16.36) agrees with McPhedran's value.** It is an independent check of the instrument, not a finding.
+- **The linearity of (Re s − ½)² in c used for that extrapolation is the square-root law of the second source.**
+- **Not found in either, as far as read:** the widths of the quiet intervals on the two sides of the five values (the nine-sided table of KS-63), the near-coincidence above 3 (departures estimated at 3.0001 and 3.0003), and the zero with Re s > 1 for 4.60 ≤ c ≤ 4.94 noted in KS-61. "Not found" in a partial reading is weak; these are not claimed as new.
+- Not searched: the further references the two papers cite (Borwein et al. 2013, *Lattice Sums Then and Now*; Bogomolny–Leboeuf 1994; Ki 2006; Lagarias–Suzuki 2006).
