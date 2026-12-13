@@ -19,7 +19,7 @@ mB = [med(f"B{i},a=0.5") for i in (1, 2, 3)]
 
 T = {"en": ("(a) Zeros on the line Re s = ½, at s = ½ + it", "t", ["γ/2 (Riemann)", "cut at y = 1", "cut at y = 2", "cut at y = 5"],
             "(b) The shift sets the distance", "shift a off the critical line", "median distance (in gaps)",
-            "zeros 1–29", "slope 2", "(c) The shadow fades with height (a = ½)", "zeros of ζ used",
+            "zeros 1–29", "slope 2", "(c) Fading with height (a = ½)", "zeros of ζ used",
             ["1–29", "1001–1100", "10001–10100"], "unrelated points"),
      "tr": ("(a) Re s = ½ doğrusundaki sıfırlar, s = ½ + it", "t", ["γ/2 (Riemann)", "y = 1'de kesik", "y = 2'de kesik", "y = 5'te kesik"],
             "(b) Uzaklığı kaydırma belirliyor", "kritik doğrudan kaydırma a", "ortanca uzaklık (aralık biriminde)",
