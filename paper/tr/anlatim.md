@@ -277,7 +277,31 @@ Benzetmenin durduğu yer şu: röntgen kemiğin nerede olduğunu gösterir, nede
 
 İki düğmenin ortak yanı şu <span class="badge heur">sezgi</span>: sıfırlar doğruya yavaş yavaş yerleşmiyor. Düğme aritmetik değere düzgünce yaklaşıyor; sıfırlar ise ancak tam o değerde doğruya oturuyor. Tam sayıların çevresinde "neredeyse tam sayı" sayılacak bir bölge yok. Bu, aranan nedeni biraz daha daraltıyor. Simetri yetmiyor, doğru sıklıkta sayı olması da yetmiyor; bu iki ailede asallar üzerinden çarpım kaldırılınca sıfırlar dağılıyor. Çarpımın tek başına yetip yetmediği ise Riemann hipotezinin kendisi.
 
-Ayrıntı: makale §9 (Şekil 16–20; KS-51–KS-62 deneyleri).
+**Sessiz değerler ne kadar geniş, ve merdiven.** İki ayrıntıya daha baktık <span class="badge calc">hesap</span>. Birincisi: 1, 2, 3, 4 ve 7'nin hemen yanında ne oluyor? Dokuz yanın yedisinde küçük bir sessiz bölge var, binde bir ile yüzde üç arasında bir genişlikte; 3'ün ve 4'ün hemen üstünde ise binde bir uzakta bile sıfırlar ayrılmış (Şekil R, üstte; KS-63). Beş tahminimizden ikisi burada çürüdü. İkincisi: altı asaldan on üç sıfır okumuştuk; aynı okumayı üç asalla ve on asalla yineledik (KS-64). Yalnızca 2, 3 ve 5 ile on üç sıfırın on biri hâlâ iyi okunuyor. On asalla ilk sıfır 65 basamak doğrulukla çıkıyor. Her yeni sıfır bir öncekinden daha zor okunuyor, bir merdivenin basamakları gibi (sol altta). Burada dürüst olmak gerek: bu iki gözlemin ikisi de, sonradan yaptığımız kaynak taramasına göre, başkalarının 2025 ve 2026'da yazdığı sonuçların örnekleri <span class="badge thm">teorem</span>.
+
+![Şekil R](../fig/explainer-quiet-ladder-tr.png)
+
+*Şekil R. Üstte: beş özel değerin iki yanında, beş ayrı uzaklıkta, doğrunun dışında kaç sıfır var; yeşil kutularda hiç yok. Sol altta: on üç sıfırın her birinin okunma hatası, üç pencerede; aşağısı daha doğru. Sağ altta: formun özdeğerleri; üç pencerede de tam 14 tanesi büyük, kalanı çok küçük.*
+
+**Pozitiflik nedir?** Bu adımda sık sık "pozitiflik" dedik <span class="badge heur">sezgi</span>. Bir sayının karesi negatif olamaz, ve bunu bilmek için sayının kendisini bilmeniz gerekmez; "bu bir kare" demek yeter. Weil'in formu her sınama fonksiyonuna asallardan hesaplanan bir sayı veriyor, ve Riemann hipotezi bu sayının hiç negatif çıkmamasına denk <span class="badge thm">teorem</span>. Biz ölçtük ve negatif çıkmadı. Ama ölçmek bir neden vermez. Neden, formun gizli bir kare olduğunu göstermek olurdu: bir şeyin uzunluğunun karesi. Eğrilerde o "bir şey" biliniyor, bir yüzey üzerindeki kesişme. Tam sayılarda yalnızca en küçük durumda biliniyor: hiçbir asalın girmediği kadar kısa bir pencerede <span class="badge thm">teorem</span>. Bütün asallar için bilinmiyor; eksik boyut dediğimiz şey o.
+
+**Sondan başa çalışmak.** Aranan yapı bilinmiyor; ama var olsaydı neleri sağlaması gerektiğini yazabiliriz, bir evin planını çizmek gibi <span class="badge heur">sezgi</span>. Plan evi kurmaz; ama bir adayın eve benzemediğini hemen gösterir. Deneylerden dokuz maddelik bir liste çıkardık ve kurduğumuz adayları ona karşı koyduk (Şekil S). Her biri bir maddede düşüyor.
+
+| Aday | Neden düştü |
+|---|---|
+| Yalnızca simetri | Çarpım yok; sıfırların dörtte biri doğrudan ayrılıyor |
+| Tam sayılara yakın bir dizi | Çarpım yok; sıfırların hepsi birden ayrılıyor |
+| Yüzeyi kesip kapatmak | Sıfırlar doğruda, ama yanlış sıfırlar |
+| Delikleri saymak | Üzerinde etki eden bir şey yok |
+| Rastgele asallar | Form negatif çıkıyor |
+
+Listenin bir sınırı var, ve onu saklamamak gerek. Dokuz maddenin sekizi, sıfırlar doğrudaysa kendiliğinden sağlanıyor. Asıl madde, formun neden bir kare olduğu, hiçbir deneyimizin dokunamadığı madde. Liste neyin aranan yapı olamayacağını söylüyor; yapının var olduğunu söylemiyor.
+
+![Şekil S](../fig/explainer-specification-tr.png)
+
+*Şekil S. Dokuz madde (sütunlar) ve altı aday (satırlar). Kırmızı kutu adayın düştüğü madde. Taralı iki sütun bizim aletlerimizle sınanamıyor; ikincisi, "karenin nedeni", asıl aranan şey.*
+
+Ayrıntı: makale §9 (Şekil 16–22; KS-51–KS-64 deneyleri).
 
 ## Yol ve üzerindeki altı fikir
 

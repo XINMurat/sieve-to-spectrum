@@ -277,7 +277,31 @@ Where the comparison stops: an X-ray shows where the bone is, not why it is ther
 
 What the two dials have in common <span class="badge heur">heuristic</span>: the zeros do not settle onto the line gradually. The dial approaches the arithmetic value smoothly, and the zeros sit on the line only at that value. Around the integers there is no region that counts as "almost the integers". This narrows the reason we are looking for a little further. The symmetry is not enough, and having numbers at the right density is not enough; in these two families the zeros scatter when the product over primes is removed. Whether the product alone is enough is the Riemann hypothesis itself.
 
-Details: paper §9 (Figures 16–20; experiments KS-51 to KS-62).
+**How wide the quiet values are, and the ladder.** We looked at two more details <span class="badge calc">computation</span>. First: what happens right next to 1, 2, 3, 4 and 7? On seven of the nine sides there is a small quiet region, between one thousandth and three hundredths wide; just above 3 and just above 4 zeros have left even one thousandth away (Figure R, top; KS-63). Two of our five predictions failed here. Second: we had read thirteen zeros from six primes; we repeated the reading with three primes and with ten (KS-64). With 2, 3 and 5 alone, eleven of the thirteen zeros are still read well. With ten primes the first zero comes out to 65 digits. Each further zero is harder to read than the one before, like the rungs of a ladder (bottom left). Honesty is needed here: according to a literature search we made afterwards, both of these observations are instances of results that others wrote down in 2025 and 2026 <span class="badge thm">theorem</span>.
+
+![Figure R](../fig/explainer-quiet-ladder-en.png)
+
+*Figure R. Top: the number of zeros off the line on both sides of the five special values, at five distances; none in the green boxes. Bottom left: the error in reading each of the thirteen zeros, at three windows; lower is more accurate. Bottom right: the eigenvalues of the form; at all three windows exactly 14 are large and the rest are very small.*
+
+**What is positivity?** We have said "positivity" often in this step <span class="badge heur">heuristic</span>. The square of a number cannot be negative, and to know that you do not need to know the number; "this is a square" is enough. Weil's form gives every test function a number computed from the primes, and the Riemann hypothesis is equivalent to that number never being negative <span class="badge thm">theorem</span>. We measured it, and it was not negative. But a measurement gives no reason. A reason would be to show that the form is secretly a square: the square of the length of something. For curves that something is known, an intersection on a surface. For the integers it is known only in the smallest case: in a window so short that no prime enters <span class="badge thm">theorem</span>. For all the primes it is not known; that is what we have been calling the missing dimension.
+
+**Working backward.** The structure we are looking for is not known; but we can write down what it would have to satisfy if it existed, like drawing the plan of a house <span class="badge heur">heuristic</span>. A plan does not build the house; but it shows at once that a candidate does not look like one. From the experiments we drew a list of nine clauses and put our candidates against it (Figure S). Each one fails a clause.
+
+| Candidate | Why it failed |
+|---|---|
+| Symmetry alone | No product; a quarter of the zeros leave the line |
+| A sequence near the integers | No product; all the zeros leave at once |
+| Cutting the surface closed | Zeros on the line, but the wrong zeros |
+| Counting holes | Nothing acts on them |
+| Random primes | The form comes out negative |
+
+The list has a limit, and it should not be hidden. Eight of the nine clauses hold by themselves once the zeros are on the line. The main clause, why the form is a square, is the one none of our experiments could touch. The list says what the structure cannot be; it does not say that the structure exists.
+
+![Figure S](../fig/explainer-specification-en.png)
+
+*Figure S. Nine clauses (columns) and six candidates (rows). A red box is the clause the candidate fails. The two hatched columns cannot be tested with our instruments; the second one, "reason for the square", is the thing being looked for.*
+
+Details: paper §9 (Figures 16–22; experiments KS-51 to KS-64).
 
 ## The road, and the six ideas on it
 
