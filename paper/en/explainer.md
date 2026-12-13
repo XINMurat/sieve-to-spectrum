@@ -255,6 +255,14 @@ There are two halves in hand <span class="badge heur">heuristic</span>. The zero
 
 The shadows give the outline of the object: a flow in which the primes and the zeros live together, three layers, a structure in which infinity counts as a prime. This description is not new; the programmes of Deninger and of Connes look for exactly such an object. The last part of the description, the thing that forces the zeros to stay on the line, shows in no shadow: none of the eight lights fell there. And the shadows would be the same if there were no such object at all, as long as the zeros stay on the line. The table says what the object would look like, not that it exists.
 
+**Three kinds of light.** Not every shadow is of the same kind <span class="badge heur">heuristic</span>. Everyday light shows only the outline of a body. An X-ray passes through it and shows points inside. An MR scan makes the body ring and listens to its frequencies. Our measurements sort the same way.
+
+- **Outline.** That the form comes out positive, and how its parts balance (Figure M). This would look the same for any object whose zeros are on the line.
+- **X-ray.** Thirteen zeros from six primes (Figure N). Probing the form with a different function each time is like looking at a body from a different direction; put together, the directions place the zeros one by one. The view is from far away; that is why 120 digits were needed, and why ordinary precision added four false zeros.
+- **Resonance.** The zeros showing up as frequencies in the waves of the primes (step 4), and as echoes on the modular surface. Here the comparison is nearly literal.
+
+Where the comparison stops: an X-ray shows where the bone is, not why it is there. Here the picture is in principle already complete, because the primes determine the zeros exactly. What is missing is not a sharper picture but the reason, which is the last part that no light reached.
+
 Details: paper §9 (Figures 16–18; experiments KS-51 to KS-59).
 
 ## The road, and the six ideas on it
