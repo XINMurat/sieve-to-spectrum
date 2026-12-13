@@ -289,7 +289,7 @@ What the two dials have in common <span class="badge heur">heuristic</span>: the
 
 | Candidate | Why it failed |
 |---|---|
-| Symmetry alone | No product; a quarter of the zeros leave the line |
+| Symmetry alone | No product; more than a quarter of the zeros leave the line |
 | A sequence near the integers | No product; all the zeros leave at once |
 | Cutting the surface closed | Zeros on the line, but the wrong zeros |
 | Counting holes | Nothing acts on them |

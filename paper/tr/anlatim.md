@@ -289,7 +289,7 @@ Benzetmenin durduğu yer şu: röntgen kemiğin nerede olduğunu gösterir, nede
 
 | Aday | Neden düştü |
 |---|---|
-| Yalnızca simetri | Çarpım yok; sıfırların dörtte biri doğrudan ayrılıyor |
+| Yalnızca simetri | Çarpım yok; sıfırların dörtte birinden fazlası doğrudan ayrılıyor |
 | Tam sayılara yakın bir dizi | Çarpım yok; sıfırların hepsi birden ayrılıyor |
 | Yüzeyi kesip kapatmak | Sıfırlar doğruda, ama yanlış sıfırlar |
 | Delikleri saymak | Üzerinde etki eden bir şey yok |
