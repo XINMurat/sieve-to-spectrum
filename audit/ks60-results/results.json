@@ -1160,5 +1160,11 @@
   "P3": false,
   "P4": true,
   "on_line_fraction": 0.7233201581027668
+ },
+ "predictions_corrected": {
+  "P2": true,
+  "distinct_roots_right_of_line": 35,
+  "per_slice_consistent": true,
+  "note": "P2 as first printed compared 70 zeros with a list of 37 half-plane roots, two of them duplicates"
  }
 }

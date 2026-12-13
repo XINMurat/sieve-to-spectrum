@@ -137,6 +137,35 @@ def offline_search(bounds):
     return {"t1": t1, "t2": t2, "roots": sorted(res, key=lambda d: (d["im"], d["re"]))}
 
 
+def distinct_roots(found):
+    """Roots right of the line, each once: neighbouring slices overlap by 0.5 in the search."""
+    out = []
+    for r in sorted((r for f in found for r in f["roots"]), key=lambda d: d["im"]):
+        if all(abs(r["im"] - q["im"]) > 1e-6 or abs(r["re"] - q["re"]) > 1e-6 for q in out):
+            out.append(r)
+    return out
+
+
+def p2_verdict(off, roots):
+    """Each located root stands for itself and its mirror image."""
+    return bool(off == 2 * len(roots) and all(r["absF"] < 1e-15 and r["absF_mirror"] < 1e-15 for r in roots))
+
+
+def reevaluate():
+    """Recompute P2 from the stored results without rerunning; the original verdict is kept."""
+    f = OUT / "results.json"
+    res = json.loads(f.read_text(encoding="utf-8"))
+    roots = distinct_roots(res["off_line_search"])
+    per_slice = all(2 * sum(1 for r in roots if s["t1"] <= r["im"] < s["t2"]) == s["F"]["off_line"]
+                    for s in res["slices"])
+    res["predictions_corrected"] = {"P2": p2_verdict(res["totals"]["F_off_line"], roots),
+                                    "distinct_roots_right_of_line": len(roots),
+                                    "per_slice_consistent": bool(per_slice),
+                                    "note": "P2 as first printed compared 70 zeros with a list of 37 half-plane roots, two of them duplicates"}
+    f.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(res["predictions_corrected"])
+
+
 def gate_identity():
     M = 400
     x = np.arange(-M, M + 1, dtype=float)
@@ -206,7 +235,7 @@ def main():
 
         found = pool.map(offline_search, deficit) if deficit else []
     res["off_line_search"] = found
-    roots = [r for f in found for r in f["roots"]]
+    roots = distinct_roots(found)
 
     integer = all(abs(r[n]["N_raw"] - r[n]["N"]) < 0.05 for r in table for n in NAMES)
     g2 = integer and all(r[n]["off_line"] == 0 for r in table for n in ("A", "B"))
@@ -217,7 +246,7 @@ def main():
     res["gates"] = {"G1": bool(g1), "G2": bool(g2), "G3": bool(g3ok), "integer_counts": bool(integer)}
     res["predictions"] = {
         "P1": bool(off >= 2),
-        "P2": bool(off == len(roots) and all(r["absF"] < 1e-15 and r["absF_mirror"] < 1e-15 for r in roots)),
+        "P2": p2_verdict(off, roots),
         "P3": bool(on["F"] / tot["F"] >= 0.8),
         "P4": bool(all(r["re"] <= 1 for r in roots)),
         "on_line_fraction": on["F"] / tot["F"],
@@ -232,4 +261,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(reevaluate() if "--reevaluate" in sys.argv else main())
