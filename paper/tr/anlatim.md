@@ -299,7 +299,7 @@ Listenin bir sınırı var, ve onu saklamamak gerek. Dokuz maddenin sekizi, sıf
 
 ![Şekil S](../fig/explainer-specification-tr.png)
 
-*Şekil S. Dokuz madde (sütunlar) ve altı aday (satırlar). Kırmızı kutu adayın düştüğü madde. Taralı iki sütun bizim aletlerimizle sınanamıyor; ikincisi, "karenin nedeni", asıl aranan şey.*
+*Şekil S. Dokuz madde (sütunlar) ve altı aday (satırlar). Kırmızı kutu adayın düştüğü madde. Taralı iki sütun bizim aletlerimizle sınanamıyor; bunlardan S2, "karenin nedeni", asıl aranan şey.*
 
 Ayrıntı: makale §9 (Şekil 16–22; KS-51–KS-64 deneyleri).
 

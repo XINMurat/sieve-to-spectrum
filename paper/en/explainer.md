@@ -299,7 +299,7 @@ The list has a limit, and it should not be hidden. Eight of the nine clauses hol
 
 ![Figure S](../fig/explainer-specification-en.png)
 
-*Figure S. Nine clauses (columns) and six candidates (rows). A red box is the clause the candidate fails. The two hatched columns cannot be tested with our instruments; the second one, "reason for the square", is the thing being looked for.*
+*Figure S. Nine clauses (columns) and six candidates (rows). A red box is the clause the candidate fails. The two hatched columns cannot be tested with our instruments; of these S2, "reason for the square", is the thing being looked for.*
 
 Details: paper §9 (Figures 16–22; experiments KS-51 to KS-64).
 
