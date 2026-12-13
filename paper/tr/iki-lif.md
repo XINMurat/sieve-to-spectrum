@@ -8,7 +8,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü. Taslak, 2026-12-11, gözden geçirme 2026-12-13; kaynakça 2026-12-12'de doğrulandı (altı kaynak 2026-12-13'te eklendi ve doğrulandı). İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
+*Türkçe okuma sürümü. Taslak, 2026-12-11, gözden geçirme 2026-12-13; kaynakça 2026-12-12'de doğrulandı (dokuz kaynak 2026-12-13'te eklendi ve doğrulandı). İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
 
 **Yazar:** M. Çağlıyan
 
@@ -432,6 +432,21 @@ Aynı resim 𝔽₂[t] üzerinde türevin ne yaptığını gösteriyor (Şekil 1
 
 Yani iki yarı da var, ama ayrı ayrı. Sıfırlar, hiçbiri bulunmadan formdan okunabiliyor; öz-eşlenik bir kapatma da doğruya sıfır koyuyor. Var olmayan, ikisini birden yapan tek bir nesne: açık formülün formunun üzerinde bir nedenle pozitif olduğu bir yapı. Bu koşuların hiçbiri böyle bir yapının bir yüzey olduğunu göstermiyor. Form, doğru üzerinde duran her sıfır sistemi için pozitif; dolayısıyla onu ölçmek, geometrik bir kökeni çıplak olgudan ayıramaz. Bu itiraz koşulardan önce yazıldı. 7. bölümün diliyle, eksik boyut o nedene daraldı.
 
+**Gölgeler, bir arada.** Bu bölümdeki deneylerin hiçbiri 7. bölümün aradığı nesneye dokunmuyor. Her biri ona dışarıdan ışık tutuyor ve bir izi kaydediyor. Bir durumda bu benzetme tam. Sıfırlar kritik doğrudaysa, ξ(½ + a + iτ)'nun fazının türevi Σ_γ a/(a² + (τ − γ)²) artı düzgün bir terim: a genişliğinde bir Poisson çekirdeğiyle bulanıklaştırılmış sıfırlar. Doğruya a uzaklığından bakmak, a genişliğinde bir bulanıklık demek; KS-59'un a² yasası bunun ilk terimi. Euler çarpımı yalnızca Re s > 1'de yakınsıyor, yani asallardan kurulan her araç en az ½ uzaklıktan bakıyor. Bundan iki şey çıkıyor, ve ikisi de ölçüldü. Bilgi kaybolmuyor ama üstel olarak küçülüyor: altı asal ilk sıfırı 43 basamakla veriyor, 3,6·10⁻⁴⁷'lik bir özdeğerin içinden (KS-57). Ve pozitiflik, gölgenin en az duyarlı olduğu yerde: doğrudan 10⁻³ kaydırılan bir sıfır formu 4·10⁻⁴ değiştiriyor (KS-55).
+
+| Işığın tutulduğu yer | Gölge | Nesne hakkında sabitlediği |
+|---|---|---|
+| log ekseni (KS-28, KS-43) | ψ'nin spektrumunda sıfırlar | Bir akış taşıyor; sıfırlar onun frekansları, asallar logaritmalarıyla giriyor |
+| Yerler (KS-38, KS-45–50) | ∞ küçük asalların arasında | Her asaldan ve ∞'dan aynı biçimde görünüyor |
+| Formun payları (KS-56) | ∞ veriyor, asallar götürüyor, kutup dengeyi kapatıyor | Üç katmanı var: düzgün bir yoğunluk, asallar, ve kutbun iki terimi |
+| Grup (KS-51, KS-52) | ax + b genişletmiyor; tersinmeyle genişletiyor | Simetrisi tablonun iki işleminden fazlası |
+| Modüler yüzey (KS-53, KS-54) | ζ'nin sıfırları Re s = ¼'te rezonans | O yüzeyin içinde değil; yüzey onu açık ucundan görüyor |
+| Kesik cusp (KS-58, KS-59) | ½ uzaklıktan bulanık bir gölge | Yüzeyi kapatmak onu yakalamıyor |
+| Delikler (KS-40, KS-41) | Sayılıyor; onlara hiçbir şey etki etmiyor | Sayılacak bir şey yetmiyor; etki eden bir operatör gerekli |
+| En küçük özvektör (KS-57) | 13'e kadarki asallardan 13 sıfır | Katı: birkaç asal ve ∞ alçak frekanslarını sabitliyor |
+
+Birlikte okununca satırlar şunu tarif ediyor: asalların logaritmalarıyla göründüğü bir akış taşıyan; üç katmanlı, iki tek boyutlu ucu ve sıfırları taşıyan bir orta katmanı olan; ∞'u asallarla aynı düzeyde sayan; ve orta katmanında frekansları gerçel olmaya zorlayan bir iç çarpımı olan bir uzay. Bu tarif bizim değil. İz formülü açık formül olan bir akış, sıfırların içinde durduğu bir kohomoloji, ve Riemann hipotezini verecek bir pozitiflik, Deninger'in [Deninger 1998] ve Connes ile ortak yazarlarının [Connes 1998; Connes–Consani–Marcolli 2007] programlarının beyan edilmiş hedefleri; bunları özetlerinden biliyoruz. Deneylerin eklediği, her satırın yanında ölçülmüş bir sayı. Hangi parçanın ışık almadığını da gösteriyorlar: sekiz satırın yedisi akışa, katmanlara ve yerlere değiyor, hiçbiri iç çarpıma değmiyor. Bir fonksiyon cisminde o parça C × C üzerindeki kesişim sayılarından geliyor, ve burada ölçülen hiçbir şey bir kesişim sayısının yerini tutmuyor. Tablodaki her gölge, Euler çarpımı, fonksiyonel denklemi ve bir doğru üzerinde sıfırları olan her fonksiyon için de aynı olurdu; yani tablo nesnenin neye benzeyeceğini söylüyor, var olduğunu değil (tablo, kaynakları ve elenenler `audit/kiyas-2026-12-13-golgeler.md` dosyasında).
+
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
 ## Yöntem üzerine bir not (taslak)
@@ -467,10 +482,13 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
+- A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, arXiv:math/9811068 (1998).
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Connes, C. Consani and M. Marcolli, The Weil proof and the geometry of the adèles class space, arXiv:math/0703392 (2007).
 - A. Connes, C. Consani and H. Moscovici, Zeta spectral triples, arXiv:2511.22755 (2025), not peer reviewed.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
 - P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
+- C. Deninger, Some analogies between number theory and dynamical systems on foliated spaces, *Doc. Math.* Extra Vol. ICM I (1998), 163–186.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
 - V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
 - V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.

@@ -240,6 +240,21 @@ Ayrıntı: makale §9 (Şekil 15; KS-40, KS-41 deneyleri).
 
 Elde iki yarım var <span class="badge heur">sezgi</span>. Sıfırlar formdan okunabiliyor, ve pozitif bir yapı doğruya sıfır koyabiliyor. Eksik olan, ikisini birden yapan tek bir nesne: formun bir nedenle pozitif olduğu bir yapı. Bu ölçümlerin hiçbiri o yapının bir yüzey olduğunu göstermiyor; form, sıfırları doğruda duran her sistem için pozitif. Eksik boyut, bu sayfanın sonunda, o nedene daralmış durumda.
 
+**Gölgelerden bir tarif.** Bu adımdaki deneylerin ortak bir yanı var: hiçbiri aranan nesneye dokunmuyor. Her biri ona bir yerden ışık tutuyor ve duvara düşen gölgeyi kaydediyor <span class="badge heur">sezgi</span>. Bir yerde bu, benzetmeden fazlası. Sıfırlar doğrudaysa, onlara kritik doğrudan a kadar uzaktan bakmak, onları a genişliğinde bir bulanıklıkla görmek demek <span class="badge thm">teorem</span>; Şekil O'nun ortasındaki eğri bu bulanıklığın ölçümü. Asalların kendisi doğrudan en az yarım birim uzakta duruyor. Yani asallardan yaptığımız her ölçüm, o uzaklıktan tutulmuş bir ışık. Bilgi kaybolmuyor, ama çok küçülüyor: altı asal ilk sıfırı 43 basamakla veriyor, ve bunu ancak virgülden sonra 47. basamakta başlayan bir sayının içinden okuyarak yapıyor.
+
+| Işık nereden tutuldu | Duvarda ne göründü | Nesne hakkında ne öğrendik |
+|---|---|---|
+| Logaritma ekseninden | Asalların dalgalarında sıfırlar | Üzerinde bir akış var; sıfırlar onun frekansları |
+| Her asaldan ve sonsuzdan | Sonsuz küçük bir asal gibi | Her yerden aynı biçimde görünüyor |
+| Weil formunun parçalarından | Sonsuz veriyor, asallar götürüyor | Üç katmanı var |
+| İki işlemin grubundan | Bir hamle eksik | Simetrisi iki işlemden fazlası |
+| Modüler yüzeyden | Sıfırlar yanlış doğruda | O yüzeyin içinde değil |
+| Kesilmiş yüzeyden | Bulanık bir gölge | Yüzeyi kapatmak onu yakalamıyor |
+| Deliklerden | Sayılıyor, kıpırdamıyor | Üzerinde etki eden bir şey gerekli |
+| Altı asaldan | On üç sıfır | Katı: azı çoğunu belirliyor |
+
+Gölgelerden nesnenin dış hatları çıkıyor: asalların ve sıfırların birlikte yaşadığı bir akış, üç katman, sonsuzun da bir asal sayıldığı bir yapı. Bu tarif yeni değil; Deninger'in ve Connes'un programları tam böyle bir nesneyi arıyor. Tarifin son parçası, sıfırları doğruda durmaya zorlayan şey, hiçbir gölgede görünmüyor: sekiz ışığın hiçbiri oraya düşmedi. Ve gölgeler, böyle bir nesne hiç olmasa da aynı olurdu; yeter ki sıfırlar doğruda dursun. Tablo nesnenin neye benzeyeceğini söylüyor, var olduğunu değil.
+
 Ayrıntı: makale §9 (Şekil 16–18; KS-51–KS-59 deneyleri).
 
 ## Yol ve üzerindeki altı fikir

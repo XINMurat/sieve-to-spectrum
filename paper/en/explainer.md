@@ -240,6 +240,21 @@ Details: paper §9 (Figure 15; experiments KS-40, KS-41).
 
 There are two halves in hand <span class="badge heur">heuristic</span>. The zeros can be read from the form, and a positive structure can put zeros on the line. What is missing is one object that does both: a structure on which the form is positive for a reason. None of these measurements shows that the structure is a surface; the form is positive for every system whose zeros lie on the line. At the end of this page, the missing dimension has narrowed to that reason.
 
+**A description from shadows.** The experiments of this step have one thing in common: none of them touches the object being looked for. Each holds a light to it from somewhere and records the shadow on the wall <span class="badge heur">heuristic</span>. In one place this is more than an image. If the zeros are on the line, looking at them from a distance a off the critical line means seeing them with a blur of width a <span class="badge thm">theorem</span>; the curve in the middle of Figure O measures that blur. The primes themselves stand at least half a unit away from the line. So every measurement made from the primes is a light held from that distance. The information is not lost, but it becomes very small: six primes give the first zero to 43 digits, and they do it only by reading inside a number that starts at the 47th decimal place.
+
+| Where the light was held | What appeared on the wall | What we learned about the object |
+|---|---|---|
+| From the logarithm axis | The zeros in the waves of the primes | It carries a flow; the zeros are its frequencies |
+| From every prime and from infinity | Infinity like a small prime | It looks the same from every place |
+| From the parts of the Weil form | Infinity gives, the primes take away | It has three layers |
+| From the group of the two operations | One move is missing | Its symmetry is more than the two operations |
+| From the modular surface | The zeros on the wrong line | It is not inside that surface |
+| From the cut surface | A blurred shadow | Closing the surface does not capture it |
+| From the holes | Counted, not moved | Something has to act on it |
+| From six primes | Thirteen zeros | It is rigid: a little fixes a lot |
+
+The shadows give the outline of the object: a flow in which the primes and the zeros live together, three layers, a structure in which infinity counts as a prime. This description is not new; the programmes of Deninger and of Connes look for exactly such an object. The last part of the description, the thing that forces the zeros to stay on the line, shows in no shadow: none of the eight lights fell there. And the shadows would be the same if there were no such object at all, as long as the zeros stay on the line. The table says what the object would look like, not that it exists.
+
 Details: paper §9 (Figures 16–18; experiments KS-51 to KS-59).
 
 ## The road, and the six ideas on it

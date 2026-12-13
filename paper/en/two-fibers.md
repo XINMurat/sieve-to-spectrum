@@ -8,7 +8,7 @@ description: "A map of classical prime number theory built from one multiplicati
 
 # Two Fibers of the Multiplication Table: A Map of Classical Prime Number Theory
 
-*Draft, 2026-12-11, revised 2026-12-13; references checked against web sources on 2026-12-12 (six entries added and checked on 2026-12-13). Turkish reading version: [`paper/tr/iki-lif.md`](../tr/iki-lif.md). Reader's explainer: [explainer.html](explainer.html).*
+*Draft, 2026-12-11, revised 2026-12-13; references checked against web sources on 2026-12-12 (nine entries added and checked on 2026-12-13). Turkish reading version: [`paper/tr/iki-lif.md`](../tr/iki-lif.md). Reader's explainer: [explainer.html](explainer.html).*
 
 **Author:** M. Çağlıyan
 
@@ -422,6 +422,21 @@ The same picture over 𝔽₂[t] shows what the derivative does (Figure 14, expe
 
 Both halves are thus available, separately. The zeros can be read from the form without locating any of them, and a self-adjoint closure does put zeros on the line. What is not available is one object that does both: a structure on which the form of the explicit formula is positive for a reason. None of these runs shows that such a structure is a surface. The form is positive for any system of zeros that lies on the line, so measuring it cannot tell a geometric origin from the bare fact; this objection was written down before the runs. In the terms of Section 7, the missing dimension has narrowed to that reason.
 
+**The shadows, put together.** None of the experiments of this section touches the object that Section 7 asks for. Each one lights it from outside and records a trace. In one case the image is exact. If the zeros are on the critical line, the derivative of the phase of ξ(½ + a + iτ) is Σ_γ a/(a² + (τ − γ)²) plus a smooth term: the zeros, blurred by a Poisson kernel of width a. Looking from a distance a off the line is a blur of width a, and the a² law of KS-59 is its first term. The Euler product converges only for Re s > 1, so every instrument built from the primes looks from a distance of at least ½. Two things follow, and both were measured. The information is not lost but exponentially small: six primes give the first zero to 43 digits, through an eigenvalue of 3.6·10⁻⁴⁷ (KS-57). And the positivity is where the shadow is least sensitive: a zero moved off the line by 10⁻³ changes the form by 4·10⁻⁴ (KS-55).
+
+| Where the light was held | The shadow | What it fixes about the object |
+|---|---|---|
+| The log axis (KS-28, KS-43) | The zeros in the spectrum of ψ | It carries a flow; the zeros are its frequencies, and the primes enter through their logarithms |
+| The places (KS-38, KS-45–50) | ∞ among the small primes | It is seen from every prime and from ∞ in the same way |
+| The shares of the form (KS-56) | ∞ supplies, the primes take away, the pole closes the balance | It has three layers: a smooth density, the primes, and the two terms of the pole |
+| The group (KS-51, KS-52) | ax + b does not expand; with the inversion it does | Its symmetry is more than the two operations of the table |
+| The modular surface (KS-53, KS-54) | The zeros of ζ as resonances on Re s = ¼ | It is not inside that surface, which sees it through its open end |
+| The cut-off cusp (KS-58, KS-59) | A blurred shadow from distance ½ | Closing the surface does not capture it |
+| The holes (KS-40, KS-41) | Counted; nothing acts on them | Something to count is not enough; an operator has to act |
+| The minimal eigenvector (KS-57) | 13 zeros from the primes up to 13 | It is rigid: a few primes and ∞ fix its low frequencies |
+
+Read together, the rows describe a space with a flow on which the primes appear through their logarithms; with three layers, two one-dimensional ends and a middle layer that carries the zeros; that counts ∞ on the same footing as the primes; and with an inner product on the middle layer that forces the frequencies to be real. This description is not ours. A flow whose trace formula is the explicit formula, a cohomology in which the zeros sit, and a positivity that would give the Riemann hypothesis are the stated aims of the programmes of Deninger [Deninger 1998] and of Connes and his coauthors [Connes 1998; Connes–Consani–Marcolli 2007], which we know from their abstracts. What the experiments add is a measured number beside each row. They also show which clause is unlit: seven of the eight rows bear on the flow, the layers and the places, and none on the inner product. Over a function field that clause comes from intersection numbers on C × C, and nothing measured here stands in for an intersection number. Every shadow in the table would also be the same for any function with an Euler product, a functional equation and zeros on a line, so the table says what the object would look like and not that it exists (the table, its sources and its discards are in `audit/kiyas-2026-12-13-golgeler.md`).
+
 **The map, completed.** Sections 8 and 9 add the last two rows to the map of Section 7. In the last chart the reason the hard problems are hard has become a picture: multiplication is a grid, addition is one curve, and the two meet only finitely often. That is the whole map; the open problems are the places where it has no road.
 
 ## A note on method (draft)
@@ -455,10 +470,13 @@ The computations behind this article were preregistered: predictions, thresholds
 - A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
+- A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, arXiv:math/9811068 (1998).
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Connes, C. Consani and M. Marcolli, The Weil proof and the geometry of the adèles class space, arXiv:math/0703392 (2007).
 - A. Connes, C. Consani and H. Moscovici, Zeta spectral triples, arXiv:2511.22755 (2025), not peer reviewed.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
 - P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
+- C. Deninger, Some analogies between number theory and dynamical systems on foliated spaces, *Doc. Math.* Extra Vol. ICM I (1998), 163–186.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
 - V. G. Drinfeld, Elliptic modules, *Math. USSR Sb.* 23 (1974), 561–592.
 - V. G. Drinfeld, Moduli varieties of F-sheaves, *Funct. Anal. Appl.* 21 (1987), 107–122.
