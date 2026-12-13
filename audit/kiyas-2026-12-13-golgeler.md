@@ -153,4 +153,12 @@ Everything below is from memory or derived here. Nothing was searched and nothin
 
 4 seeds, 2 independent bets, none [H-aday]. Nothing is preregistered from this file.
 
+## Addendum 3 (2026-12-13): G4 after KS-60, KS-61 and KS-62
+
+- **Prior art, now searched.** The claim of G4 is known: Potter and Titchmarsh (1935) for the form x² + 5y², Davenport and Heilbronn (1936) in general (from later papers that cite them; the originals were not read). G4 was run as a reproduction.
+- **KS-60.** Held: 70 of the 253 zeros of the element-level series below height 200 are off the line, and all zeros of its two Euler-product halves are on it.
+- **The sentence of G4 was too strong, and KS-61 shows it.** "Where irreducible ≠ prime the zeros leave the line" is false as written: ℤ[√−3], ℤ[√−4] and ℤ[√−7] do not factor uniquely and keep every zero on the line (to height 40). The dividing line is whether the form is alone in its class, that is whether the series is still an Euler product up to a finite factor at one prime.
+- **The question that started this (reals to integers) has two measured answers.** Changing the shape of the lattice (KS-61): zeros leave in pairs between the arithmetic values and return at 1, 2, 3, 4, 7. Sliding the start of the progression (KS-62): every zero leaves at once and linearly, and a = 1 is an isolated point reached with non-zero speed.
+- **Tier.** G4 is no longer a seed of this file: it has been run. Its corrected statement and the numbers are in `ks60-results`, `ks61-results` and `ks62-results`.
+
 Sources: https://www.maths.tcd.ie/EMIS/journals/DMJDMV/xvol-icm/00/Deninger.MAN.html · https://arxiv.org/abs/math/0204110 · https://arxiv.org/abs/math/9811068 · https://arxiv.org/abs/math/0703392
