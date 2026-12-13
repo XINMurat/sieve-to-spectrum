@@ -484,7 +484,7 @@ Birlikte okununca satırlar şunu tarif ediyor: asalların logaritmalarıyla gö
 | S5 | ∞'u asallarla aynı düzeyde saymalı | KS-45–50, KS-56 |
 | S6 | bir operatör taşımalı, yalnızca bir sayım değil | KS-40, KS-41 |
 | S7 | bir yükseklikte kapatılmış modüler yüzey olmamalı | KS-53, KS-54, KS-58, KS-59 |
-| S8 | bir pencereye kısıtlanınca banttaki sıfır sayısı artı bir kadar büyük yön vermeli | KS-57, KS-64 |
+| S8 | bant sınırlı bir pencerede burada ölçülen sayımı vermeli (aletin ayarı; yapının bir özelliği değil) | KS-57, KS-64 |
 | S9 | bir eğri için C × C üzerindeki kesişim formuna inmeli | teorem (bellekten) |
 
 Bu çalışmada kurulan her aday bir maddede düşüyor (Şekil 22). Listenin sınırı da yazılmalı: S2 dışındaki her madde, sıfırların doğruda olmasından ve bilinen teoremlerden çıkıyor. Bir aday öteki sekizini geçse S2 hakkında bir şey göstermiş olmaz; liste neyin aranan yapı *olamayacağını* söylüyor, yapının var olduğunu değil. Zhu ayrıca pozitiflik yolunun tek başına Riemann hipotezine ulaşamayacağını öne sürüyor, gereken frekans eşiği çift üstel büyüdüğü için [Zhu 2026]; bu savı değerlendirecek durumda değiliz. Liste, kaynakları ve sınanmamış adaylar `audit/kiyas-2026-12-13-sartname.md` dosyasında.

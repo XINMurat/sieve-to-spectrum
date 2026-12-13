@@ -474,7 +474,7 @@ In both families the parameter values with every zero on the line are the values
 | S5 | count ∞ on the same footing as the primes | KS-45 to KS-50, KS-56 |
 | S6 | carry an operator, not only a count | KS-40, KS-41 |
 | S7 | not be the modular surface closed at a height | KS-53, KS-54, KS-58, KS-59 |
-| S8 | restricted to a window, have as many large directions as the band has zeros, plus one | KS-57, KS-64 |
+| S8 | on a band-limited window, give the count measured here (a calibration of the instrument, not a property of the structure) | KS-57, KS-64 |
 | S9 | reduce, for a curve, to the intersection form on C × C | theorem (from memory) |
 
 Every candidate built in this work fails a clause (Figure 22). The limit of the list has to be stated too: every clause but S2 follows from the zeros being on the line together with known theorems. A candidate that passed the other eight would have shown nothing about S2; the list says what the structure *cannot* be, not that it exists. Zhu also argues that the positivity route cannot reach the Riemann hypothesis unassisted, because the frequency threshold it requires grows doubly exponentially [Zhu 2026]; we are in no position to assess that argument. The list, its sources and the untested candidates are in `audit/kiyas-2026-12-13-sartname.md`.
