@@ -96,3 +96,81 @@ Two live seeds, one independent bet (Ş1). None is [H-aday]: Ş1 needs a prior-a
 - A new candidate is put against S3, S4, S6 and S7 first; those are the cheap ones and have removed every candidate so far.
 - S8 is used to recognise a candidate that reaches the window: its restriction must show the counts above.
 - S2 is not tested by any of this. Ş1 is the only seed here that points at it.
+
+## Addendum (2026-12-13, later): prior art for Ş1, and a generation of candidates
+
+### Prior art (searched 2026-12-13; from abstracts and search summaries, papers not read)
+
+- H. Yoshida, *On Hermitian forms attached to zeta functions*, Adv. Stud. Pure Math. 21 (1992), 281–325. Reported by a later paper (Suzuki, arXiv:2206.03682) to show, with no hypothesis, that the form is positive definite on functions supported in a small interval. A second secondary source (arXiv:2608.24827) gives the range as support length up to log 2; I did not confirm the constant in the original, and conventions for the length differ.
+- A. Connes, C. Consani, *Weil positivity and trace formula, the archimedean place*, arXiv:2006.13771 (2020). Positivity for the single archimedean place, with a reason: the scaling action on Sonin's space, the difference to the Weil distribution expressed through prolate spheroidal functions.
+- A. Connes, C. Consani, H. Moscovici, *Zeta zeros and prolate wave operators*, arXiv:2310.18423 (2023). A semi-local analogue (finitely many places); stability of the semi-local Sonin space as places are added.
+- A. Connes, W. D. van Suijlekom, *Quadratic forms, real zeros and echoes of the spectral action*, arXiv:2511.23257 (2025). If the lowest eigenvalue of such a form is simple and isolated with an even eigenfunction, all zeros of the eigenfunction's Fourier transform are real.
+- arXiv:2608.24827, *Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law* (2026); author not retrieved. From its related-work section: it studies the smallest value of the form over a window, certifies it, and gives its law in the window length through the Landau–Widom constant of prolate theory.
+- Connes–Consani, the arithmetic site and its square (arXiv:1502.05580 and later). As summarised: a Riemann–Roch formula on the square is the open step, and the lemma behind positivity is reported to hold only up to an infinitesimal.
+
+**What this does to Ş1.** Its claim is a theorem, with a reason attached (Sonin's space). Ş1 is no longer a seed of ours; it is a reproduction to run, and the reason it would exhibit is Connes and Consani's.
+
+**What this does to KS-64 and G2.** The decay of the smallest eigenvalue with the window is studied in arXiv:2608.24827 with a prolate (Landau–Widom) law. That is the mechanism the breaking point of G2 named as the likely true one. The 3.5 decades per direction of KS-64 should be compared with that law before anything more is said about it; I have not read the paper and do not know whether its window and normalisation match ours.
+
+**What this does to the exact count of sign changes in KS-57 and KS-64.** That the transform of the minimal eigenvector has only real zeros is the theorem of Connes and van Suijlekom, under its hypotheses. Our "exactly 13" is an instance, not a finding.
+
+### How many candidates can there be
+
+No finite number. The specification is a list of necessary conditions, and a necessary condition can be met in many ways. What is small is the number that these instruments can test: they measure finite windows of the form and zeros of explicit series, so they test S1, S3, S4, S7 and S8 and never S2. Below, seven were weighed and four kept.
+
+### Candidates (operators O1 to O7 of the Kıyas method; all [S] unless marked)
+
+**A1, the window without primes (O4, limit).** Formerly Ş1.
+- Claim: below the first prime the form is positive for a known reason.
+- Illet: the smallest case in which S2 has an answer.
+- Breaking point: S4. The reason at one place does not see the primes.
+- Cheapest test: on the KS-55 instrument, λ_min for windows below log 2, and how it falls as the window passes log 2, log 3, log 4.
+- Prior art: Yoshida 1992; Connes–Consani 2020. A reproduction.
+- Tier: [H-aday] as a reproduction; arbiter: runtime.
+
+**A2, the minimal eigenvectors as approximants (O7, substrate swap).**
+- Claim: S2 can be traded for a statement about convergence. For each finite window the transform of the minimal eigenvector has only real zeros, by a theorem; if these transforms converge to ξ on the line, the zeros of ξ are real.
+- Illet: positivity is needed only to make zeros real, and a finite window makes them real for another reason.
+- Breaking point: convergence is the whole difficulty; the theorem needs the lowest eigenvalue simple and isolated, and KS-64 shows it sinking to 10⁻⁷⁰ beside a neighbour at 10⁻⁶⁴.
+- Cheapest test: the ratio of the two lowest eigenvalues along a ladder of windows (KS-57, KS-64 give 3·10⁶, 10⁶, 4·10⁶ at log 14, log 6, log 30: computed from the stored lists). A ratio that tends to 1 would break the hypothesis.
+- Prior art: this is the strategy of Connes–Consani–Moscovici (arXiv:2511.22755) and Connes–van Suijlekom, as far as their abstracts say. Not ours.
+- Tier: [S]. The strongest candidate on the list, and the one least ours.
+
+**A3, most zeros stay (O2, inversion; against the reading).**
+- Claim: removing the Euler product does not scatter the zeros; it lets a minority leave. For a sum of two Euler products with one functional equation, the share of zeros on the line grows towards 1 with height.
+- Illet: KS-60 found 72% on the line and its prediction of 80% failed in the wrong direction for the reading "the product is what holds them".
+- Breaking point: the share was 72% with no trend up to height 200.
+- Cheapest test: the share on the line in windows at heights 200 to 400 and 400 to 600, on the KS-60 instrument.
+- Prior art: I recall a theorem of Bombieri and Hejhal that such combinations have almost all zeros on the line under hypotheses. Not searched; no reference given.
+- Tier: [S]: prior art not searched. It cuts against sentence S3 as the pages now put it.
+
+**A4, the semi-local ladder (O5, scale transfer).**
+- Claim: with the primes up to P and ∞, there is a subspace of each window on which the truncated form is positive, and its codimension is counted by the prime powers left out.
+- Illet: KS-55 showed that leaving a prime out makes the form negative; the semi-local theory says positivity survives on a smaller space.
+- Breaking point: the semi-local space is defined through Sonin's space, not through windows, and the two may not correspond.
+- Cheapest test: the number of negative eigenvalues of the form with primes up to P, against the number of prime powers between P and e^L.
+- Prior art: Connes–Consani–Moscovici 2023. Scope caveat: finite windows only.
+- Tier: [S].
+
+### Discards
+
+- **The twin with a known answer: the form for an elliptic curve over a finite field.** It was weighed and refused earlier (`kiyas-2026-12-13-pozitiflik.md`): the point counts come from the Frobenius eigenvalue itself, so the check is circular. [GB].
+- **A Frobenius from Fermat quotients.** KS-34 and KS-35 found the quotients independent across primes; there is no single function behind them. [GB].
+- **The map g ↦ (ĝ(γ)).** Circular (already above).
+
+### Symmetry
+
+A3 cuts against the reading of KS-60 to KS-62. A2 says the clause this file calls untouched may not be the one to aim at.
+
+### Pair pass
+
+| Pair | Relation |
+|---|---|
+| A1–A4 | depends_on: A4 is A1 with primes added one at a time |
+| A1–A2 | independent |
+| A1–A3 | independent |
+| A2–A3 | independent |
+| A2–A4 | shared_illet: both replace global positivity by a finite or semi-local statement |
+| A3–A4 | independent |
+
+Four candidates, three independent bets (A1 with A4; A2; A3). One [H-aday], and it is a reproduction.
