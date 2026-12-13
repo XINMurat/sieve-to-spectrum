@@ -263,7 +263,21 @@ Gölgelerden nesnenin dış hatları çıkıyor: asalların ve sıfırların bir
 
 Benzetmenin durduğu yer şu: röntgen kemiğin nerede olduğunu gösterir, neden orada olduğunu göstermez. Bizde resim ilke olarak zaten eksiksiz, çünkü asallar sıfırları tam olarak belirliyor. Eksik olan daha keskin bir resim değil, neden; yani hiçbir ışığın düşmediği o son parça.
 
-Ayrıntı: makale §9 (Şekil 16–18; KS-51–KS-59 deneyleri).
+**Çarpımı kaldırınca ne oluyor?** Gölgelerin, aranan nesne hiç olmasa da aynı olacağını söylemiştik. Bunu ters yönden sınadık: sıfırları doğruda tutan şeylerden birini kaldırıp ne olduğuna baktık <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>. Tablo asalı bir boşluk olarak tanımlıyor: hiçbir çarpımın düşmediği yer. Tam sayılarda bu, bildiğimiz asallıkla aynı şey. Başka sayı dünyalarında değil. x + y√−5 biçimindeki sayılarda 6 iki ayrı biçimde çarpanlarına ayrılıyor: 2·3 ve (1 + √−5)·(1 − √−5). Orada "boşluk olmak" ile "asal olmak" ayrılıyor. O dünyanın sayılarını büyüklüklerine göre sayan serinin ζ'ninki gibi bir simetrisi var, ama asallar üzerinden bir çarpım olarak yazılamıyor. Sıfırlarına baktık (Şekil P): 253 sıfırın 70'i doğrunun dışında (KS-60). Aynı seri iki parçanın toplamı. Her parça tek başına bir çarpım, ve her birinin bütün sıfırları doğruda. Toplayınca çarpım bozuluyor ve sıfırlar dağılıyor. Bu sonuç bizim değil; 1935 ve 1936'dan bilinen sonuçların yeniden üretimi. Bir tahminimiz de çürüdü: sıfırların en az beşte dördünün doğruda kalacağını yazmıştık, dörtte üçünden azı kaldı.
+
+![Şekil P](../fig/explainer-euler-product-tr.png)
+
+*Şekil P. Üstte: x² + 5y² serisinin sıfırları. Mavi çizgiler doğrudakiler, kırmızı noktalar dışındakiler; her kırmızı nokta, doğrunun öbür yanındaki eşiyle birlikte. Sol altta: yukarı çıkıldıkça iki türün sayısı. Sağ altta: iki parçanın (A ve B) bütün sıfırları doğruda, toplamlarının dörtte üçünden azı.*
+
+**Tam sayılara dışarıdan yaklaşmak.** Tam sayılar gerçel sayıların içinde duruyor. Öyleyse seriyi bir düğmeyle sürekli değiştirip tam sayılara varılan ânı izleyebiliriz <span class="badge calc">hesap</span>. İki düğme denedik (Şekil Q). Birincisi ızgaranın biçimini değiştiriyor: x² + c·y², ve c her gerçel değeri alabiliyor. Denediğimiz on yedi değerden yalnızca beşinde, 1, 2, 3, 4 ve 7'de, bütün sıfırlar doğruda (KS-61). Bunlar, serinin yeniden asallar üzerinden bir çarpım olduğu değerler. Aralarında sıfırlar çiftler hâlinde doğrudan ayrılıyor, ve her çift bir süre sonra geri dönüyor. Küçük tam sayıların arasında sıfırların doğruda kalacağını tahmin etmiştik; yanıldık. İkinci düğme dizinin başlangıcını kaydırıyor: 1, 2, 3, … yerine a, a + 1, a + 2, …. a = 1 tam sayılar. a = 0,999'da tek bir sıfır bile doğruda değil (KS-62): hepsi birden, a'nın 1'e uzaklığıyla orantılı bir mesafeye kaymış. Burada dört tahminin dördü de tuttu.
+
+![Şekil Q](../fig/explainer-arithmetic-value-tr.png)
+
+*Şekil Q. Üstte: c'nin her değerinde doğrunun dışında kaç sıfır var; yeşil noktalarda hiç yok. Sol altta: c = 5'teki üç çift, c değiştikçe; her halkanın iki ucunda çift doğruya dönüyor. Sağ altta: başlangıç a kayınca sıfırlar. Kırmızı çizgiler a = 1, hepsi doğruda; a = 0,99'da hemen yanlarında, a = 0,9 ve 0,8'de uzakta.*
+
+İki düğmenin ortak yanı şu <span class="badge heur">sezgi</span>: sıfırlar doğruya yavaş yavaş yerleşmiyor. Düğme aritmetik değere düzgünce yaklaşıyor; sıfırlar ise ancak tam o değerde doğruya oturuyor. Tam sayıların çevresinde "neredeyse tam sayı" sayılacak bir bölge yok. Bu, aranan nedeni biraz daha daraltıyor. Simetri yetmiyor, doğru sıklıkta sayı olması da yetmiyor; bu iki ailede asallar üzerinden çarpım kaldırılınca sıfırlar dağılıyor. Çarpımın tek başına yetip yetmediği ise Riemann hipotezinin kendisi.
+
+Ayrıntı: makale §9 (Şekil 16–20; KS-51–KS-62 deneyleri).
 
 ## Yol ve üzerindeki altı fikir
 
