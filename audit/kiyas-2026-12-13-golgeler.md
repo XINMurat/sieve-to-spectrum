@@ -109,4 +109,48 @@ This is a sort of the rows above by the kind of light. Nothing was computed for 
 
 **Effect on the seeds.** None. G1, G2 and G3 keep their tiers, and the pair pass is unchanged: 3 seeds, 2 independent bets, none [H-aday].
 
+## Addendum 2 (2026-12-13): irreducibles as a separate light
+
+**The question.** The second break above says the light is not independent of the body: primes and zeros are two writings of one function. Irreducible numbers are a different set from the primes in general (every prime is irreducible, not conversely). Can they supply the separation?
+
+Everything below is from memory or derived here. Nothing was searched and nothing was computed.
+
+**In ℤ: no.** There irreducible and prime coincide (Euclid's lemma), so there is no second set.
+
+**Where they differ.** In ℤ[√−5], 6 = 2·3 = (1 + √−5)(1 − √−5), and 2 is irreducible but not prime. The gap is measured by the class group, here of order 2. Three remarks:
+
+- Irreducible elements are built from prime ideals (a shortest product of prime ideals whose classes sum to zero). They stand in front of the primes, not behind them.
+- The zeta function of the ring is an Euler product over prime ideals, not over irreducibles.
+- Historically the gap was closed by putting new objects behind the numbers (ideals). That is the same move the project is looking for, and in ℤ there is no gap to prompt it.
+
+### G4 [S]: where irreducible ≠ prime, the element-level table loses its Euler product, and its zeros leave the line
+
+- **Claim.** Build the multiplication table of ℤ[√−5] on elements, not ideals. A fiber {(a, b) : ab = n} is a factorization of a principal ideal into two principal ideals, so the table's counting function is the square of Z_P(s) = Σ N(a)^{−s} over nonzero elements up to sign, that is ½ Σ' (x² + 5y²)^{−s}. With ψ the non-trivial character of the class group, Z_P = ½(ζ_K + L(s, ψ)). This is a sum of two Euler products and is not one itself. It still has a functional equation. The claim: Z_P has zeros off the critical line, while ζ_K and L(s, ψ) separately are not known to.
+- **Illet.** An Euler product is what unique factorization looks like in a Dirichlet series. Unique factorization fails for elements exactly when irreducible ≠ prime, and a sum of two L-functions with the same functional equation is the standard way to get zeros off the line.
+- **Why it matters here.** It is a body with the same silhouette (pole, functional equation, density of zeros) and a broken interior, obtained from a multiplication table and not planted by hand. It bears on G3: among functions with a functional equation, the Euler product is what the shadows need.
+- **Breaking point.** Without an Euler product there is no prime side, so the instrument of KS-55 cannot be pointed at Z_P as it stands. And this does not separate light from body in ℤ, which was the question: it shows what the failure of the separation costs elsewhere.
+- **Cheapest refutation.** Compute Z_P from its two L-functions (ζ_K = ζ·L(χ₋₂₀); I recall L(s, ψ) = L(χ₋₄)·L(χ₅) by genus theory, not checked) and look for a zero with real part ≠ ½ at small height. If none is found up to a height fixed in advance, the claim fails at that height.
+- **Prior art.** Not searched. I recall a theorem of Davenport and Heilbronn (1936) that Epstein zeta functions of forms with class number greater than one have zeros with Re s > 1; if that is right, the claim is theirs and a run would be a reproduction, as KS-57 was. Unverified, including the date.
+- **Sweep.** AD1 (notation): the factor ½ and the choice of units do not move zeros. AD5: scope is one ring with class number 2.
+- **Tier.** [S]: prior art not searched, no threshold.
+
+**A correction to what was said in conversation.** The first expectation was that the fibers of this table would simply be organised by prime ideals. The derivation above says otherwise: at the level of elements a second L-function enters, and that is where the gap between irreducibles and primes shows.
+
+### Discard
+
+- **Irreducibles of ℤ as an independent light.** They are the primes. Nothing to test.
+
+### Pair pass, replacing the one above
+
+| Pair | Relation |
+|---|---|
+| G1–G2 | independent |
+| G1–G3 | shared_illet (W4) |
+| G1–G4 | independent |
+| G2–G3 | independent |
+| G2–G4 | independent |
+| G3–G4 | shared_illet (the instruments see what the Euler product sees) |
+
+4 seeds, 2 independent bets, none [H-aday]. Nothing is preregistered from this file.
+
 Sources: https://www.maths.tcd.ie/EMIS/journals/DMJDMV/xvol-icm/00/Deninger.MAN.html · https://arxiv.org/abs/math/0204110 · https://arxiv.org/abs/math/9811068 · https://arxiv.org/abs/math/0703392
