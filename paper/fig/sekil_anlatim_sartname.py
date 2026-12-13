@@ -41,14 +41,14 @@ T21 = {"tr": ("(a) Tek sınıflı değerlerin çevresinde doğru dışındaki s�
 
 CL = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9"]
 T22 = {"tr": ("Şartname: her adayın düştüğü madde",
-              ["açık\nformül", "karenin\nnedeni", "Euler\nçarpımı", "her asal\ngerekli", "∞ da\nbir yer",
-               "operatör\netki eder", "kesmeyle\noynamaz", "pencerede\nsayım", "eğrilerde\nkesişim"],
+              ["açık formül", "karenin nedeni", "Euler çarpımı", "her asal gerekli", "∞ da bir yer",
+               "operatör etki eder", "kesmeyle oynamaz", "pencerede sayım", "eğrilerde kesişim"],
               ["Yalnızca simetri (x² + 5y²)", "Tam sayılara yakın dizi (a ≠ 1)", "Yakın ızgara (x² + c·y²)",
                "Kesik modüler yüzey", "Björner'in delikleri", "Rastgele asallar"],
               ["burada düştü", "form negatif ölçüldü", "bu aletlerle sınanamıyor", "sınanmadı"]),
        "en": ("The specification: the clause each candidate fails",
-              ["explicit\nformula", "reason for\nthe square", "Euler\nproduct", "every prime\nneeded", "∞ is\na place",
-               "operator\nacts", "fixed\nunder a cut", "count in\na window", "curves:\nintersection"],
+              ["explicit formula", "reason for the square", "Euler product", "every prime needed", "∞ is a place",
+               "an operator acts", "fixed under a cut", "count in a window", "intersection on curves"],
               ["Symmetry alone (x² + 5y²)", "A sequence near the integers (a ≠ 1)", "A nearby grid (x² + c·y²)",
                "The cut-off modular surface", "Björner's holes", "Random primes"],
               ["fails here", "form measured negative", "not testable on these instruments", "not tested"])}
@@ -79,7 +79,7 @@ for lang in ("tr", "en"):
     fig.savefig(ROOT / "paper" / "fig" / f"explainer-quiet-ladder-{lang}.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
     t = T22[lang]
-    fig, a = plt.subplots(figsize=(10.5, 4.8))
+    fig, a = plt.subplots(figsize=(9, 6.6))
     nr, nc = len(t[2]), len(CL)
     for i in range(nr):
         for j in range(nc):
@@ -90,12 +90,13 @@ for lang in ("tr", "en"):
             a.add_patch(plt.Rectangle((j, nr - 1 - i), 1, 1, fc=fc, ec="white", lw=2, hatch=hatch))
             if fc in (RED, "#8e2418"): a.text(j + .5, nr - .5 - i, "✕", ha="center", va="center", color="white", fontsize=15, fontweight="bold")
     a.set(xlim=(0, nc), ylim=(0, nr), xticks=np.arange(nc) + .5, yticks=np.arange(nr) + .5, yticklabels=t[2][::-1], title=t[0])
-    a.set_xticklabels([f"{c}\n{n}" for c, n in zip(CL, t[1])], fontsize=9); a.xaxis.tick_top(); a.tick_params(length=0)
+    a.xaxis.tick_top(); a.tick_params(length=0)
+    a.set_xticklabels([f"{c} · {n}" for c, n in zip(CL, t[1])], fontsize=11.5, rotation=50, ha="left", rotation_mode="anchor")
     for s in a.spines.values(): s.set_visible(False)
     h = [plt.Rectangle((0, 0), 1, 1, fc=RED), plt.Rectangle((0, 0), 1, 1, fc="#8e2418"),
          plt.Rectangle((0, 0), 1, 1, fc="#d9d9d9", hatch="///", ec="white"), plt.Rectangle((0, 0), 1, 1, fc="#f2f2f2", ec="#cccccc")]
-    a.legend(h, t[3], loc="upper center", bbox_to_anchor=(.5, -.03), ncol=4, frameon=False, fontsize=10)
-    a.title.set_position((.5, 1.0)); a.set_title(t[0], pad=52)
+    a.legend(h, t[3], loc="upper center", bbox_to_anchor=(.5, -.03), ncol=2, frameon=False, fontsize=11)
+    a.set_title("")
     fig.tight_layout()
     fig.savefig(ROOT / "paper" / "fig" / f"explainer-specification-{lang}.png", dpi=150, bbox_inches="tight"); plt.close(fig)
     print("ok", lang)
