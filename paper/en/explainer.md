@@ -263,7 +263,21 @@ The shadows give the outline of the object: a flow in which the primes and the z
 
 Where the comparison stops: an X-ray shows where the bone is, not why it is there. Here the picture is in principle already complete, because the primes determine the zeros exactly. What is missing is not a sharper picture but the reason, which is the last part that no light reached.
 
-Details: paper §9 (Figures 16–18; experiments KS-51 to KS-59).
+**What happens when the product is removed?** We said the shadows would be the same even if the object we are looking for did not exist. We tested this from the other side: take away one of the things that keep the zeros on the line, and see what happens <span class="badge thm">theorem</span> <span class="badge calc">computation</span>. The table defines a prime as a gap: a place where no product lands. In the integers this is the same as the usual primality. In other number worlds it is not. Among the numbers of the form x + y√−5, the number 6 factors in two different ways: 2·3 and (1 + √−5)·(1 − √−5). There "being a gap" and "being prime" come apart. The series that counts the numbers of that world by size has a symmetry like that of ζ, but it cannot be written as a product over primes. We looked at its zeros (Figure P): 70 of 253 are off the line (KS-60). The same series is the sum of two parts. Each part alone is a product, and each has all its zeros on the line. Adding them breaks the product and scatters the zeros. This result is not ours; it reproduces results known since 1935 and 1936. One of our predictions also failed: we had written that at least four fifths of the zeros would stay on the line, and fewer than three quarters did.
+
+![Figure P](../fig/explainer-euler-product-en.png)
+
+*Figure P. Top: the zeros of the series of x² + 5y². Blue ticks are on the line, red dots are off it; each red dot comes with its partner on the other side of the line. Bottom left: how many of each kind as the height grows. Bottom right: the two parts (A and B) have all their zeros on the line, their sum fewer than three quarters.*
+
+**Approaching the integers from outside.** The integers sit inside the real numbers. So we can change the series continuously with a dial and watch the moment it reaches the integers <span class="badge calc">computation</span>. We tried two dials (Figure Q). The first changes the shape of the grid: x² + c·y², where c can be any real value. Of the seventeen values we tried, only five, 1, 2, 3, 4 and 7, have every zero on the line (KS-61). These are the values at which the series is again a product over primes. Between them zeros leave the line in pairs, and each pair returns after a while. We had predicted that the zeros would stay on the line between the small integers; we were wrong. The second dial moves the start of the sequence: a, a + 1, a + 2, … in place of 1, 2, 3, …. At a = 1 these are the integers. At a = 0.999 not a single zero is on the line (KS-62): all of them have moved at once, by a distance proportional to how far a is from 1. Here all four predictions held.
+
+![Figure Q](../fig/explainer-arithmetic-value-en.png)
+
+*Figure Q. Top: the number of zeros off the line at each value of c; none at the green dots. Bottom left: the three pairs of c = 5 as c changes; at both ends of each loop the pair returns to the line. Bottom right: the zeros as the start a moves. Red ticks are a = 1, all on the line; at a = 0.99 the zeros are right beside them, at a = 0.9 and 0.8 far away.*
+
+What the two dials have in common <span class="badge heur">heuristic</span>: the zeros do not settle onto the line gradually. The dial approaches the arithmetic value smoothly, and the zeros sit on the line only at that value. Around the integers there is no region that counts as "almost the integers". This narrows the reason we are looking for a little further. The symmetry is not enough, and having numbers at the right density is not enough; in these two families the zeros scatter when the product over primes is removed. Whether the product alone is enough is the Riemann hypothesis itself.
+
+Details: paper §9 (Figures 16–20; experiments KS-51 to KS-62).
 
 ## The road, and the six ideas on it
 

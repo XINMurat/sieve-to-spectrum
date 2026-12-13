@@ -61,3 +61,7 @@ The three zeros of c = 5, followed in c until they join the line:
 
 - Heights up to 40. "No zero off the line" means in this window.
 - Whether the quiet set at each of 1, 2, 3, 4, 7 is a point or a short interval is not resolved: the nearest neighbours tried are 0.25 away at 7 and 0.5 away at the others, and the one continuation that reaches an integer does so within 0.02.
+
+## Added on 2026-12-13, after the results were committed
+
+- **A zero with Re s > 1 on one of the stored paths.** Seen while drawing the figure for the paper, in `results.json`: the pair that is at 0.938 + 29.98i for c = 5 has Re s > 1 for 4.60 ≤ c ≤ 4.94, with the largest value 1.083 at c = 4.76. At that point |F_c| = 5·10⁻¹⁵ with the stored double-precision coordinates, against 0.2 at a distance of 0.05, by the same evaluator. Not preregistered, and not checked by a second method.
