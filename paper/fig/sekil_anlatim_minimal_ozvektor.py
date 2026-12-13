@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams.update({"font.size": 12, "axes.titlesize": 13, "legend.fontsize": 10.5})
 import mpmath as mp
 import numpy as np
 
@@ -36,17 +37,17 @@ T = {"en": ("(a) Transform of the minimal eigenvector (primes ≤ 13 only)", "t"
             "120 basamak", "çift duyarlık", "kontrol: 13 asalı silinmiş")}
 
 for lang, t in T.items():
-    fig, ax = plt.subplots(1, 2, figsize=(13, 4.8))
+    fig, ax = plt.subplots(2, 1, figsize=(9, 9))
     for i, x in enumerate(gam):
         ax[0].axvline(x, color="#c0392b", lw=1, alpha=.7, label=t[4] if i == 0 else None)
     ax[0].plot(ts, gv, color="#1f5fa8", lw=1.6, label=t[3])
     ax[0].set(title=t[0], xlabel=t[1], ylabel=t[2], xlim=(0, 60), ylim=(max(gv.min(), -40) - 1, 1))
-    ax[0].legend(loc="lower left", fontsize=9)
+    ax[0].legend(loc="lower left")
     ax[1].semilogy(n, err["M"], "o-", color="#1f5fa8", label=t[8])
     ax[1].semilogy(n, err["F"], "s-", color="#7f8c8d", label=t[9])
     ax[1].semilogy(n, err["C"], "^-", color="#c0392b", label=t[10])
     ax[1].set(title=t[5], xlabel=t[6], ylabel=t[7], xticks=n, ylim=(1e-46, 1))
-    ax[1].grid(alpha=.3); ax[1].legend(loc="lower right", fontsize=9)
+    ax[1].grid(alpha=.3); ax[1].legend(loc="lower right")
     fig.tight_layout()
     fig.savefig(ROOT / "paper" / "fig" / f"explainer-minimal-eigenvector-{lang}.png", dpi=150, bbox_inches="tight")
     print("ok", lang, "extra zeros (double):", extra_F)

@@ -6,6 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams.update({"font.size": 12, "axes.titlesize": 13, "legend.fontsize": 10.5})
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -27,7 +28,8 @@ T = {"en": ("(a) Smallest eigenvalue of the Weil form, from the prime side", "wi
 COL = ["#1f5fa8", "#e08e0b", "#27ae60"]
 
 for lang, t in T.items():
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.8), gridspec_kw={"width_ratios": [2.2, 1, 1]})
+    fig = plt.figure(figsize=(9, 9.2)); gs = fig.add_gridspec(2, 2, height_ratios=[1.45, 1])
+    ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])]
     a = ax[0]
     a.fill_between(L[1:], -B.max(0)[1:], -B.min(0)[1:], color="#bdc3c7", alpha=.6)
     a.semilogy(L[1:], -np.median(B, 0)[1:], "-", color="#7f8c8d", lw=2, label=t[4])
@@ -38,7 +40,7 @@ for lang, t in T.items():
     a.semilogy(L[1:], np.abs(A[1:]), "D-", color="#1f5fa8", label=t[3])
     for p in (101, 10007): a.axvline(log(p), color="gray", ls=":", lw=1)
     a.set(title=t[0], xlabel=t[1], ylabel=t[2], ylim=(1e-17, 1e3)); a.grid(alpha=.3)
-    a.legend(loc="center left", bbox_to_anchor=(0.0, 0.33), fontsize=8, ncol=2)
+    a.legend(loc="center left", bbox_to_anchor=(0.0, 0.34), fontsize=9.5, ncol=2)
     S = k["S"]["frac"]; N = k["N_mean"]
     ax[1].bar(t[15], [100 * S["primes"], 100 * S["pole"], 100 * S["inf"]], color=COL)
     ax[1].set(title=t[11], ylabel=t[12])
