@@ -218,6 +218,30 @@ Ayrıntı: makale §9 (Şekil 7–14; KS-34–KS-38, KS-45–KS-49 deneyleri).
 
 Ayrıntı: makale §9 (Şekil 15; KS-40, KS-41 deneyleri).
 
+**Aranan şey bir pozitiflik.** Buraya kadar eksik boyut bir yön olarak tarif edildi. Son deneyler onu daha dar bir şeye indiriyor <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>. Tablonun iki işlemini tek bir grupta birleştirmek yetmiyor: x ↦ ax + b dönüşümleri sayıları karıştırıyor ama giderek yavaşlayarak (KS-51). Tek bir hamle daha eklemek, x ↦ −1/x, yavaşlamayı durduruyor (KS-52). Bu hamleyi yineleyince sürekli kesirler çıkıyor, ve onların operatöründe iki tür sıfır iki ayrı doğruda görünüyor: modüler yüzeyin kendi titreşimleri Re s = ½'de, ζ'nin sıfırları ise çeyrek birim solda, γ/2'de (KS-53, KS-54). Birincileri yerinde tutan şey bir pozitiflik: öz-eşlenik bir operatörün özdeğerleri gerçel olmak zorunda. ζ'nin sıfırları için böyle bir zorunluluk bilinmiyor.
+
+**Pozitifliği ölçmek.** Weil bu zorunluluğun ne olması gerektiğini yazdı <span class="badge thm">teorem</span>: asallardan, kutuptan ve sonsuzdaki yerden kurulan belli bir karesel form hiçbir zaman negatif olmuyorsa Riemann hipotezi doğrudur, ve tersi. Formu asallardan kurup en küçük değerine baktık (Şekil M) <span class="badge calc">hesap</span>. Gerçek asallarla sıfır çıkıyor. Tek bir asalı silin, 2'yi ya da 10 007'yi: negatif oluyor. Bir sıfırı doğrudan binde bir kaydırın: negatif oluyor. Asalları rastgele seçin: çok negatif oluyor (KS-55). Bu, asalların rastgele kümelerden hemen ayrıldığı ilk ölçüm; ama nedeni bir teorem, bir keşif değil. Formu parçalarına ayırınca bir denge görünüyor: sonsuzdaki yer veriyor, asallar götürüyor, kutup farkı kapatıyor (KS-56).
+
+![Şekil M](../fig/explainer-weil-form-tr.png)
+
+*Şekil M. Sol: Weil formunun en küçük özdeğeri, log ölçekte ve işareti çevrilmiş. Mavi: gerçek asallar, yuvarlama düzeyinde sıfır. Kırmızı, turuncu, sarı: tek bir asal silinmiş. Mor: bir sıfır doğrudan δ kadar kaydırılmış. Gri: rastgele asallar. Orta ve sağ: formun asallardan, kutuptan ve ∞'dan gelen payları; sağda üçü birbirini götürüyor.*
+
+**Altı asaldan on üç sıfır.** Form yalnızca "evet, pozitif" demiyor; sıfırların yerini de taşıyor <span class="badge calc">hesap</span>. Formu yalnızca 2, 3, 5, 7, 11 ve 13 asallarıyla kurun, en küçük değerini veren fonksiyonu bulun, ve onun dalgalara ayrışımına bakın. Tam 13 yerde sıfırlanıyor, ve o yerler ζ'nin 60'ın altındaki 13 sıfırı: birincisi 43 basamak doğrulukla (Şekil N; KS-57). Hesaba hiçbir sıfır girmedi. Bu sonuç bizim değil; Connes, Consani ve Moscovici'nin 2025'te duyurduğu bir sonucun küçük bir yeniden üretimi.
+
+![Şekil N](../fig/explainer-minimal-eigenvector-tr.png)
+
+*Şekil N. Sol: formun en küçük özvektörünün dönüşümü (mavi) ve ζ'nin sıfırları (kırmızı); mavi eğri tam kırmızı çizgilerde dibe iniyor. Sağ: her sıfırda hata. Mavi: 120 basamakla. Gri: sıradan bilgisayar duyarlığıyla. Kırmızı: 13 asalı silinince.*
+
+**Cusp'ı kapatmak.** Ters yönden de denenebilir: önce pozitif bir yapı kurup sıfırların nereye düştüğüne bakmak <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>. Modüler yüzeyin sonsuza uzanan ucunu, cusp'ı, y yüksekliğinde kesin. Ortaya çıkan sıfırların hepsi Re s = ½ doğrusunda; bu bir teorem, ve sayarak doğruladık (KS-58). Ama bunlar ζ'nin sıfırları değil: kesme yüksekliği değişince yer değiştiriyorlar. Bir sürpriz oldu: y = 1'de ζ'nin sıfırlarının hemen yanında duruyorlar (Şekil O, sol), ve bunu beklememiştik. İkinci bir sınama nedenini gösterdi (KS-59): y = 1'de kesme, ζ'ye kritik doğrunun yarım birim sağından bakıyor ve her sıfırı bir gölge olarak görüyor. Bakış noktası doğruya yaklaştıkça gölge sıfırın üstüne oturuyor; yukarı çıkıldıkça soluyor.
+
+![Şekil O](../fig/explainer-shadow-tr.png)
+
+*Şekil O. Sol: ½ doğrusundaki sıfırlar. Kırmızı: ζ'nin sıfırları (γ/2). Mavi: y = 1'de kesince çıkanlar, kırmızıların hemen yanında. Gri: y = 2 ve y = 5'te çıkanlar, ilişkisiz. Orta: bakış noktası doğruya yaklaştıkça uzaklık küçülüyor. Sağ: aynı uzaklık daha yüksekteki sıfırlarda büyüyor; kesikli çizgi ilişkisiz noktaların vereceği değer.*
+
+Elde iki yarım var <span class="badge heur">sezgi</span>. Sıfırlar formdan okunabiliyor, ve pozitif bir yapı doğruya sıfır koyabiliyor. Eksik olan, ikisini birden yapan tek bir nesne: formun bir nedenle pozitif olduğu bir yapı. Bu ölçümlerin hiçbiri o yapının bir yüzey olduğunu göstermiyor; form, sıfırları doğruda duran her sistem için pozitif. Eksik boyut, bu sayfanın sonunda, o nedene daralmış durumda.
+
+Ayrıntı: makale §9 (Şekil 16–18; KS-51–KS-59 deneyleri).
+
 ## Yol ve üzerindeki altı fikir
 
 **tablo → boşluklar → bir kez saymak → spektrum → toplama lifi → buluşma → eksik boyut**

@@ -8,7 +8,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 
 # Çarpım Tablosunun İki Lifi: Klasik Asal Sayılar Kuramının Bir Haritası
 
-*Türkçe okuma sürümü. Taslak, 2026-12-11, gözden geçirme 2026-12-13; kaynakça 2026-12-12'de doğrulandı. İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
+*Türkçe okuma sürümü. Taslak, 2026-12-11, gözden geçirme 2026-12-13; kaynakça 2026-12-12'de doğrulandı (altı kaynak 2026-12-13'te eklendi ve doğrulandı). İngilizce asıl metin: [`paper/en/two-fibers.md`](../en/two-fibers.md). Okuyucu anlatımı: [anlatim.html](anlatim.html).*
 
 **Yazar:** M. Çağlıyan
 
@@ -21,7 +21,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 - radikallerin ortalaması aynı sıfırları yarı yükseklikte taşır;
 - zor problemler iki lifin buluştuğu yerde durur: abc sanısı, onun polinom karşılığı Mason–Stothers, ve Pasten'in aritmetik türevleri;
 - ispatların neden yalnızca fonksiyon cisimlerinde var olduğu: orada çarpım tablosu bir yüzey, ℤ'de değil;
-- son bölüm bükülmenin nereye gittiğini izliyor: denenen her koordinat bir işlemi ötekinin pahasına düzleştiriyor, ve çarpmanın ızgara olduğu yerde toplama, ızgarayla yalnızca sonlu kez buluşan tek bir eğri (S-birim denklemi);
+- son bölüm bükülmenin nereye gittiğini izliyor: denenen her koordinat bir işlemi ötekinin pahasına düzleştiriyor, ve çarpmanın ızgara olduğu yerde toplama, ızgarayla yalnızca sonlu kez buluşan tek bir eğri (S-birim denklemi); Weil ölçütünün istediği pozitiflik asallardan ölçülebiliyor, ama nedeni görünmüyor;
 - aynı desen bölen fonksiyonundan Langlands programına uzanan yedi basamaklı merdivende tekrarlanıyor: sıfırların çift korelasyonunda rampayı asallar, platoyu Hardy–Littlewood asal çiftleri veriyor.
 
 **Bu yazıdaki hiçbir sonuç yeni değildir.** Sunulan şey, bu sonuçların türetilebildiği tek bir nesne ve okurun kendisinin koşturabileceği kısa hesaplardır.
@@ -38,7 +38,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları | Şekil 7–15: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana, Björner'in delikleri | KS-27–49 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları; Weil ölçütü; Mayer'in transfer operatörü | Şekil 7–18: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana, Björner'in delikleri, Weil formu, en küçük özvektörü, kesik cusp | KS-27–59 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -306,7 +306,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 
 **Tek elemanlı cisim.** ℤ'nin yine de daha derin bir taban, bir "tek elemanlı cisim" 𝔽₁ üzerinde bir eğri olması gerektiği fikri Tits'e uzanıyor [Tits 1957], ve Manin [Manin 1995], Deitmar [Deitmar 2005], Lorscheid [Lorscheid 2012], Connes ve Consani [Connes–Consani 2016] ve başkaları tarafından bir programa dönüştürüldü. Bu kuramların iki özelliği bu yazının resmiyle örtüşüyor. Birincisi, birçoğu yalnızca çarpma monoidinden başlıyor: Deitmar'ın 𝔽₁ üzerindeki şemaları monoidlerden kuruluyor, Connes ve Consani'nin "aritmetik site"si de tropik bir yapıyla ℕ^× çarpma yarıgrubu üzerine kuruluyor. Bizim dilimizle, çarpma liflerini tutup toplama liflerini bir kenara koyuyorlar, ve sonra toplamayı geri getirmenin bir yolunu bulmak zorunda kalıyorlar. Lorscheid'in blueprint'leri bunu, monoidin yanına hangi toplama ilişkilerinin geçerli olduğunu kaydederek yapıyor. İkincisi, "bir kez say"ın Möbius işaretlerine hiç ihtiyaç duymayan idempotent bir biçimi var, birleşim: orada 1 + 1 = 1; Boole yarıhalkası {0, 1} ve bu kuramların tropik yarıhalkaları o dünyada, "karakteristik bir"de yaşıyor. Orada hiçbir şey birbirini götürmüyor, çünkü çıkarma yok, ve bir iptal ifadesi olan Riemann hipotezi doğrudan yazılamıyor. Yapılar var ve veriyi taşıyorlar; teorem gelmedi.
 
-**Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi? 9. bölüm aynı noktanın topolojik bir sınamasıyla bitiyor: çarpım tablosunun delikleri sayılabiliyor, ama onlara hiçbir şey etki etmiyor (Şekil 15).
+**Mutlak shtuka.** Fonksiyon cisimlerinde bir araç daha var. Drinfeld'in shtuka'ları [Drinfeld 1974, 1987], Frobenius'un yalnızca bir çarpana etki ettiği, C × C gibi çarpımlar üzerindeki nesneler. Fonksiyon cisimleri için Langlands eşlemesinin motoru onlar [L. Lafforgue 2002; V. Lafforgue 2018]. ℤ için "mutlak" bir versiyon, Spec ℤ ×_{𝔽₁} Spec ℤ üzerinde bir shtuka, yukarıda çöken çarpımın 𝔽₁ üzerinden alındığında ikinci bir boyutu olmasını gerektiriyor. Bu bir inşa değil bir umut, ve önerileri taramaya çalışmıyoruz. Ama bu yazının arkasındaki çalışmayı başlatan sorunun tam biçimi: tamsayılar, çarpım tablosunun iki lifinin tek bir doğru üzerindeki iki uyumsuz yapı yerine iki koordinat olacağı, daha zengin, iki boyutlu bir nesnenin "gölgesi" mi? 9. bölüm aynı noktanın topolojik bir sınamasını yapıyor: çarpım tablosunun delikleri sayılabiliyor, ama onlara hiçbir şey etki etmiyor (Şekil 15).
 
 **Harita, tek bir resimde.** Bölümleri bir araya toplarsak (son iki satırı 8. ve 9. bölümler ekliyor):
 
@@ -320,7 +320,7 @@ $$\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operator
 | İki lif birden tek bir üçlüyü nasıl kısıtlıyor? | abc; fonksiyon cisimlerinde Mason–Stothers; Pasten | 6 |
 | İspatlar neden yalnızca fonksiyon cisimlerinde var? | C × C ve türev; Spec ℤ'nin ikinci boyutu yok; 𝔽₁ | 7 |
 | Desen merdivenin üst basamaklarında da tekrarlanıyor mu? | Çift korelasyon: rampa asallardan, plato asal çiftlerinden; toplama tarafı yalnızca fazladan bir değişken üzerinden ortalama alınan yerde çözülmüş | 8 |
-| Bükülme nereye gidiyor? | Koordinatlar; Fermat bölümleri; S-birim denklemi; çarpma ızgarasında tek bir eğri olarak toplama; etki edilmeyen delikler | 9 |
+| Bükülme nereye gidiyor? | Koordinatlar; Fermat bölümleri; S-birim denklemi; çarpma ızgarasında tek bir eğri olarak toplama; etki edilmeyen delikler; ölçülebilen ama henüz açıklanmamış bir pozitiflik | 9 |
 
 Her satır klasik. Tablonun eklediği şey, hepsinin aynı nesne hakkında sorular olması, ve zor olanların aynı nedenle zor olması: tamsayılar iki yapı taşıyor, ve hiçbir tek koordinat ikisini birden aynı anda öteleme yapmıyor.
 
@@ -410,6 +410,28 @@ Aynı resim 𝔽₂[t] üzerinde türevin ne yaptığını gösteriyor (Şekil 1
 
 *Şekil 15.* (a) Björner kompleksinin kalıcılık çubukları, b ≤ 150 tek karesiz sayılar için, u = log n ekseninde, boyuta göre renkli; kesikli çizgiyi kesen çubuklar Δ₁₀₀'ün delikleri, ok 3 ile çarpma. (b) 𝔽₂ üzerinde iki eliptik eğrinin derece-D nokta sayısı eksi ℙ¹'inki (noktalar), −(1/D) Σ μ(D/e)·2Re(αᵉ) ile karşılaştırmalı (çizgiler): her D'de eşit. `paper/fig/sekil_anlatim_delikler.py` ile üretildi; KS-40 ve KS-41 deneyleri.
 
+**Pozitifliğin yeri.** Son deneyler, 7. bölümdeki anlamda ikinci bir yönün neyi sağlaması gerektiğini soruyor. Önce üç gösterim soruyu daraltıyor. Tablonun iki işlemi x ↦ ax + b dönüşümlerini üretiyor. ℤ/P üzerinde, x ± 1, 2x, 3x adımları ve tersleriyle, bu yürüyüşün spektral aralığı 101 ile 5000 arasındaki 642 asal boyunca P^{−0,23} gibi düşüyor: grup toplamayı çarpmaya bağlıyor, ama genişletmiyor (KS-51 deneyi). x ↦ −1/x tersinmesini eklemek grubu SL₂'ye, doğruyu ℙ¹'e çeviriyor, ve aralık düşmeyi bırakıyor (üs −0,03; KS-52, bilinen bir karşıtlığın gösterimi; önceden kaydedilen eşikleri bir kolun yavaş yakınsaması yüzünden tutmadı). Tersinmeyi yinelemek sürekli kesirleri veriyor, ve Gauss dönüşümünün transfer operatörünün Fredholm determinantı modüler yüzeyin Selberg zeta fonksiyonunu veriyor [Mayer 1991; Lewis–Zagier 2001]. Bizim hesabımızda determinant Re s = ¼ doğrusunda, ζ'nin ilk iki sıfırı için t = γ/2'de sıfırlanıyor (KS-53); Re s = ½ doğrusunda ise t = 9,53'te, yüzeyin ilk cusp formunun beklendiği yerde (r₁ ≈ 9,5337, bellekten aktarılan bir değer; KS-54). Her tür sıfır kendi doğrusunda derin, ötekinde sığ. Yani tablodan j yerine 1/j konarak kurulan operatör, cusp formlarını öz-eşlenik, pozitif bir yapının koyduğu yerde tutuyor; ζ'nin sıfırları ise çeyrek birim solda, saçılma rezonansları olarak duruyor. ζ'nin sıfırları için eksik olan, o türden bir pozitiflik.
+
+**Asal tarafından ölçülen pozitiflik.** Bu pozitifliğin ne olduğunu Weil ölçütü söylüyor [Weil 1952; Bombieri 2000]: Riemann hipotezi, tam olarak açık formülün karesel formu negatif olmadığında doğrudur. u = log x'te L uzunluğunda bir pencerede taşınan bir g sınama fonksiyonu için form üç tür terimin toplamı: kutup, arşimet yeri ve e^L'ye kadarki asal kuvvetleri; bütün γ'lar gerçelse Σ_γ |ĝ(γ)|²'ye eşit. Formu yalnızca asal tarafından kurduk, 10⁶'ya kadarki asallar ve 40'a kadarki frekanslarla, ve ilk 400 sıfırla karşılaştırdık (5·10⁻⁵ içinde uyum; KS-55 deneyi). Gerçek asallarla en küçük özdeğeri her L ≥ 2'de yuvarlama düzeyinde sıfır (Şekil 16a). Tek bir asalı silmek, pencere o asala ulaşır ulaşmaz onu negatif yapıyor: 2 için −0,57, 101 için −0,63, 10 007 için −0,09. Bir sıfırı doğrudan δ kadar kaydırmak onu yaklaşık δ²L³/6 kadar düşürüyor; dolayısıyla δ = 0,001, L = log 10⁶'da görünür. Yirmi Cramér rastgele asal kümesi L = 8'den itibaren −5 ya da daha aşağısını veriyor. Yukarıdaki kaba istatistiklerin tersine, bu ölçüm gerçek asalları rastgelelerinden hemen ayırıyor. Bu Weil'in teoremi, bir bulgu değil: gerçek asal kolu yalnızca aracı ayarlıyor, ölçülen şey üç büyüklük. Formu yerlere bölmek (KS-56) bir denge gösteriyor. Formun sıfırlandığı 158 yönde arşimet terimi yön başına +0,77 veriyor, asallar 0,83 götürüyor, kalanı kutup tamamlıyor (Şekil 16c). Bu istatistikte ∞ asallardan biri değil: kalan 19 yönde payı, en büyük tek asalın payının yaklaşık üç katı. Beş tahminden ikisi burada tutmadı: asallar bu yönlerin %59,5'ini taşıyor, tahmin %65–95'ti; kutup %24'ünü, tahmin %5'in altıydı (Şekil 16b).
+
+![Şekil 16](../fig/explainer-weil-form-tr.png)
+
+*Şekil 16.* (a) Asal tarafından kurulan Weil formunun en küçük özdeğeri, pencere uzunluğu L'ye karşı log ölçekte −λ_min olarak: gerçek asallar (|λ_min|, yuvarlama düzeyinde), tek bir asal silinmiş, bir sıfır doğrudan δ kadar kaydırılmış, ve yirmi Cramér modeli. Noktalı çizgiler log 101 ve log 10 007. (b) L = log 10⁶'da 10⁻⁶'nın üstündeki 19 özdeğerin toplamında asalların, kutbun ve ∞'un payları. (c) Öteki 158 yönde her terimin yön başına ortalaması. KS-55 ve KS-56 çıktılarından `paper/fig/sekil_anlatim_weil_formu.py` ile üretildi.
+
+**Altı asaldan okunan sıfırlar.** En küçük özdeğer işaretinden fazlasını taşıyor. Connes, Consani ve Moscovici, kısa bir pencerede bu formun en küçük özdeğerinin özvektörünün Fourier dönüşümünün sıfırlarının, birkaç asalın Euler çarpanlarından, ζ'nin sıfırlarına yaklaştığını bildiriyor [Connes–Consani–Moscovici 2025]. Bunu kendi aracımızda yeniden ürettik (KS-57; beş tahminin beşi de tuttu). L = log 14 ile, yani yalnızca 13'e kadarki asallar girerken, ve 120 basamaklı aritmetikle, dönüşümün 60'ın altında tam 13 işaret değişimi var, ζ'nin oradaki 13 sıfırında: birincisi 4·10⁻⁴³, on üçüncüsü 10⁻¹³ içinde (Şekil 17). Kuruluşa hiçbir sıfır girmiyor. En küçük özdeğer 3,6·10⁻⁴⁷. 13 asalı silinince form artık pozitif değil ve hatalar 10⁻⁴ ile 10⁻² arasına çıkıyor. Çift duyarlık sıfırları 10⁻¹⁵'e kadar koruyor ve dört sahte sıfır ekliyor.
+
+![Şekil 17](../fig/explainer-minimal-eigenvector-tr.png)
+
+*Şekil 17.* (a) L = log 14'te Weil formunun en küçük özvektörü için log₁₀ |ĝ(t)|, kırmızıyla ζ'nin sıfırları; sıfırlar kullanılmadı. (b) ζ'nin 60'ın altındaki 13 sıfırının her birinden ĝ'nin en yakın sıfırına uzaklık: 120 basamak, çift duyarlık, ve 13 asalı silinmiş kontrol. `paper/fig/sekil_anlatim_minimal_ozvektor.py` ile üretildi; betik KS-57'nin özvektörünü yeniden hesaplıyor.
+
+**Cusp'ı kapatmak.** Öteki yarı da aynı ölçüde ucuz. Eisenstein serisinin sabit terimi a₀(y, s) = ξ(2s)·y^s + ξ(2s − 1)·y^{1−s}, modüler yüzeyin cusp'ı y yüksekliğinde kapatıldığında sıfırlanan fonksiyon (bu bağı bellekten aktarıyoruz). Sıfırları her y ≥ 1 için Re s = ½ üzerinde, en çok iki gerçel sıfır dışında [Lagarias–Suzuki 2006; ilk sonucu Hejhal'e atfediyorlar]. y = 1, 2, 5 ve 1 < t < 50 için doğrudaki sayım dolanma sayısına eşit (29, 40 ve 54 sıfır), ve y büyüdükçe her sıfır aşağı kayıyor (KS-58 deneyi). Bunlar ζ'nin sıfırları değil. Ama y = 1'de γ/2'ye yakın duruyorlar: ortanca uzaklık bir aralığın 0,059'u, oysa ilişkisiz noktalar 0,25 verirdi; bu, tahminimizi çürüttü (Şekil 18a). Önceden kaydedilen ikinci bir bakış nedenini verdi (KS-59). y = 1'de doğrudaki fonksiyon Re ξ(1 + 2it), yani ξ'nin kritik doğrudan +½ ve −½ kaydırılmış değerlerinin ortalaması. Genel bir a kaydırmasıyla uzaklık a = ⅛'de 0,004'e düşüyor, a = ½'de ise yükseklikle artıyor, 10 000. sıfırın yakınında 0,157'ye (Şekil 18b, c). Koşudan sonra görüldü ki uzaklık a² gibi büyüyor; protokol orantılı varsaymıştı. Kesme, kendi sıfırlarını ζ'ninkilerin yakınına koyuyor, giderek daha uzağına.
+
+![Şekil 18](../fig/explainer-shadow-tr.png)
+
+*Şekil 18.* (a) 5 < t < 32 için Re s = ½ doğrusundaki sıfırlar: ζ'nin sıfırları için γ/2, ve y = 1, 2, 5 için a₀(y, s)'nin sıfırları. (b) ζ'nin sıfırlarından Re ξ(½ + a + iτ)'nun sıfırlarına ortanca uzaklık, aralık biriminde, a kaydırmasına karşı (ilk 29 sıfır). (c) Aynısı a = ½'de üç yükseklik aralığında; ilişkisiz noktalar 0,25 verir. KS-58 ve KS-59 çıktılarından `paper/fig/sekil_anlatim_golge.py` ile üretildi.
+
+Yani iki yarı da var, ama ayrı ayrı. Sıfırlar, hiçbiri bulunmadan formdan okunabiliyor; öz-eşlenik bir kapatma da doğruya sıfır koyuyor. Var olmayan, ikisini birden yapan tek bir nesne: açık formülün formunun üzerinde bir nedenle pozitif olduğu bir yapı. Bu koşuların hiçbiri böyle bir yapının bir yüzey olduğunu göstermiyor. Form, doğru üzerinde duran her sıfır sistemi için pozitif; dolayısıyla onu ölçmek, geometrik bir kökeni çıplak olgudan ayıramaz. Bu itiraz koşulardan önce yazıldı. 7. bölümün diliyle, eksik boyut o nedene daraldı.
+
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
 ## Yöntem üzerine bir not (taslak)
@@ -426,6 +448,11 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - Moitra'nın ayrım sınırı, 3. bölümün matris kaleminin hangi sıfır çiftlerini ayırdığını sıralıyor ama keskin bir eşik değil; KS-28'deki γ₄ hatası pencere ya da model derecesi ne olursa olsun 0,02 civarında kalıyor (KS-39, iki tohum da çürüdü).
 - Björner kompleksi: her kalıcılık çubuğu [b, 2b); önceden kaydedilen kural yalnızca b = 1'in çubuğunu kaçırdı (KS-40). 𝔽₂[t] ve iki eliptik eğri üzerinde aynı kompleks shifted, ve Betti sayıları α'yı nokta sayıları üzerinden taşıyor (KS-41).
 - Kalemin sıfır alt uzayı 10⁵'ten 10⁸'e sabit kalıyor; Cramér'in rastgele asallarınınki dört ila altı kat daha fazla kayıyor (KS-43; rank temelli ilk araç sonuç vermedi, KS-42). S-birim çözümlerinin yerlere yakınlıkları ℤ'de birbirinin yerine geçmiyor (KS-44); yeni veride ∞ küçük asalların arasına düşüyor (KS-45). 2'nin tek asalların çizgisinden ayrılır görünmesi, rastgele üçlü tabanının eğriliğiyle açıklanıyor (KS-46); böyle bir taban her yerden çıkarılınca ∞ küçük asalların arasında kalıyor, konumu tabana bağlı (KS-47, KS-48); rastgele üçlülerde ∞ dahil her yer tek bir üstel yasaya uyuyor (KS-49).
+- S-birim çözümlerinde ortak üstel kuyruğun eğimi, 6 ila 8 asalla, ∞ dahil her yerde −½'ye yakın; değer asal eklendikçe kayıyor ve bir sabit olarak öne sürülmüyor (KS-50).
+- ℤ/P üzerinde x ↦ ax + b yürüyüşünün spektral aralığı P^{−0,23} gibi düşüyor; bir regresyon ölçütü kendi tasarımı yüzünden çürüdü (KS-51). Tersinme eklenince aralık düzleşiyor; eşikler bir kolun yavaş yakınsaması yüzünden tutmadı (KS-52).
+- Gauss dönüşümünün transfer operatörü Wirsing sabitini 3·10⁻¹² içinde, determinant minimumlarını Re s = ¼ üzerinde 7,06 ve 10,52'de veriyor (KS-53). Re s = ½ üzerinde 9,53'teki cusp formu sıfırı tuttu; "Riemann konumlarında çukur yok" koşulu 7,05'teki sığ bir gölge yüzünden çürüdü (KS-54).
+- Asal tarafından Weil formu: geçit ve dokuz tahminin hepsi tuttu (KS-55). Yerlere göre payları: üç tahmin tuttu, ikisi çürüdü (KS-56).
+- En küçük özvektör, bir yeniden üretim: beşte beş tuttu (KS-57). Kesik cusp: üçü tuttu, "γ/2 ile ilişkisiz" tahmini y = 1'de çürüdü (KS-58). İkinci bakış üç ölçütte de tuttu; kestirimi orantılı bir yasa varsaymıştı, veri karesel olanı gösteriyor (KS-59).
 
 ## Kaynaklar
 
@@ -435,11 +462,13 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - E. J. Barbeau, Remarks on an arithmetic derivative, *Canad. Math. Bull.* 4 (1961), 117–122.
 - M. V. Berry and J. P. Keating, The Riemann zeros and eigenvalue asymptotics, *SIAM Rev.* 41 (1999), 236–266.
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
+- E. Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers, I, *Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.* 11 (2000), 183–233.
 - A. Buium, *Arithmetic Differential Equations*, Mathematical Surveys and Monographs 118, American Mathematical Society, 2005.
 - A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Connes, C. Consani and H. Moscovici, Zeta spectral triples, arXiv:2511.22755 (2025), not peer reviewed.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
 - P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
 - P. G. L. Dirichlet, Über die Bestimmung der mittleren Werthe in der Zahlentheorie, *Abh. Königl. Preuss. Akad. Wiss. Berlin* (1849), 69 ff.
@@ -463,12 +492,15 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - N. V. Kuznetsov, Petersson's conjecture for cusp forms of weight zero and Linnik's conjecture. Sums of Kloosterman sums, *Math. USSR-Sb.* 39 (1981), 299–342.
 - Laurent Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, *Invent. Math.* 147 (2002), 1–241.
 - Vincent Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale, *J. Amer. Math. Soc.* 31 (2018), 719–891.
+- J. C. Lagarias and M. Suzuki, The Riemann hypothesis for certain integrals of Eisenstein series, *J. Number Theory* 118 (2006), 98–122; arXiv:math/0412039.
 - R. Laniewski and K. Müller, Pasten's arithmetic derivatives and the decomposition into gains, arXiv:2610.26490 (2026), not peer reviewed.
+- J. Lewis and D. Zagier, Period functions for Maass wave forms. I, *Ann. of Math.* 153 (2001), 191–258.
 - O. Lorscheid, The geometry of blueprints. Part I: Algebraic background and scheme theory, *Adv. Math.* 229 (2012), 1804–1846.
 - H. von Mangoldt, Zu Riemanns Abhandlung „Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse“, *J. Reine Angew. Math.* 114 (1895), 255–305.
 - Yu. I. Manin, Lectures on zeta functions and motives (according to Deninger and Kurokawa), *Astérisque* 228 (1995), 121–163.
 - R. C. Mason, *Diophantine Equations over Function Fields*, London Math. Soc. Lecture Note Series 96, Cambridge University Press, 1984, doi:10.1017/CBO9780511752490.
 - D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
+- D. H. Mayer, The thermodynamic formalism approach to Selberg's zeta function for PSL(2, ℤ), *Bull. Amer. Math. Soc.* 25 (1991), 55–60.
 - H. L. Montgomery, The pair correlation of zeros of the zeta function, in *Analytic Number Theory*, Proc. Sympos. Pure Math. 24, Amer. Math. Soc., 1973, 181–193.
 - A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, *Math. Comp.* 48 (1987), 273–308.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
@@ -483,3 +515,4 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - C.-J. de la Vallée Poussin, Recherches analytiques sur la théorie des nombres premiers, *Ann. Soc. Sci. Bruxelles* 20 (1896), 183–256 and 281–397.
 - I. M. Vinogradov, Representation of an odd number as a sum of three primes, *Comptes Rendus (Doklady) de l'Académie des Sciences de l'URSS* (1937).
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.
+- A. Weil, Sur les « formules explicites » de la théorie des nombres premiers, *Comm. Sém. Math. Univ. Lund*, tome supplémentaire (1952), 252–265.
