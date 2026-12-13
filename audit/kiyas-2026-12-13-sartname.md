@@ -174,3 +174,13 @@ A3 cuts against the reading of KS-60 to KS-62. A2 says the clause this file call
 | A3–A4 | independent |
 
 Four candidates, three independent bets (A1 with A4; A2; A3). One [H-aday], and it is a reproduction.
+
+## Addendum 2 (2026-12-13, later): the five sources, now read in part
+
+The user supplied the five papers. Read: abstracts and introductions of all five, Theorem 1 of Yoshida, Theorem 1.2 of Connes–van Suijlekom, Table 3 and Conjecture 12.1 of Zhu. Proofs not read.
+
+- **Yoshida 1992** confirms positive definiteness for a ≤ log 2 / 2 (his Theorem 1), which in this repository's convention is a window shorter than log 2.
+- **Connes–Consani 2020** call what they give "a potential conceptual reason" for positivity, for the single archimedean place. The wording "the reason is known" in this file was too strong and is corrected on the pages.
+- **The author of arXiv:2608.24827 is Xuefeng Zhu.** His abstract says the positivity route cannot reach RH unassisted, because the frequency a certificate must resolve grows doubly exponentially in the window. If that is right, S2 cannot be approached by widening windows on any instrument of this kind, and A1 and A4 are bounded in what they can show.
+- **A2 has a hypothesis that Zhu certifies at one window:** that the ground state is simple and even (at support 1.6). His text says the second step, convergence of the approximate zeros, is untouched.
+- **S8 must be reworded.** Compared with Zhu's Table 3, the count "zeros in the band plus one" and the sizes of the small eigenvalues are properties of the band limit of our instrument (see the note in `ks64-results/README.md`). S8 is a fingerprint of this instrument, not of the structure. It stays in the list only as a calibration.

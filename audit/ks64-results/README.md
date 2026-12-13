@@ -44,3 +44,18 @@ The protocol `../ks64-protocol-2026-12-13.md` and the code were committed before
 - Three windows, one band, one basis. The count "14" is for the band up to 60; no other band was run.
 - The comparison zeros come from mpmath at 110 digits; the errors at log 30 (down to 10⁻⁶⁶) are well above that floor.
 - Nothing here is new mathematics. It extends a reproduction of Connes–Consani–Moscovici (arXiv:2511.22755) to two more windows on the same instrument.
+
+## Added on 2026-12-13, after the results were committed: prior art, and a comparison with a published table
+
+- **The exact count of sign changes is an instance of a theorem.** Connes and van Suijlekom (arXiv:2511.23257) prove that if the lowest spectral value of such a form is a simple, isolated eigenvalue with even eigenfunction, all zeros of the eigenfunction's Fourier transform are real. Read: abstract and statement of Theorem 1.2.
+- **The fall of λ_min with the window is the subject of X. Zhu, arXiv:2608.24827.** His λ*(L) is the infimum over all even test functions supported in [−L, L], with no band limit; his L is half of ours. Read: abstract, introduction, Table 3.
+- **Comparison with his Table 3** (certified upper bounds), made after the run:
+
+| our window | his L | his bound | ours (band up to 60) | his T* = 2πe^{2L} |
+|---|---|---|---|---|
+| log 6 | 0.896 | 5.9·10⁻²³ at 0.9 | 2.0·10⁻²² | 38 |
+| log 14 | 1.32 | between 1.0·10⁻⁴⁸ (1.2) and 1.9·10⁻⁷⁷ (1.4) | 3.6·10⁻⁴⁷ | 88 |
+| log 30 | 1.70 | between 8.6·10⁻¹²¹ (1.6) and 7.9·10⁻¹⁸⁶ (1.8) | 1.8·10⁻⁷⁰ | 188 |
+
+- **Reading.** Where our band covers his resolution limit T* (log 6), the two agree within about a factor of two, which his text allows for (he reports the even floor 20 to 40% below his sine-basis bounds, and the normalisations were not matched). Where the band stops short (log 14, log 30), our value is far above his: it is the minimum over a band-limited space. The count "14 large eigenvalues" and the "3.5 decades per small direction" are therefore properties of the band limit at 60, not of the window. P1 and P3 held as statements about this instrument; they say nothing about the window form itself.
+- **Double precision.** His paper documents spurious negative eigenvalues from float64 evaluation; the four false zeros of arm F in KS-57 are the same effect.
