@@ -38,7 +38,7 @@ description: "Tek bir çarpım tablosundan kurulan, klasik asal sayılar kuramı
 | 6 | Liflerin buluştuğu yer | abc ve kalite; 𝔽₂[t]'de Mason–Stothers; aritmetik türev ve toplamsallık kusuru; Pasten | Şekil 5: kalite, ℤ ile 𝔽₂[t] | 21–23 |
 | 7 | Neden: eksik boyut | Weil ve C × C; Spec ℤ × Spec ℤ; 𝔽₁ ve blueprint'ler; shtuka'lar | — | 01 §8–9, 09 |
 | 8 | Merdivende iki lif | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Şekil 6: 22 491 sıfırın çift korelasyonu ve form faktörü | 02, 08, 09; KS-17 |
-| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları; Weil ölçütü; Mayer'in transfer operatörü; Epstein ve Hurwitz zeta fonksiyonları | Şekil 7–20: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana, Björner'in delikleri, Weil formu, en küçük özvektörü, kesik cusp, çarpımsız seriler, gerçel parametre | KS-27–62 |
+| 9 | Bükülme nereye gidiyor | Fermat'nın küçük teoremi; Fermat bölümleri; S-birim denklemi; Beurling'in genelleştirilmiş asalları; Weil ölçütü; Mayer'in transfer operatörü; Epstein ve Hurwitz zeta fonksiyonları; küçük destekte pozitiflik | Şekil 7–22: üç koordinat, Fermat bölümleri, S-birimleri, ortak çarpan, iki eksen, iki logaritmik eksen, uzak kol, ℤ ile 𝔽₂[t] yan yana, Björner'in delikleri, Weil formu, en küçük özvektörü, kesik cusp, çarpımsız seriler, gerçel parametre, sessiz aralıklar ve merdiven, şartname | KS-27–64 |
 | — | Yöntem üzerine bir not | Önkayıtlı hesaplar ve saklanan çürütmeler; yapay zekâ desteğinin beyanı | — | 25, README |
 
 Her bölüm aynı kalıbı izler: **tablo üzerinde bir soru → bilinen cevap (atıfla) → kısa bir hesap ya da şekil.**
@@ -459,11 +459,39 @@ Birlikte okununca satırlar şunu tarif ediyor: asalların logaritmalarıyla gö
 
 İkinci ailede dizinin başlangıcı kayıyor: ζ(s, a) = Σ_{n ≥ 0} (n + a)^{−s}, Hurwitz zeta fonksiyonu. a = 1 ζ'nin kendisi; a = ½ tek sayılar, (2^s − 1)·ζ(s). Öteki değerlerde seri bir çarpım tablosundan gelmiyor: n + a sayıları çarpma altında, ölçek dışında, kapalı değil. On dört a değerinde ve Im s ≤ 60'ta (KS-62), ½ ve 1 dışında hiçbir değerde doğruda sıfır yok (Şekil 20c). a = 0,999'da ilk sıfırın gerçel kısmı doğrudan 0,00098365 uzakta; ∂ζ(s, a)/∂a = −s·ζ(s + 1, a) eşitliğinden çıkan birinci mertebe kayma, (a − 1)·ρ·ζ(ρ + 1)/ζ′(ρ), 0,00098358 veriyor. On kat uzakta, a = 0,99'da, kayma 10,006 kat. Sıfırların doğrudan ortalama uzaklığı a = 0,9, 0,95, 0,99, 0,999 boyunca 0,285, 0,181, 0,036, 0,0036. Dört tahminin dördü de tuttu. Sıfırlar 1'e doğrusal bir hızla varıyor; doğru, a = 1'de bulundukları yer, yaklaşırken yöneldikleri bir yer değil. Davenport ve Heilbronn'un bu aile için bilinen sonucu da görünüyor: a = 0,8 ve 0,9'da gerçel kısmı 1,11 ve 1,09 olan sıfırlar var (koşudan sonra görüldü).
 
-İki ailede de bütün sıfırların doğruda olduğu parametre değerleri, serinin Euler çarpımı olduğu değerler, ve ikisinde de bu değerler yalıtılmış: gerçel parametre aritmetik değere düzgün yaklaşıyor, sıfırlar doğruya ancak o değerde oturuyor. Pencereler sonlu (yükseklik 40 ve 60), ve 1, 2, 3, 4, 7'nin her birinde sessiz kümenin bir nokta mı kısa bir aralık mı olduğunu koşu çözmüyor: en yakın komşular 7'de 0,25, ötekilerde 0,5 uzakta.
+İki ailede de bütün sıfırların doğruda olduğu parametre değerleri, serinin Euler çarpımı olduğu değerler, ve ikisinde de bu değerler yalıtılmış: gerçel parametre aritmetik değere düzgün yaklaşıyor, sıfırlar doğruya ancak o değerde oturuyor. Pencereler sonlu (yükseklik 40 ve 60).
 
 ![Şekil 20](../fig/explainer-arithmetic-value-tr.png)
 
 *Şekil 20.* (a) F_c(s) = Σ′ (x² + c·y²)^{−s} için 1 ≤ Im s ≤ 40 penceresinde doğrunun dışındaki sıfır sayısı, on yedi c değerinde; yeşil: hiç yok. (b) c = 5'in doğru dışındaki üç çiftinin gerçel kısımları, c boyunca izlenmiş; her halka bir çift, kesikli çizgi c = 4. (c) Hurwitz zeta fonksiyonunun sıfırları, a = 1, 0,99, 0,9 ve 0,8 için. KS-61 ve KS-62 çıktılarından `paper/fig/sekil_anlatim_euler_carpimi.py` ile üretildi.
+
+**Sessiz değerlerin genişliği.** Beş değerin iki yanına 0,001 ile 0,1 arasında beş uzaklıkta baktık (KS-63; Şekil 21a). Beklenti şuydu: doğrudaki basit bir sıfır tek başına ayrılamaz, sıfırlar çift sıfırdan geçerek çiftler hâlinde ayrılır; dolayısıyla sonlu bir pencerede sessiz küme bir aralık olmalı, ve genişliğini o değerde doğru üzerindeki en yakın çift belirlemeli. Dokuz yanın yedisinde öyle: 1'in üstünde, 2'nin üstünde ve 7'nin iki yanında yarı genişlik en az 0,01; 2'nin ve 4'ün altında 0,003 ile 0,01 arasında; 3'ün altında 0,001 ile 0,003 arasında. 3'ün ve 4'ün üstünde ise aralık bulunmadı: c = 3,001'de iki çift, c = 4,001'de bir çift doğrunun dışında. Beş tahminden ikisi çürüdü. Biri bu; öteki, 2'nin altında bir çiftin 0,01'de ayrılmış olması, oysa c = 2'de doğrudaki en yakın iki sıfırın arası 0,35. Yani genişliği yalnızca aradaki boşluk değil, sıfırların c ile ne kadar hızlı yürüdüğü de belirliyor. Koşudan sonra, iki noktadan yapılan bir uzatma çiftlerin 4,0007 ve 3,0001 dolayında ayrıldığını gösteriyor; koşu çok kısa bir aralığı tam 3'te ayrılan bir çiftten ayırmıyor.
+
+**Merdiven, üç pencerede.** En küçük özvektörün okuması bir pencerede yapılmıştı (L = log 14). İki pencere daha koştuk, tahminleri ilkinden çıkararak (KS-64; Şekil 21b, c). L = log 6'da forma yalnızca 2, 3 ve 5 giriyor; L = log 30'da 29'a kadarki asallar. Üç pencerede de 0,5'in üstünde tam 14 özdeğer var, kalanı küçük: bant 13 sıfır taşıyor, ve küçük yönlerin sayısı boyut eksi 14. En küçük özdeğer 2·10⁻²² ve 2·10⁻⁷⁰; ilk pencereden taşınan kestirim 10⁻¹⁸ ve 10⁻⁷¹ idi. İlk sıfırın hatası 7·10⁻¹⁹ ve 6·10⁻⁶⁶. Hata sıfırdan sıfıra, pencere büyüdükçe dikleşen bir merdivenle artıyor: sıfır başına 1,37, 2,33 ve 3,20 basamak. Altı tahminden ikisi kısa pencerede çürüdü: merdiven orada tam geometrik değil (R² = 0,965; eşik 0,97 idi), ve üç asalla on üç sıfırın son ikisi 3·10⁻³ ve 4·10⁻² uzakta kalıyor. Bu ölçümlerin ikisi bilinen sonuçların örneği. Dönüşümün bantta tam 13 işaret değişimi olması, en küçük özvektörün dönüşümünün bütün sıfırlarının gerçel olduğunu söyleyen bir teoremin örneği [Connes–van Suijlekom 2025]. En küçük değerin pencereyle düşüşü de çalışılmış: Zhu, bant sınırı koymadan, penceredeki en küçük değer için sertifikalı alt ve üst sınırlar ve prolate kuramının Landau–Widom sabitini taşıyan deneysel bir yasa veriyor [Zhu 2026]. Onun L'si bizimkinin yarısı. Tablosuyla karşılaştırınca (koşudan sonra): L = log 6'da bizim 2,0·10⁻²² değerimiz, onun aynı penceredeki 5,9·10⁻²³ üst sınırının yaklaşık iki katı içinde. L = log 14 ve log 30'da bizim değerlerimiz onunkilerin çok üstünde (10⁻⁴⁷'ye karşı 10⁻⁶⁴ dolayı; 10⁻⁷⁰'e karşı 10⁻¹⁵³ dolayı, tablosundan ara değer alarak). Nedeni bandımız: Zhu pencerenin çözme sınırını T* = 2πe^{2L} olarak veriyor, bu üç pencerede 38, 88 ve 188; bizim bandımız 60'ta duruyor, yani yalnızca ilk pencereyi kapsıyor. Demek ki "14 büyük özdeğer" ve "yön başına 3,5 basamak" pencerenin değil, 60'taki bant sınırının özellikleri. Zhu ayrıca çift duyarlığın bu hesapta sahte negatif özdeğerler ürettiğini belgeliyor; KS-57'nin çift duyarlıklı kolundaki dört sahte sıfır aynı tuzak. Bu kaynakların özetlerini ve girişlerini, Zhu'nun ayrıca 3. tablosunu okuduk; kanıtlarını okumadık.
+
+![Şekil 21](../fig/explainer-quiet-ladder-tr.png)
+
+*Şekil 21.* (a) c = 1, 2, 3, 4, 7 değerlerinin iki yanında, beş uzaklıkta, 1 ≤ Im s ≤ 40 penceresinde doğrunun dışındaki sıfır sayısı; yeşil: hiç yok. (b) ζ'nin 60'ın altındaki 13 sıfırının her birinde okuma hatası, üç pencerede; kesikli çizgi 10⁻³. (c) Aynı üç pencerede formun özdeğerleri; yeşil şerit 0,5'in üstündeki 14 özdeğer. KS-57, KS-63 ve KS-64 çıktılarından `paper/fig/sekil_anlatim_sartname.py` ile üretildi.
+
+**Sondan başa.** Aranan yapı bilinmiyor; ama var olsaydı neleri sağlaması gerektiği yazılabilir, ve liste adayları elemek için kullanılabilir. Bu hamle yeni değil: Weil'in ölçütü, Grothendieck'in standart sanıları ve yukarıda anılan programlar böyle kurulu. Pozitifliğin bir *nedeni*, formu bir uzunluğun karesi olarak yazmak demek: sınama fonksiyonlarından uzunluğu olan bir uzaya giden bir T dönüşümü ve form(g) = ‖T g‖². Bir eğri için neden C × C üzerindeki kesişim sayıları. Tek bir yer için de biliniyor: asalların girmediği kısa pencerede form koşulsuz pozitif [Yoshida 1992], ve arşimet yeri için, yazarlarının deyişiyle olası bir kavramsal neden, Sonin uzayı üzerindeki ölçekleme etkisi [Connes–Consani 2020]; sonlu sayıda yere genişletilmesi [Connes–Consani–Moscovici 2023]'te. Bütün yerler için açık. Deneylerden çıkan liste şu:
+
+| | Aday şunu yapmalı | Nereden |
+|---|---|---|
+| S1 | açık formülü vermeli: asallar log p ile, kutbun iki terimi, arşimet terimi | teorem |
+| S2 | formu, sıfırları kullanmayan bir nedenle, bir uzunluğun karesi olarak vermeli | Weil ölçütü |
+| S3 | Euler çarpımını kullanmalı; fonksiyonel denklem ve doğru yoğunluk yetmiyor | KS-60, KS-61, KS-62 |
+| S4 | tek bir asal çıkarılınca bozulmalı | KS-55 |
+| S5 | ∞'u asallarla aynı düzeyde saymalı | KS-45–50, KS-56 |
+| S6 | bir operatör taşımalı, yalnızca bir sayım değil | KS-40, KS-41 |
+| S7 | bir yükseklikte kapatılmış modüler yüzey olmamalı | KS-53, KS-54, KS-58, KS-59 |
+| S8 | bant sınırlı bir pencerede burada ölçülen sayımı vermeli (aletin ayarı; yapının bir özelliği değil) | KS-57, KS-64 |
+| S9 | bir eğri için C × C üzerindeki kesişim formuna inmeli | teorem (bellekten) |
+
+Bu çalışmada kurulan her aday bir maddede düşüyor (Şekil 22). Listenin sınırı da yazılmalı: S2 dışındaki her madde, sıfırların doğruda olmasından ve bilinen teoremlerden çıkıyor. Bir aday öteki sekizini geçse S2 hakkında bir şey göstermiş olmaz; liste neyin aranan yapı *olamayacağını* söylüyor, yapının var olduğunu değil. Zhu ayrıca pozitiflik yolunun tek başına Riemann hipotezine ulaşamayacağını öne sürüyor, gereken frekans eşiği çift üstel büyüdüğü için [Zhu 2026]; bu savı değerlendirecek durumda değiliz. Liste, kaynakları ve sınanmamış adaylar `audit/kiyas-2026-12-13-sartname.md` dosyasında.
+
+![Şekil 22](../fig/explainer-specification-tr.png)
+
+*Şekil 22.* Şartnamenin dokuz maddesi ve altı aday. Kırmızı: adayın düştüğü madde. Koyu kırmızı: rastgele asallarla form negatif ölçüldü. Taralı: bu çalışmanın aletleriyle sınanamayan iki madde. `paper/fig/sekil_anlatim_sartname.py` ile üretildi.
 
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
@@ -487,6 +515,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - Asal tarafından Weil formu: geçit ve dokuz tahminin hepsi tuttu (KS-55). Yerlere göre payları: üç tahmin tuttu, ikisi çürüdü (KS-56).
 - En küçük özvektör, bir yeniden üretim: beşte beş tuttu (KS-57). Kesik cusp: üçü tuttu, "γ/2 ile ilişkisiz" tahmini y = 1'de çürüdü (KS-58). İkinci bakış üç ölçütte de tuttu; kestirimi orantılı bir yasa varsaymıştı, veri karesel olanı gösteriyor (KS-59).
 - x² + 5y² serisi, bir yeniden üretim: 253 sıfırın 70'i doğrunun dışında; dört tahminden üçü tuttu, "en az %80'i doğruda" çürüdü (KS-60; betiğin bir karar satırı hatalıydı, ayrı bir commit'le düzeltildi). x² + c·y², on yedi c: yalnızca 1, 2, 3, 4, 7'de hepsi doğruda; beş tahminden ikisi çürüdü (KS-61). Hurwitz zeta, on dört a: dört tahminin dördü tuttu (KS-62).
+- Sessiz değerlerin çevresi: dokuz yanın yedisinde aralık; 3'ün ve 4'ün üstünde bulunmadı; beş tahminden ikisi çürüdü (KS-63). Merdiven iki yeni pencerede: sayım ve büyüklük tuttu; altı tahminden ikisi log 6'da çürüdü (KS-64). KS-57'nin sonuç dosyasındaki bir sayım cümlesi yanlıştı ("on dört küçük özdeğer"; kayıtlı listede on üç); KS-64 protokolünde düzeltildi.
 
 ## Kaynaklar
 
@@ -503,9 +532,12 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, arXiv:math/9811068 (1998).
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Connes and C. Consani, Weil positivity and trace formula, the archimedean place, arXiv:2006.13771 (2020).
 - A. Connes, C. Consani and M. Marcolli, The Weil proof and the geometry of the adèles class space, arXiv:math/0703392 (2007).
+- A. Connes, C. Consani and H. Moscovici, Zeta zeros and prolate wave operators, arXiv:2310.18423 (2023).
 - A. Connes, C. Consani and H. Moscovici, Zeta spectral triples, arXiv:2511.22755 (2025), not peer reviewed.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
+- A. Connes and W. D. van Suijlekom, Quadratic forms, real zeros and echoes of the spectral action, arXiv:2511.23257 (2025).
 - H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, *J. London Math. Soc.* 11 (1936), 181–185 and 307–312.
 - P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
 - C. Deninger, Some analogies between number theory and dynamical systems on foliated spaces, *Doc. Math.* Extra Vol. ICM I (1998), 163–186.
@@ -555,3 +587,5 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - I. M. Vinogradov, Representation of an odd number as a sum of three primes, *Comptes Rendus (Doklady) de l'Académie des Sciences de l'URSS* (1937).
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.
 - A. Weil, Sur les « formules explicites » de la théorie des nombres premiers, *Comm. Sém. Math. Univ. Lund*, tome supplémentaire (1952), 252–265.
+- H. Yoshida, On Hermitian forms attached to zeta functions, in *Zeta Functions in Geometry*, Adv. Stud. Pure Math. 21 (1992), 281–325.
+- X. Zhu, Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law, arXiv:2608.24827 (2026), not peer reviewed.

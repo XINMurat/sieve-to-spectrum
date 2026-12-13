@@ -33,3 +33,8 @@ Distance from each zero of ζ below 60 to the nearest zero of ĝ, arm M:
 
 - A reproduction of Connes–Consani–Moscovici (arXiv:2511.22755), at one window, one band and one basis. Nothing here is new.
 - W4 stands. The result uses only the explicit formula. It reads the zeros from the form; it does not say why the form is positive.
+
+## Added on 2026-12-13 (later): two corrections
+
+- **A miscount.** "Fourteen of the 27 eigenvalues are below 0.3 and thirteen are of order 1 to 4" is wrong. The stored list has thirteen below 0.3, one at 0.92 and thirteen from 1.5 to 4.1.
+- **"R3 held beyond what was asked" is an instance of a theorem.** That the transform of the minimal eigenvector has only real zeros follows, under its hypotheses, from Connes and van Suijlekom (arXiv:2511.23257). And the fall of the spectrum is studied, without a band limit, in X. Zhu, arXiv:2608.24827; see the note added to `../ks64-results/README.md`.

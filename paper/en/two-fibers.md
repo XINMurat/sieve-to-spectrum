@@ -28,7 +28,7 @@ The multiplication table carries two families of level sets: the *multiplicative
 | 6 | Where the fibers meet | abc and quality; Mason–Stothers over 𝔽₂[t]; the arithmetic derivative and the additivity defect; Pasten | Fig. 5: quality, ℤ vs 𝔽₂[t] | 21–23 |
 | 7 | Why: the missing dimension | Weil and C × C; Spec ℤ × Spec ℤ; 𝔽₁ and blueprints; shtukas | — | 01 §8–9, 09 |
 | 8 | The two fibers up the ladder | Montgomery, Bogomolny–Keating, Goldston–Montgomery; Deligne; Kuznetsov | Fig. 6: pair correlation and form factor of 22 491 zeros | 02, 08, 09; KS-17 |
-| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes; Weil's criterion; Mayer's transfer operator; the Epstein and Hurwitz zeta functions | Figs. 7–20: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch, ℤ beside 𝔽₂[t], Björner's holes, the Weil form, its minimal eigenvector, the cut-off cusp, series without a product, a real parameter | KS-27–62 |
+| 9 | Where the bending goes | Fermat's little theorem; Fermat quotients; S-unit equation; Beurling generalized primes; Weil's criterion; Mayer's transfer operator; the Epstein and Hurwitz zeta functions; positivity for small support | Figs. 7–22: three charts, Fermat quotients, S-units, the common factor, the two axes, both axes logarithmic, the far branch, ℤ beside 𝔽₂[t], Björner's holes, the Weil form, its minimal eigenvector, the cut-off cusp, series without a product, a real parameter, quiet intervals and the ladder, the specification | KS-27–64 |
 | — | A note on method | Computations preregistered and kept with their refutations; AI assistance disclosed | — | 25, README |
 
 Every section follows one pattern: **a question asked on the table → the known answer (with citation) → a short computation or figure.**
@@ -449,11 +449,39 @@ Read together, the rows describe a space with a flow on which the primes appear 
 
 In the second family the start of the sequence moves: ζ(s, a) = Σ_{n ≥ 0} (n + a)^{−s}, the Hurwitz zeta function. At a = 1 it is ζ; at a = ½ it is the odd numbers, (2^s − 1)·ζ(s). At other values the series does not come from a multiplication table: the numbers n + a are not closed under multiplication, even up to a scale. For fourteen values of a and Im s ≤ 60 (KS-62), no value other than ½ and 1 has a zero on the line (Figure 20c). At a = 0.999 the real part of the first zero is 0.00098365 away from the line; the first-order shift that follows from ∂ζ(s, a)/∂a = −s·ζ(s + 1, a), namely (a − 1)·ρ·ζ(ρ + 1)/ζ′(ρ), gives 0.00098358. Ten times further, at a = 0.99, the shift is 10.006 times as large. The mean distance of the zeros from the line along a = 0.9, 0.95, 0.99, 0.999 is 0.285, 0.181, 0.036, 0.0036. All four predictions held. The zeros arrive at 1 with a linear speed; the line is where they are at a = 1, not a place they settle towards. The known result of Davenport and Heilbronn for this family also shows: at a = 0.8 and 0.9 there are zeros with real part 1.11 and 1.09 (seen after the run).
 
-In both families the parameter values with every zero on the line are the values at which the series is an Euler product, and in both they are isolated: the real parameter approaches the arithmetic value smoothly, and the zeros sit on the line only at that value. The windows are finite (heights 40 and 60), and the run does not settle whether the quiet set at each of 1, 2, 3, 4, 7 is a point or a short interval: the nearest neighbours tried are 0.25 away at 7 and 0.5 away at the others.
+In both families the parameter values with every zero on the line are the values at which the series is an Euler product, and in both they are isolated: the real parameter approaches the arithmetic value smoothly, and the zeros sit on the line only at that value. The windows are finite (heights 40 and 60).
 
 ![Figure 20](../fig/explainer-arithmetic-value-en.png)
 
 *Figure 20.* (a) The number of zeros off the line for F_c(s) = Σ′ (x² + c·y²)^{−s} in the window 1 ≤ Im s ≤ 40, at seventeen values of c; green: none. (b) The real parts of the three off-line pairs of c = 5, followed in c; each loop is one pair, and the dashed line is c = 4. (c) The zeros of the Hurwitz zeta function for a = 1, 0.99, 0.9 and 0.8. Produced from the outputs of KS-61 and KS-62 by `paper/fig/sekil_anlatim_euler_carpimi.py`.
+
+**The width of the quiet values.** We looked on both sides of the five values at five distances between 0.001 and 0.1 (KS-63; Figure 21a). The expectation was this: a simple zero on the line cannot leave it alone, zeros leave in pairs through a double zero; so in a finite window the quiet set should be an interval, with its width set by the closest pair on the line at that value. On seven of the nine sides it is: the half-width is at least 0.01 above 1, above 2 and on both sides of 7; between 0.003 and 0.01 below 2 and below 4; between 0.001 and 0.003 below 3. Above 3 and above 4 no interval was found: at c = 3.001 two pairs are off the line, and at c = 4.001 one. Two of five predictions failed. This is one; the other is that below 2 a pair has left by 0.01, although at c = 2 the two closest zeros on the line are 0.35 apart. So the width is set not only by the gap but by how fast the zeros move with c. After the run, an extrapolation from two points puts the departures near 4.0007 and 3.0001; the run does not tell a very short interval from a pair that leaves exactly at 3.
+
+**The ladder, at three windows.** The reading of the minimal eigenvector had been made at one window (L = log 14). We ran two more, with the predictions drawn from the first (KS-64; Figure 21b, c). At L = log 6 only 2, 3 and 5 enter the form; at L = log 30 the primes up to 29. At all three windows exactly 14 eigenvalues are above 0.5 and the rest are small: the band holds 13 zeros, and the number of small directions is the dimension minus 14. The smallest eigenvalue is 2·10⁻²² and 2·10⁻⁷⁰; the estimate carried over from the first window was 10⁻¹⁸ and 10⁻⁷¹. The error on the first zero is 7·10⁻¹⁹ and 6·10⁻⁶⁶. From zero to zero the error grows along a ladder that steepens with the window: 1.37, 2.33 and 3.20 decades per zero. Two of six predictions failed at the short window: the ladder is not exactly geometric there (R² = 0.965 against a threshold of 0.97), and with three primes the last two of thirteen zeros are off by 3·10⁻³ and 4·10⁻². Two of these measurements are instances of known results. That the transform has exactly 13 sign changes in the band is an instance of a theorem that all zeros of the transform of the minimal eigenvector are real [Connes–van Suijlekom 2025]. The fall of the smallest value with the window has also been studied: Zhu gives, with no band limit, certified lower and upper bounds for the smallest value on a window, and an empirical law carrying the Landau–Widom constant of prolate theory [Zhu 2026]. His L is half of ours. Compared with his table (after the run): at L = log 6 our value 2.0·10⁻²² is within about a factor of two of his upper bound 5.9·10⁻²³ for the same window. At L = log 14 and log 30 our values are far above his (10⁻⁴⁷ against about 10⁻⁶⁴; 10⁻⁷⁰ against about 10⁻¹⁵³, interpolating in his table). The reason is our band: Zhu gives the resolution limit of a window as T* = 2πe^{2L}, which is 38, 88 and 188 at the three windows; our band stops at 60, so it covers the first window only. So "14 large eigenvalues" and "3.5 decades per direction" are properties of the band limit at 60, not of the window. Zhu also documents that double precision produces spurious negative eigenvalues in this computation; the four false zeros in the double-precision arm of KS-57 are the same trap. We read the abstracts and introductions of these sources, and Table 3 of Zhu; we did not read the proofs.
+
+![Figure 21](../fig/explainer-quiet-ladder-en.png)
+
+*Figure 21.* (a) The number of zeros off the line in the window 1 ≤ Im s ≤ 40, on both sides of c = 1, 2, 3, 4, 7 at five distances; green: none. (b) The error in reading each of the 13 zeros of ζ below 60, at three windows; the dashed line is 10⁻³. (c) The eigenvalues of the form at the same three windows; the green band holds the 14 eigenvalues above 0.5. Produced from the outputs of KS-57, KS-63 and KS-64 by `paper/fig/sekil_anlatim_sartname.py`.
+
+**Working backward.** The structure being looked for is not known; but what it would have to satisfy if it existed can be written down, and the list can be used to rule candidates out. The move is not new: Weil's criterion, Grothendieck's standard conjectures and the programmes named above are set up this way. A *reason* for positivity means writing the form as a squared length: a map T from test functions into a space with a length, with form(g) = ‖T g‖². For a curve the reason is the intersection numbers on C × C. For a single place it is also known: in a window too short for any prime to enter, the form is positive with no hypothesis [Yoshida 1992], and for the archimedean place there is, in its authors' words, a potential conceptual reason, the scaling action on Sonin's space [Connes–Consani 2020]; its extension to finitely many places is in [Connes–Consani–Moscovici 2023]. For all places it is open. The list that comes out of the experiments is:
+
+| | A candidate must | Source |
+|---|---|---|
+| S1 | give the explicit formula: the primes by log p, the two terms of the pole, the archimedean term | theorem |
+| S2 | give the form as a squared length, for a reason that does not use the zeros | Weil's criterion |
+| S3 | use the Euler product; a functional equation and the right density are not enough | KS-60, KS-61, KS-62 |
+| S4 | break when a single prime is removed | KS-55 |
+| S5 | count ∞ on the same footing as the primes | KS-45 to KS-50, KS-56 |
+| S6 | carry an operator, not only a count | KS-40, KS-41 |
+| S7 | not be the modular surface closed at a height | KS-53, KS-54, KS-58, KS-59 |
+| S8 | on a band-limited window, give the count measured here (a calibration of the instrument, not a property of the structure) | KS-57, KS-64 |
+| S9 | reduce, for a curve, to the intersection form on C × C | theorem (from memory) |
+
+Every candidate built in this work fails a clause (Figure 22). The limit of the list has to be stated too: every clause but S2 follows from the zeros being on the line together with known theorems. A candidate that passed the other eight would have shown nothing about S2; the list says what the structure *cannot* be, not that it exists. Zhu also argues that the positivity route cannot reach the Riemann hypothesis unassisted, because the frequency threshold it requires grows doubly exponentially [Zhu 2026]; we are in no position to assess that argument. The list, its sources and the untested candidates are in `audit/kiyas-2026-12-13-sartname.md`.
+
+![Figure 22](../fig/explainer-specification-en.png)
+
+*Figure 22.* The nine clauses of the specification and six candidates. Red: the clause the candidate fails. Dark red: with random primes the form was measured negative. Hatched: the two clauses that the instruments of this work cannot test. Produced by `paper/fig/sekil_anlatim_sartname.py`.
 
 **The map, completed.** Sections 8 and 9 add the last two rows to the map of Section 7. In the last chart the reason the hard problems are hard has become a picture: multiplication is a grid, addition is one curve, and the two meet only finitely often. That is the whole map; the open problems are the places where it has no road.
 
@@ -477,6 +505,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - The Weil form from the prime side: the gate and all nine predictions held (KS-55). Its shares by place: three predictions held and two were refuted (KS-56).
 - The minimal eigenvector, a reproduction: five of five held (KS-57). The cut-off cusp: three held, and "unrelated to γ/2" was refuted at y = 1 (KS-58). The second look held on all three counts; its estimate assumed a proportional law where the data show a quadratic one (KS-59).
 - The series of x² + 5y², a reproduction: 70 of 253 zeros off the line; three of four predictions held, and "at least 80% on the line" was refuted (KS-60; one verdict line of the script was wrong and was corrected in a separate commit). x² + c·y² at seventeen values of c: every zero on the line only at 1, 2, 3, 4, 7; two of five predictions refuted (KS-61). The Hurwitz zeta function at fourteen values of a: four of four held (KS-62).
+- Around the quiet values: an interval on seven of nine sides; none found above 3 and above 4; two of five predictions refuted (KS-63). The ladder at two new windows: the count and the size held; two of six predictions refuted at log 6 (KS-64). One sentence of the KS-57 results file miscounted ("fourteen small eigenvalues"; the stored list has thirteen); corrected in the KS-64 protocol.
 
 ## References
 
@@ -491,9 +520,12 @@ The computations behind this article were preregistered: predictions, thresholds
 - J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, *Sci. Sinica* 16 (1973), 157–176.
 - A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, arXiv:math/9811068 (1998).
 - A. Connes and C. Consani, Geometry of the arithmetic site, *Adv. Math.* 291 (2016), 274–329.
+- A. Connes and C. Consani, Weil positivity and trace formula, the archimedean place, arXiv:2006.13771 (2020).
 - A. Connes, C. Consani and M. Marcolli, The Weil proof and the geometry of the adèles class space, arXiv:math/0703392 (2007).
+- A. Connes, C. Consani and H. Moscovici, Zeta zeros and prolate wave operators, arXiv:2310.18423 (2023).
 - A. Connes, C. Consani and H. Moscovici, Zeta spectral triples, arXiv:2511.22755 (2025), not peer reviewed.
 - A. Deitmar, Schemes over 𝔽₁, in *Number Fields and Function Fields — Two Parallel Worlds*, Progr. Math. 239, Birkhäuser, 2005, 87–100.
+- A. Connes and W. D. van Suijlekom, Quadratic forms, real zeros and echoes of the spectral action, arXiv:2511.23257 (2025).
 - H. Davenport and H. Heilbronn, On the zeros of certain Dirichlet series, *J. London Math. Soc.* 11 (1936), 181–185 and 307–312.
 - P. Deligne, La conjecture de Weil. II, *Publ. Math. IHÉS* 52 (1980), 137–252.
 - C. Deninger, Some analogies between number theory and dynamical systems on foliated spaces, *Doc. Math.* Extra Vol. ICM I (1998), 163–186.
@@ -543,3 +575,5 @@ The computations behind this article were preregistered: predictions, thresholds
 - I. M. Vinogradov, Representation of an odd number as a sum of three primes, *Comptes Rendus (Doklady) de l'Académie des Sciences de l'URSS* (1937).
 - A. Weil, *Sur les courbes algébriques et les variétés qui s'en déduisent*, Hermann, Paris, 1948.
 - A. Weil, Sur les « formules explicites » de la théorie des nombres premiers, *Comm. Sém. Math. Univ. Lund*, tome supplémentaire (1952), 252–265.
+- H. Yoshida, On Hermitian forms attached to zeta functions, in *Zeta Functions in Geometry*, Adv. Stud. Pure Math. 21 (1992), 281–325.
+- X. Zhu, Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law, arXiv:2608.24827 (2026), not peer reviewed.
