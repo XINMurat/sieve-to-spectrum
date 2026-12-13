@@ -56,9 +56,9 @@ Ayrıntı: makale §1 ve §2 (Sundaram eleği; indirgenemez ile asal arasındaki
 
 <span class="badge ex">örnek</span> <span class="badge thm">teorem</span> <span class="badge calc">hesap</span>
 
-2'ye, 3'e ve 5'e bölünen sıfırdan farklı bir sayı en az 30'dur. Genel olarak, N'yi farklı p₁, …, p_k asalları bölüyorsa p₁⋯p_k ≤ |N|; logaritma alınca
+2'ye, 3'e ve 5'e bölünen sıfırdan farklı bir sayı en az 30'dur. Genel olarak, N'yi farklı p₁, …, p_k asalları bölüyorsa p₁⋯p_k ≤ \|N\|; logaritma alınca
 
-log p₁ + … + log p_k ≤ log |N|.
+log p₁ + … + log p_k ≤ log \|N\|.
 
 Sol taraf *bölünebilirlik*, yani çarpma lifi; sağ taraf *büyüklük*, yani N'nin doğru üzerindeki yeri. İki tür bilgi karşılaşıyor. Erdős'ün biçimiyle: (n, 2n] aralığındaki her asal C(2n, n)'yi böler ve C(2n, n) < 4ⁿ; dolayısıyla o asalların log toplamı n log 4'ten küçük. Bu, Chebyshev'in asallar için üst sınırının çekirdeği. Depoda KS-09, bunu n ≤ 2000 için tam sayılarla kontrol etti.
 
@@ -192,7 +192,7 @@ Her satırdaki gürültünün bir kısmı sıralamadan kaynaklanıyor. Aynı sat
 
 ![Şekil I](../fig/explainer-log-log-tr.png)
 
-*Şekil I. İki eksen de logaritmik; 2 ve 3'ten yapılmış oranlar için (|u|, |v| ≤ 12). Gri: ızgara. Mavi: log(z/x) = log(1 + e^h) eğrisi, yani x + y = z. Kırmızı: dört tam isabet, 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9 (kod bunları tam kesirlerle denetliyor). Turuncu: 0,004'ten yakın ıskalar.*
+*Şekil I. İki eksen de logaritmik; 2 ve 3'ten yapılmış oranlar için (\|u\|, \|v\| ≤ 12). Gri: ızgara. Mavi: log(z/x) = log(1 + e^h) eğrisi, yani x + y = z. Kırmızı: dört tam isabet, 1 + 1 = 2, 1 + 2 = 3, 1 + 3 = 4 ve 1 + 8 = 9 (kod bunları tam kesirlerle denetliyor). Turuncu: 0,004'ten yakın ıskalar.*
 
 **Uzak kol.** Eğriyi sağa doğru izleyin (Şekil J). h büyüdükçe eğri köşegene yapışıyor: aradaki fark yaklaşık e^−h, üstel hızla küçülüyor. Orada bir isabet, y ile z'nin komşu olması demek, 8 ile 9 ya da 4374 ile 4375 gibi; ve bunlar tam olarak en yüksek kaliteli abc üçlüleri: küçük asallardan yapılmış büyük bir c. 2, 3, 5 ve 7 ile 10¹⁰'a kadar 63 isabet var; en uzağı h = 8,38'de 1 + 4374 = 4375 (kalite 1,57), ve ötesinde kol boş <span class="badge calc">hesap</span>. Eğri köşegene, birkaç asalın çarpımlarının birbirine yaklaşabildiğinden daha hızlı yaklaşıyor; abc sanısı bu yarışla ilgili <span class="badge conj">sanı</span>. Uzakta olmak tek başına yetmiyor: 3 + 125 = 128, radikali 30 küçük olduğu için h = 3,73'te 1,43 kaliteye ulaşıyor.
 
