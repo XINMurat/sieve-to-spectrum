@@ -48,10 +48,10 @@ T19 = {"tr": ("(a) x² + 5y² serisinin sıfırları, 1 ≤ Im s ≤ 200", "Im s
               "(c) Share on the line", ["A", "B", "A + B"], ["Euler product", "none"])}
 T20 = {"tr": ("(a) x² + c·y²: doğrunun dışındaki sıfır sayısı (Im s ≤ 40)", "c", "dışındaki sıfır", "tek sınıf: hepsi doğruda",
               "(b) c = 5'in üç çifti, c boyunca", "c", "Re s", ["Im s ≈ 15,7", "Im s ≈ 30,0", "Im s ≈ 36,4"],
-              "(c) Σ (n + a)^−s: başlangıç a kayınca", "Re s", "Im s", ["a = 1", "a = 0,99", "a = 0,9", "a = 0,8"]),
+              "(c) $\\Sigma\\,(n + a)^{-s}$: başlangıç a kayınca", "Re s", "Im s", ["a = 1", "a = 0,99", "a = 0,9", "a = 0,8"]),
        "en": ("(a) x² + c·y²: number of zeros off the line (Im s ≤ 40)", "c", "zeros off the line", "one class: all on the line",
               "(b) The three pairs of c = 5, followed in c", "c", "Re s", ["Im s ≈ 15.7", "Im s ≈ 30.0", "Im s ≈ 36.4"],
-              "(c) Σ (n + a)^−s as the start a moves", "Re s", "Im s", ["a = 1", "a = 0.99", "a = 0.9", "a = 0.8"])}
+              "(c) $\\Sigma\\,(n + a)^{-s}$ as the start a moves", "Re s", "Im s", ["a = 1", "a = 0.99", "a = 0.9", "a = 0.8"])}
 
 for lang in ("tr", "en"):
     t = T19[lang]
