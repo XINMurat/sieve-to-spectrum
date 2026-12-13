@@ -162,3 +162,17 @@ Everything below is from memory or derived here. Nothing was searched and nothin
 - **Tier.** G4 is no longer a seed of this file: it has been run. Its corrected statement and the numbers are in `ks60-results`, `ks61-results` and `ks62-results`.
 
 Sources: https://www.maths.tcd.ie/EMIS/journals/DMJDMV/xvol-icm/00/Deninger.MAN.html · https://arxiv.org/abs/math/0204110 · https://arxiv.org/abs/math/9811068 · https://arxiv.org/abs/math/0703392
+
+## Addendum 4 (2026-12-13): G2 after KS-64 and a prior-art search; the open point of KS-61 after KS-63
+
+**G2.** KS-64 ran the test the seed named, at L = log 6 and L = log 30.
+
+- Held: the number of large eigenvalues is 14 at all three windows; λ_min was predicted within its band (10⁻²² and 10⁻⁷⁰); the error on γ₁ stays 3.5 to 4.5 decades above λ_min; the slope of the ladder grows with L (1.37, 2.33, 3.20 decades per zero).
+- Refuted: the ladder is not geometric at log 6 (R² = 0.965 against 0.97), and with the primes 2, 3, 5 alone the last two of thirteen zeros are off by more than 10⁻³.
+- The illet of the seed (a Poisson blur inverted) was not what predicted the numbers; a count of free directions was.
+- Prior art, searched after the run and recorded in `kiyas-2026-12-13-sartname.md`: the decay of the smallest value of the form with the window is studied in arXiv:2608.24827 through the Landau–Widom constant of prolate theory, and the reality of the zeros of the minimal eigenvector's transform is a theorem of Connes and van Suijlekom (arXiv:2511.23257). Neither paper was read.
+- **Status.** G2 is closed as a seed. Its observation stands at three windows. Its mechanism is most likely the prolate one that its own breaking point named, and belongs to the cited authors. Nothing is promoted.
+
+**The open point of KS-61.** KS-63 looked 0.001 to 0.1 on each side of c = 1, 2, 3, 4, 7. On seven of nine sides the quiet set is an interval in the window, of half-width between 0.001 and 0.03. Above 3 and above 4 a pair is already off the line at 0.001. Two of five predictions failed. The sentence in the paper that the run "does not settle whether the quiet set is a point or a short interval" can now be replaced by these numbers.
+
+**Pair pass.** G1 and G3 remain, with shared illet; one independent bet, [S]. G2 and G4 are closed.

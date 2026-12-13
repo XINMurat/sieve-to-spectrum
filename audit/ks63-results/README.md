@@ -1,6 +1,6 @@
 # KS-63 results, 2026-12-13
 
-The protocol `../ks63-protocol-2026-12-13.md` and the code were committed before the run (509b1a2). One run of about 100 min (the estimate was 40). F_c(s) = Σ′ (x² + c·y²)^{−s}, window 1 ≤ Im s ≤ 40, fifty values of c: the five quiet values of KS-61 and offsets 0.001, 0.003, 0.01, 0.03, 0.1 on each side.
+The protocol `../ks63-protocol-2026-12-13.md` and the code were committed before the run (509b1a2). One run, well over the 40 min estimated. F_c(s) = Σ′ (x² + c·y²)^{−s}, window 1 ≤ Im s ≤ 40, fifty values of c: the five quiet values of KS-61 and offsets 0.001, 0.003, 0.01, 0.03, 0.1 on each side.
 
 | | Required | Result | |
 |---|---|---|---|
