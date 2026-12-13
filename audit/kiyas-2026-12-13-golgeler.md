@@ -86,4 +86,27 @@ G3 cuts against the reading. G1 is itself a negative statement about the project
 
 3 seeds, 2 independent bets, none [H-aday]. Nothing is preregistered from this file.
 
+## Addendum (2026-12-13, later the same day): three kinds of light
+
+**The question.** An everyday shadow is cast by visible light and shows only the outer boundary of a body. An X-ray or an MR scan casts a different kind of shadow, one that carries the inner structure. Which of the project's shadows are of which kind?
+
+This is a sort of the rows above by the kind of light. Nothing was computed for it and no seed is added. Every reading is [S].
+
+| Kind of light | What it gives | Rows | Why (illet) | Where it stops |
+|---|---|---|---|---|
+| Visible light: a silhouette | The outer boundary only | The sign of the form (KS-55); the shares (KS-56); the counts of primes and of zeros | The outcome is the same for every system of zeros on the line (W4). It says where the object lies, not what it is made of. | KS-55 also responds to a zero moved off the line, but only at order δ². A silhouette that moves a little when the inside moves. |
+| X-ray: projections through the inside | Points of the interior, from many directions | The minimal eigenvector (KS-57) | The explicit formula sends one test function through and returns a sum over the zeros. Each test function is one direction; the form holds all of them; KS-57 recovers 13 individual zeros and uses none. | See the note on the earlier discard, below. The directions are limited: the primes look from distance ≥ ½, and the price of inverting that is the 120 digits of KS-57 and the four false zeros of its double-precision arm (artefacts, in this reading). |
+| MR: resonance | The frequencies at which the body rings when it is excited | The log axis (KS-28, KS-43); the modular surface (KS-53, KS-54) | Here the reading is close to literal. ψ(x) − x taken as a signal in log x has its spectral peaks at the zeros. On the modular surface a wave sent into the cusp returns with the zeros of ζ as scattering resonances on Re s = ¼. | A resonance experiment gives the frequencies. It does not say why they are real. |
+
+**Note on the earlier discard.** "Tomography in the literal sense" is discarded above, and that stands: the rows of the table are not independent directions. The X-ray reading here is narrower. The directions are the test functions inside one instrument, the explicit formula, and the reconstruction is the one KS-57 actually carried out. No reconstruction of the object from the rows is claimed.
+
+**Where the whole analogy breaks.** Two places.
+
+- **The image is already complete in principle.** X-ray and MR both end in an image: what is where. The primes determine the zeros exactly, since the explicit formula loses nothing. So what is missing is not a sharper image. An X-ray shows where the bone is and not why it is there; seeing every zero on the line is not a proof. What is sought is the structure that forces the positivity, which is G1 again: the medical counterpart is anatomy, not imaging. In the function-field case the body has been opened (a curve, the surface C × C, intersection numbers); this is stated from memory, as in G1.
+- **The light is not independent of the body.** In real imaging the ray exists apart from the object. Here the primes and the zeros are two writings of the same thing. This is G3 from another side: the sort above does not show that an object exists.
+
+**Prior art.** Not searched for this three-way sort. The zeros as a spectrum is the language of the Connes entry above (an absorption spectrum). Zeros as scattering resonances of the modular surface is classical; no reference was checked for this addendum. The use of "artefact" for the false zeros of KS-57 is mine.
+
+**Effect on the seeds.** None. G1, G2 and G3 keep their tiers, and the pair pass is unchanged: 3 seeds, 2 independent bets, none [H-aday].
+
 Sources: https://www.maths.tcd.ie/EMIS/journals/DMJDMV/xvol-icm/00/Deninger.MAN.html · https://arxiv.org/abs/math/0204110 · https://arxiv.org/abs/math/9811068 · https://arxiv.org/abs/math/0703392
