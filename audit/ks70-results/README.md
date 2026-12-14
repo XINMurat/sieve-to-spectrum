@@ -80,3 +80,13 @@ Candidates: n coprime to 30, 160 ≤ n < 20 000. Target: n is prime. Bits per ca
 - **Bases above 1 bit.** A binary target cannot have more than 1 bit; bases of 1.00 to 1.03 appear because the base is the training rate scored on the test blocks, and the two rates differ in small bands.
 - **The planted control** carries 30 % noise by design and gives 0.09 to 0.18 bits; the real zeros give far more in every band.
 - **Ringing** was not smoothed. A smoothed sum might push the top bands nearer to 1; that would be a new protocol.
+
+## Illustration added after the run (not preregistered, not a test)
+
+The owner asked what p − 1 and p + 1 do at the zeros where the sum cancels. `paper/fig/sekil_sifir_yonu.py` → `sekil-sifir-yonu-tr.png` shows, for a number x, the mean of cos(γ·log x) over the 2000 zeros stored here.
+
+- At a prime the mean is negative (−0.089 at 101, −0.085 at 127, −0.071 at 241); at p − 1 and p + 1 it lies inside the noise of random directions (about ±0.016). Prime powers show a smaller dip (128 = 2⁷: −0.015).
+- The depth follows −(T/2πN)·Λ(x)/√x, a formula of Landau written here from memory and not looked up. Over the 278 primes between 100 and 2000 the correlation of measured with predicted is 0.965; the measured dips are a little shallower than predicted, for a reason not examined.
+- Near 4000 the dips are broad and spill over the neighbours (4000 and 4002 read −0.024 and −0.037 beside 4001 at −0.033). The angle between the arrows of p and p + 1 at the highest zero is 24.8 radians at 101 and 0.6 at 4001.
+- This is the attribute of KS-70 seen at single points, not a second signal. It makes visible the guess recorded above for the 15 % kept far out: the sum no longer points at one number and still points at a neighbourhood. That remains a guess.
+
