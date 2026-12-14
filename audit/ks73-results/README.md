@@ -74,3 +74,7 @@ Slopes of log(−λ_min) against log Δu over 10⁻⁵ to 10⁻³: 1.007, 1.002,
 
 `paper/fig/sekil_ks73.py` → `sekil-ks73-tr.png`, drawn from `results.json` without recomputing anything: the fall of the smallest eigenvalue against the size of the move for the four primes, with the tolerance; the same divided by w·Ω·Δu; and the cost of moving each prime by one and by two units, in multiples of the tolerance.
 
+## Added on 2026-12-14 (later): the reason for 2.82 at 101
+
+The suspicion in the Reading above, that the higher powers of 101 left in place cause the excess, was tested in KS-74 and is refuted. A mass at 102, which has no powers in the form, costs 1.4142 times its weight. The factor is 2·cos(π/(m + 1)), m being the number of pieces a distance log p apart that fit in the window: 1 for the three larger primes (m = 2) and √2 for 101 (m = 3), hence 2 and 2.83 for a full displacement. See `../ks74-results/README.md`.
+
