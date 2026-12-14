@@ -1,0 +1,99 @@
+# Kıyas seeds: the table as a stack of additions (2026-12-14)
+
+## Problem in one sentence
+
+Multiplication is repeated addition, so the table can be drawn with a third axis: over the cell (m, n) stand m copies of n. Does that third axis supply the dimension the project has been calling missing, and does its surface carry a topology?
+
+## Inputs
+
+- The owner's picture, in their words: the squares look the same from both sides because m = n; what lies off the diagonal is "a projection along a ray" worth m − n; the surface of the third axis might be a topological map.
+- `paper/tr/iki-lif.md` §1: the two fibers (M_n: cells with ij = n; A_s: cells with i + j = s), the diagonal, the log coordinates in which the table is flat.
+- `audit/kiyas-2026-12-13-topoloji.md`: the Björner complex, closed by prior art; the holes carry M(n) and nothing more.
+- `audit/kiyas-2026-12-13-iki-boyut.md`: discard "a Hodge-index analogue of fiber families": no way to move a fiber.
+- Operators used: O7 (substrate swap: cell value → column of unit additions), O4 (limiting case: the diagonal), O2 (inversion: what the third axis does not add), O1 (transfer from the tropical semiring).
+
+## Prior art (searched 2026-12-14; read from search summaries only, not from the papers)
+
+- Connes–Consani, *The Arithmetic Site*, arXiv:1405.4527 (C. R. Acad. Sci. 2014), and *Geometry of the arithmetic site*, arXiv:1502.05580 (Adv. Math. 2016). The site is the topos of sets with an action of the multiplicative monoid N^×; its structure sheaf is the tropical semiring Z_max = (Z ∪ {−∞}, max, +). The square is taken over the Boolean semifield B; the 2014 version describes its semiring as Newton polygons in N × N under convex hull and sum. This is the established form of "multiplying by n is adding n times": in Z_max the action of n is x ↦ n·x. That the Riemann hypothesis does not follow because intersection theory on the square is missing is stated here **from memory**; the search did not return it.
+- Presburger arithmetic (addition only) and Skolem arithmetic (multiplication only) are each decidable; together they are not. Repeated addition gives multiplication by a *constant*, not the product of two variables. One search summary adds that Presburger arithmetic expanded with the set of squares defines multiplication. Read from encyclopedia summaries; no textbook checked.
+- Nicomachus's theorem (the k-th L-shaped shell of the table sums to k³) and Fermat's factorisation (N = s² − d²) are classical; cited from memory, and checked numerically below.
+- Not searched: whether the doubly ruled surface z = xy has been used as a picture of the divisor problem. No originality is claimed for any seed.
+
+## What the picture already says (checked numerically, m, n ≤ 60 and N < 400)
+
+- **The surface.** Over the real plane the tops of the columns lie on z = xy, a saddle. Each row is a straight line on it: for fixed m, z = m·n is a ray of slope m, and repeated addition is walking along that ray in steps of m. Each column is a second straight line. The surface is doubly ruled, and the rays the owner describes are its rulings.
+- **The contour map.** The level curves of z are the hyperbolas mn = N, which are the multiplication fibers M_N. A prime is a contour that meets lattice points only on the two edges. This is the picture of essay 01 §1 read as a topographic map.
+- **Square plus excess.** mn = n² + n(m − n): the product is the square on the shorter side plus a rectangle whose width is the difference m − n. On the diagonal the excess is zero, which is why the two stackings (m copies of n, n copies of m) agree there and only there.
+- **The squares carry the table.** 2mn = (m + n)² − m² − n²: the diagonal together with addition gives every cell. In the rotated coordinates s = (m + n)/2, d = (m − n)/2 the surface is z = s² − d², and "N is in the table" becomes "N is a difference of two squares in more than the trivial way" (Fermat). For odd N the number of such writings equals the number of divisor pairs, and it is 1 exactly for the primes.
+- **The shells.** The k-th L-shaped shell of the stack has volume k³, so the stack to N has volume (N(N + 1)/2)².
+
+## Figures (drawn 2026-12-14)
+
+- `paper/fig/sekil_toplam_yigini.py` → `sekil-toplam-yigini-tr.png`: the stack (m copies of n), square plus excess, and the ruled surface with one fiber.
+- `paper/fig/sekil_asal_kontur.py` → `sekil-asal-kontur-tr.png`: the contour map in log coordinates with the cut mn ≤ 30, the same cut in three dimensions, and the projection of the interior columns onto the height axis. A height c ≤ N is prime exactly when no interior column (m, n ≥ 2) reaches it; the count of interior lattice points on the contour is d(c) − 2. This is the sieve of essay 01 §1 drawn as a shadow, not a new statement.
+
+## Y1 [S]: the third axis is the graph of the table, and the rays are its rulings (O7)
+
+- **Claim.** The stack is the solid under the doubly ruled surface z = xy. Rows and columns are its two families of straight lines; fibers are its contours.
+- **Illet.** A function of two variables drawn as a height is its graph; z = xy is linear in each variable separately, which is what "ruled twice" means and what "m copies of n" says.
+- **Breaking point.** A graph adds no freedom: the column over (m, n) is fixed by (m, n). The surface is a plane topologically (contractible, no holes), and in u = log m, v = log n it is a plane metrically too: log z = u + v. Whatever is arithmetic is in where the lattice points sit, not in the shape.
+- **Test.** None: these are identities.
+- **Tier.** [S]. A way of seeing essay 01, usable as a figure.
+
+## Y2 [S]: the diagonal generates the table, so the difficulty moves to the squares (O4)
+
+- **Claim.** Since squares plus addition give multiplication, the stack can be rebuilt from its diagonal. Then the primes are the odd N with one writing as s² − d².
+- **Illet.** Polarisation: a symmetric bilinear form is determined by its quadratic form. The owner's "equal from both sides" is the quadratic form; "the excess m − n" is the cross term.
+- **Breaking point.** Counting writings N = s² − d² is counting divisor pairs of equal parity. Its Dirichlet series differs from ζ(s)² by a factor at the prime 2 only, so its spectrum is the one KS already measured for d(n). No new object.
+- **Test.** Closed by algebra; a run would reproduce the divisor spectrum.
+- **Tier.** [S].
+
+## Y3 [S]: read the third axis as the tropical scaling, not as a height (O1)
+
+- **Claim.** The count "how many times n was added" is the action of N^× on Z_max. In that setting the third axis is not a coordinate of an embedding but the Frobenius-like action, and a square does exist.
+- **Illet.** In (max, +), adding x to itself n times is n·x: repeated addition is the n-th power map. That is the same sentence the owner started from.
+- **Breaking point.** Occupied by Connes–Consani, far beyond what this project could add. What is missing there, as far as memory goes, is the positivity (intersection theory on the square), which is W1–W4 of `kiyas-2026-12-13-pozitiflik.md`.
+- **Tier.** [S]: prior art read from summaries; no test designed.
+
+## Y4 [S], against the reading (O2): the stack is where the two operations are still separate
+
+- **Claim.** The stack does not supply the missing dimension; it shows why one is missing. The column height varies with m, so unfolding × into + needs an unbounded number of additions, and that is exactly the step addition alone cannot express.
+- **Illet.** Addition alone is decidable, multiplication alone is decidable, both together are not. The interaction is the content; a picture that rewrites × as many + keeps the interaction in the varying height.
+- **Breaking point.** A statement of logic, not of analysis: it says nothing about where the zeros are.
+- **Tier.** [S].
+
+## Discards
+
+- **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
+- **Gaussian curvature of the saddle as an arithmetic invariant.** It is −1/(1 + x² + y²)², the same for every table of a bilinear form, and it vanishes in log coordinates.
+- **Volume of the stack under the hyperbola as a new statistic.** It is Σ_{mn ≤ x} mn, a weighted divisor sum with generating series ζ(s − 1)². Same zeros, shifted; a 1D reduction in the sense of Z4.
+- **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
+
+## Symmetry
+
+Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end in "the same object".
+
+## Pair pass
+
+| Pair | Relation |
+|---|---|
+| Y1–Y2 | shared_illet (bilinearity of xy) |
+| Y1–Y4 | shared_illet (the column is determined by the cell) |
+| Y2–Y4 | independent |
+| Y1–Y3 | independent |
+| Y2–Y3 | independent |
+| Y3–Y4 | depends_on (Y3 is the setting in which Y4's separation is made into a structure) |
+
+Four seeds, no [H-aday], no bet to register. The batch is a reading, not a programme.
+
+## Base rate (AD6)
+
+Of the project's attempts to find a second dimension in the table itself (Z1–Z4, T1–T2, the ikinci-yön batch), none produced a statistic that survived; each ended in a one-dimensional reduction or in prior art. This batch ends the same way, and was expected to.
+
+## Arbiter
+
+author. No threshold is proposed, so none is needed. The numerical checks above are identities run in Python (ranges stated); they confirm arithmetic, not a hypothesis.
+
+## Source of refuted patterns
+
+Consulted: the discards and closed seeds of `kiyas-2026-12-13-iki-boyut.md`, `kiyas-2026-12-13-topoloji.md` and `kiyas-2026-12-13-pozitiflik.md`. No registry export was run.
