@@ -142,7 +142,7 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Test.** None designed.
 - **Tier.** [S].
 
-## Y9 [S]: a periodic table of the primes predicts behaviour from place, never place from behaviour (O1, from the owner)
+## Y9 [H] (was [S]; promoted by the owner on 2026-12-14): a periodic table of the primes predicts behaviour from place, never place from behaviour (O1, from the owner)
 
 - **The owner's intuition, on question 3 of Y8.** The periodic table has its shape because the elements were sorted by properties found on them (weight, numbers of protons and neutrons, ionisation). If the primes had such properties, sorting them might tell why each prime is where it is.
 - **What sorting the primes gives (counted, primes to 10⁷).**
@@ -169,6 +169,11 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
   - *What this does to the claim.* "Behaviour from place, never place from behaviour" survived the one refutation designed for it. It was tested on four attributes, one target, one resolution; a null is "below 0.0005 bits", and nothing is said about attributes not tried.
   - *What this does not do.* It does not touch question 3 of Y8. That a non-periodic attribute fails to move the next gap is what the known heuristics would lead one to expect (stated from general knowledge, not searched); the runs put a number on it and found no surprise.
   - *Tier.* Left at [S] here. The seed now has a refutation that was run and survived; whether that makes it a registry entry is the owner's decision, not this file's.
+- **Promotion, 2026-12-14: [S] → [H], decided by the owner.**
+  - *What is promoted.* The claim in the form KS-69 tested: once the column of p mod 210 is known, the Fermat quotients to bases 2 and 3 and the cubic character of 2 and 3 do not move the distribution of the next gap by 0.0005 bits or more.
+  - *What carries it.* One preregistered run in which all gates and predictions held (KS-69), after two runs whose instrument failed (KS-67, KS-68). Arbiter: runtime; protocol and code by the same author.
+  - *What is not promoted.* The general sentence "never place from behaviour". Four attributes, one range, one resolution, one target were tried; the general sentence stays a reading.
+  - *What would demote it.* A non-periodic attribute that shows a gain under the KS-69 instrument with its controls passing, on two disjoint ranges.
 
 ## Discards
 
