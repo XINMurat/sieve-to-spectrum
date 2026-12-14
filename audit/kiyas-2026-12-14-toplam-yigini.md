@@ -62,11 +62,27 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Breaking point.** A statement of logic, not of analysis: it says nothing about where the zeros are.
 - **Tier.** [S].
 
+## Y5 [S]: the 1 that places the primes is the additive one (O6, added after the figures)
+
+- **The owner's remark.** "Is it not the number 1 that says why the primes are where they are?" And: a product needs m copies of n, while a sum takes the *count* itself and adds it to n. For 3 and 5: 5 + 5 + 5 = 15 against 3 + 5 = 8. Is the gap between 15 and 8 tied to 5 − 3, or to 3 · 3 = 9?
+- **What the arithmetic says (checked numerically, m, n < 80).**
+  - Product against sum: mn − (m + n) = (m − 1)(n − 1) − 1. Here 15 − 8 = 7 = 2 · 4 − 1. So product minus sum, plus 1, is again a cell of the table: the one a step back along the diagonal. The gap between the two operations is the table shifted by one in each direction, and the shift is a 1.
+  - Product from sum and difference: 4mn = (m + n)² − (m − n)². Here 60 = 64 − 4. The sum 8 and the difference 2 together fix the product; neither does alone. This is Y2's polarisation again.
+  - Product against the square: mn − m² = m(n − m). Here 15 − 9 = 6 = 3 · 2. This is panel B of the first figure.
+  - The product is smaller than the sum exactly on the two edges (m = 1 or n = 1), equal only at (2, 2), larger everywhere else in the interior.
+- **Claim.** The number 1 does two jobs. As the multiplicative unit it gives the edge 1 × c, which puts every number in the table and distinguishes none. As the additive generator it is the step c → c + 1 that scans the heights. Which heights the interior misses is a question about the second job applied to a pattern built by the first: where one lands after adding 1 on a set laid out by multiplication.
+- **Illet.** The same element is the identity of one operation and the generator of the other. The identity mn − m − n + 1 = (m − 1)(n − 1) is that sentence in one line: the 1 is what turns the difference of a product and a sum back into a product.
+- **Breaking point.** This is Euclid's proof read as a picture (multiply the primes, add 1, none of them divides the result), and its quantitative form is the abc conjecture, which essay 11 already treats. It names the place of the difficulty; it does not move it. It also says nothing about the zeros.
+- **Prior art.** Not searched for this seed. Euclid and the abc conjecture are cited from general knowledge; the role of the unit in the F₁ programme is cited from memory only.
+- **Test.** None designed: the identities are identities, and the claim is a reading.
+- **Tier.** [S]: prior art not searched, no refutation designed.
+
 ## Discards
 
 - **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
 - **Gaussian curvature of the saddle as an arithmetic invariant.** It is −1/(1 + x² + y²)², the same for every table of a bilinear form, and it vanishes in log coordinates.
 - **Volume of the stack under the hyperbola as a new statistic.** It is Σ_{mn ≤ x} mn, a weighted divisor sum with generating series ζ(s − 1)². Same zeros, shifted; a 1D reduction in the sense of Z4.
+- **"The gap mn − (m + n) depends on m − n alone."** It does not: (3, 5) and (4, 6) have the same difference and gaps 7 and 14. The gap is (m − 1)(n − 1) − 1; the difference enters only together with the sum.
 - **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
 
 ## Symmetry
@@ -83,8 +99,12 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y1–Y3 | independent |
 | Y2–Y3 | independent |
 | Y3–Y4 | depends_on (Y3 is the setting in which Y4's separation is made into a structure) |
+| Y4–Y5 | shared_illet (the interaction of the two operations; Y5 names the element that carries it) |
+| Y2–Y5 | same_test (both rest on the polarisation identity, already checked) |
+| Y1–Y5 | independent |
+| Y3–Y5 | independent |
 
-Four seeds, no [H-aday], no bet to register. The batch is a reading, not a programme.
+Five seeds, no [H-aday], no bet to register. Y4 and Y5 are one premise seen twice. The batch is a reading, not a programme.
 
 ## Base rate (AD6)
 
