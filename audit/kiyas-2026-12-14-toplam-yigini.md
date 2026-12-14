@@ -31,6 +31,7 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 
 - `paper/fig/sekil_toplam_yigini.py` → `sekil-toplam-yigini-tr.png`: the stack (m copies of n), square plus excess, and the ruled surface with one fiber.
 - `paper/fig/sekil_asal_kontur.py` → `sekil-asal-kontur-tr.png`: the contour map in log coordinates with the cut mn ≤ 30, the same cut in three dimensions, and the projection of the interior columns onto the height axis. A height c ≤ N is prime exactly when no interior column (m, n ≥ 2) reaches it; the count of interior lattice points on the contour is d(c) − 2. This is the sieve of essay 01 §1 drawn as a shadow, not a new statement.
+- `paper/fig/sekil_carpim_toplam_kose.py` → `sekil-carpim-toplam-kose-tr.png` (for Y5): the 3 × 5 rectangle as interior plus one row plus one column minus the corner square, which is the 1 of mn − (m + n) + 1 = (m − 1)(n − 1); and the same identity in the table as a step rule: from (m − 1, n − 1) to (m, n) the value grows by m + n − 1, so every cell of one additive fiber receives the same diagonal step (checked for m, n < 80). A classical identity, drawn; not a new statement.
 
 ## Y1 [S]: the third axis is the graph of the table, and the rays are its rulings (O7)
 
