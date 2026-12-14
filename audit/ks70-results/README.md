@@ -90,3 +90,7 @@ The owner asked what p − 1 and p + 1 do at the zeros where the sum cancels. `p
 - Near 4000 the dips are broad and spill over the neighbours (4000 and 4002 read −0.024 and −0.037 beside 4001 at −0.033). The angle between the arrows of p and p + 1 at the highest zero is 24.8 radians at 101 and 0.6 at 4001.
 - This is the attribute of KS-70 seen at single points, not a second signal. It makes visible the guess recorded above for the 15 % kept far out: the sum no longer points at one number and still points at a neighbourhood. That remains a guess.
 
+## Correction, 2026-12-14, after KS-71
+
+Two lines above say that in the far band the sum "no longer points at one number and still points at a neighbourhood". KS-71 tested this. With the neighbourhood held fixed the attribute is higher at primes than at non-primes, so the sum does still point at the number, faintly, and that is most of the 15.6 %. The neighbourhood alone carries 0.014 to 0.019 bits against the zeros' 0.152. The earlier lines are left as written.
+
