@@ -102,6 +102,22 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Test.** None designed.
 - **Tier.** [S].
 
+## Y7 [S]: the drag as an absorbing medium; the strong force only through the primon gas (O1)
+
+- **The owner's question.** Can the widening gaps be read through viscosity, or through the strong nuclear force?
+- **Absorbing medium: holds, and breaks at a known constant.**
+  - *Illet.* Each prime p removes the fraction 1/p of what is left and the fractions multiply. A layered absorber does the same to light, and the transmission is e^(−τ) with optical depth τ. Here τ = Σ 1/p.
+  - *Measured (primes to 10⁷).* If the filters were independent, the product over p ≤ √x would give the density of primes near x. Product against the true density in (x/2, x]: 0.1203 against 0.1120 at 10⁴ (ratio 1.074), 0.0810 against 0.0739 at 10⁶ (1.095), 0.0696 against 0.0632 at 10⁷ (1.101). The ratio tends to 2e^(−γ) = 1.123, not to 1.
+  - *Breaking point.* The filters are not independent: the medium gives the order of magnitude and the wrong constant. This is the classical failure of the naive sieve heuristic, cited from general knowledge and not searched.
+- **Viscosity in the literal sense: no counterpart.** A viscous force is proportional to a velocity, and nothing here has one.
+- **Strong force, directly: surface resonance.**
+  - "A force that grows with distance" (confinement): the gaps grow, but they hold nothing together; nothing corresponds to quarks never being seen alone.
+  - The coupling falls like 1/ln of the energy and the prime density like 1/ln x: a logarithm appears in any process without a scale, so the shared cause is not specific to these two. The project discarded a like reading on 2026-12-12 (renormalisation flow: no fixed point and no flow equation could be named).
+- **Strong force, indirectly: an established bridge.** The primon gas (Julia 1990; Spector independently): non-interacting particles with energies ln p, whose partition function is ζ(s). The pole at s = 1 is a Hagedorn temperature, a notion from the physics of strongly interacting particles. Read from an encyclopedia page and search summaries; Julia's "Thermodynamic limit in number theory: Riemann–Beurling gases" (Physica A 203, 1994) was seen as a bibliographic record only. That Julia relates the continuation past that temperature to quark confinement is from a search summary and not checked against the paper.
+- **What it gives the owner's word.** In that picture the weight of a prime is ln p, and what gets harder as the numbers grow is the number of states reachable at a given energy. Nothing for the project to add.
+- **Test.** None designed.
+- **Tier.** [S].
+
 ## Discards
 
 - **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
@@ -109,6 +125,8 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Volume of the stack under the hyperbola as a new statistic.** It is Σ_{mn ≤ x} mn, a weighted divisor sum with generating series ζ(s − 1)². Same zeros, shifted; a 1D reduction in the sense of Z4.
 - **"The gap mn − (m + n) depends on m − n alone."** It does not: (3, 5) and (4, 6) have the same difference and gaps 7 and 14. The gap is (m − 1)(n − 1) − 1; the difference enters only together with the sum.
 - **"The sieve as a mechanical system with a moment of inertia", in the literal sense.** No illet: the factors 1 − 1/p multiply; no squared distance, no axis, no force. The owner's own meaning (gaps that widen as the numbers grow) is not discarded; it is the amendment to Y6.
+- **Viscosity, literally.** No velocity for the force to be proportional to (Y7).
+- **Confinement, and the 1/ln of the running coupling.** Surface resonance (Y7): no bound object, and the logarithm is generic.
 - **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
 
 ## Symmetry
@@ -134,8 +152,11 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y1–Y6 | independent |
 | Y2–Y6 | independent |
 | Y3–Y6 | independent |
+| Y6–Y7 | depends_on (Y7 reads the growing drag measured in Y6's amendment) |
+| Y3–Y7 | independent (both end in prior art, of different kinds) |
+| Y1–Y7, Y2–Y7, Y4–Y7, Y5–Y7 | independent |
 
-Six seeds, no [H-aday], no bet to register. Y4, Y5 and Y6 turn around one premise. The batch is a reading, not a programme.
+Seven seeds, no [H-aday], no bet to register. Y4, Y5 and Y6 turn around one premise; Y7 hangs on Y6. The batch is a reading, not a programme.
 
 ## Base rate (AD6)
 
