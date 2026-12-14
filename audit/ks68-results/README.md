@@ -72,3 +72,9 @@ Bits per prime on the test blocks. Registered range 3·10⁷ to 5·10⁷ (1,143,
 
 - F2 + F3 in the rerun has a net of +0.00122 with a shuffle spread of 0.00087; it is not above all its shuffles and does not "show a gain".
 - The instrument has now needed a correction twice (cell cost in KS-67, the shuffle here). A third protocol would register the within-class shuffle from the start.
+
+## Correction, 2026-12-14, after KS-69
+
+- The "further 0.063" bits for the gap before p in the Reading above was measured with the shuffle across all primes. KS-69, with the shuffle inside the base, measures 0.0016 bits for the same step on its own range. The gap before p is tied to the column in the same way as the cubic attributes. The earlier line is left as written.
+- The 0.280 for R210 over R30 carries the same artifact; KS-69 gives 0.248.
+
