@@ -141,6 +141,26 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Test.** None designed.
 - **Tier.** [S].
 
+## Y9 [S]: a periodic table of the primes predicts behaviour from place, never place from behaviour (O1, from the owner)
+
+- **The owner's intuition, on question 3 of Y8.** The periodic table has its shape because the elements were sorted by properties found on them (weight, numbers of protons and neutrons, ionisation). If the primes had such properties, sorting them might tell why each prime is where it is.
+- **What sorting the primes gives (counted, primes to 10⁷).**
+  - *Forbidden columns.* Arrange the numbers by their remainder mod 30. Primes above 5 fall in 8 of the 30 columns only (1, 7, 11, 13, 17, 19, 23, 29). A rule of structure, exact.
+  - *The allowed columns fill evenly.* Counts: 83 003, 83 104, 83 101, 83 077, 83 107, 83 010, 83 152, 83 022. They differ by less than two parts in a thousand.
+  - *The column fixes a property.* A prime is a sum of two squares exactly when it is 1 mod 4 (checked for primes below 5000; Fermat's theorem).
+  - *A persistent lean.* Primes that are 3 mod 4 lead those that are 1 mod 4 at 99.95 % of the integers up to 10⁷; the final counts are 332 398 against 332 180.
+  - *Neighbours repel.* After a prime ending in 1 the next prime ends in 1 28 312 times, in 3 51 623 times, in 7 53 322 times, in 9 32 846 times.
+  - *Patterns have predictable frequencies.* Twin primes to 10⁷: 58 980 counted; the Hardy–Littlewood formula gives 58 755 (twin constant 0.66016, computed here from the primes to 10⁶).
+- **Claim.** Sorting works in one direction. Given a prime, its column tells how it behaves; given a column, nothing tells which of its numbers are prime. The table says exactly where primes cannot be, very well how often they occur, and not where.
+- **Illet.** A property that depends on p through a remainder is periodic in p, which is the sense in which Mendeleev's table is periodic in the atomic number. The periodic table also runs backwards (a gap in it predicted an element) because every cell is occupied by exactly one element; a residue class is occupied by infinitely many numbers of which a thinning fraction are prime.
+- **Breaking point.**
+  - The comparison with Mendeleev fails at the prediction of members: no column predicts its next prime.
+  - Everything counted above is known. The lean is Chebyshev's bias (Rubinstein and Sarnak, Experimental Mathematics 3 (1994); a later survey gives the logarithmic density of the 3-mod-4 lead as about 0.9959, a different measure from the plain 99.95 % counted here). The repulsion of last digits is Lemke Oliver and Soundararajan, arXiv:1603.03720 (PNAS 2016). The twin count is the Hardy–Littlewood conjecture, not a theorem.
+  - That the column rule has a reason (how a prime splits in another number system is fixed by its residue class: reciprocity laws), and that for richer properties the rule stops being periodic and is answered by frequencies (Chebotarev; the Langlands programme), is stated from general knowledge and was not searched.
+- **Prior art (searched 2026-12-14; search summaries only).** The two papers above; the Rubinstein–Sarnak text itself was not seen.
+- **What is left for the project.** One table of this kind is already in the repository: the Fermat quotient table of `kiyas-2026-12-13-fermat-tablosu.md`. Whether several such attributes taken together narrow the place of a prime beyond its density is a question this seed raises and does not design a test for.
+- **Tier.** [S]: no refutation designed; the measurements are reproductions.
+
 ## Discards
 
 - **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
@@ -151,6 +171,7 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Viscosity, literally.** No velocity for the force to be proportional to (Y7).
 - **Confinement, and the 1/ln of the running coupling.** Surface resonance (Y7): no bound object, and the logarithm is generic.
 - **"A prime is the edge of a light cone" as geometry.** No metric and no fixed dimension to give the cone an opening angle (Y8). Kept only as the order-theoretic cone.
+- **"Sort by enough properties and the positions follow."** No illet: every property found so far is read off from the prime, so it cannot say which number is one (Y9).
 - **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
 
 ## Symmetry
@@ -184,8 +205,11 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y1–Y8 | same_test (the cone of n is the ruling of Y1) |
 | Y7–Y8 | same_test (the covered fraction is the product measured in Y7) |
 | Y2–Y8, Y3–Y8, Y5–Y8 | independent |
+| Y8–Y9 | depends_on (Y9 is an attempt at question 3 of Y8) |
+| Y7–Y9 | shared_illet (density without position: the medium of Y7 and the even columns of Y9) |
+| Y1–Y9, Y2–Y9, Y3–Y9, Y4–Y9, Y5–Y9, Y6–Y9 | independent |
 
-Eight seeds, no [H-aday], no bet to register. Y4, Y5, Y6 and Y8 turn around one premise; Y7 hangs on Y6. All eight restate question 2 of Y8 in different pictures; none touches question 3. The batch is a reading, not a programme.
+Nine seeds, no [H-aday], no bet to register. Y4, Y5, Y6 and Y8 turn around one premise; Y7 hangs on Y6. Y1 to Y8 restate question 2 of Y8 in different pictures. Y9 is the only one that reaches towards question 3, and what it reaches is the known part: frequencies, not places. The batch is a reading, not a programme.
 
 ## Base rate (AD6)
 
