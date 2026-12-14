@@ -78,12 +78,32 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Test.** None designed: the identities are identities, and the claim is a reading.
 - **Tier.** [S]: prior art not searched, no refutation designed.
 
+## Y6 [S]: the sieve has a memory and a fixed origin (O4, from the owner's first notes)
+
+- **The owner's remark.** When they first studied the primes they saw the sieve of Eratosthenes as something like an equation of motion: each prime cancels its multiples and so resists the advance along the numbers, "like inertia, or rather a moment of inertia". For that reason the primes have to be counted from 1 and cannot be started anywhere. The remark became the set expression P = A \ (A × A) on A = {2, 3, …, N}, written with *multiples* instead of *division*, because division felt ambiguous.
+- **What the arithmetic says (checked numerically).**
+  - *The origin is part of the definition.* With A = {k, …, N} the gaps A \ (A × A) are the primes only for k = 2. For N = 400: k = 2 gives 78 gaps, all prime; k = 3 gives 124, of which 47 are not prime (4, 6, 8, 10, 14, …); k = 4 gives 157, 81 not prime; k = 10 gives 280, 206 not prime.
+  - *Which numbers become gaps.* n is a gap of {k, …, N} exactly when its largest divisor not exceeding √n is below k, that is, when n has no factorisation with both factors ≥ k. Checked for k = 2, 3, 4, 5, 10 and N = 400.
+  - *Starting late breaks unique factorisation.* For k = 3 the numbers 3, 4, 6, 8 are all gaps and 24 = 3 · 8 = 4 · 6. This is the distinction of `paper/tr/iki-lif.md` §2 (irreducible is not prime), reached by moving the start instead of changing the progression.
+  - *The sieve needs its past.* To sieve the interval 1000…1060 one needs every prime up to 31, eleven of them; with those the survivors are exactly the primes of the interval. The memory reaches back to √n, not to n.
+- **Claim.** The sieve is a process with memory and a fixed origin: what happens at n depends on what was kept below √n, and shifting the origin changes the set of survivors and the arithmetic they obey.
+- **Illet.** Divisibility is defined by multiples (b = a·k for some k), so the gaps of a set are decided by which smaller elements the set holds. Remove the small elements and their multiples are no longer cancelled.
+- **On "multiples, not division".** The choice is the standard one. Division is not a total operation on the integers; "a divides b" is itself defined through a multiple. The sieve uses multiplication only and trial division asks for a remainder; both give the same set.
+- **Breaking point.**
+  - The "equation of motion with memory" has an established form: the Buchstab function ω(u), which counts numbers without small prime factors, satisfies the delay equation (uω(u))′ = ω(u − 1), and the Dickman function ρ(u), for numbers without large ones, satisfies uρ′(u) + ρ(u − 1) = 0. The seed adds nothing to these.
+  - "Moment of inertia" has no illet that could be named. The resistance of a prime is the factor 1 − 1/p and the factors multiply, which is a filter or a friction; nothing here is weighted by a squared distance from an axis. The word is kept as the owner's, not as a claim.
+  - That the origin matters is a statement about the definition, not about where the primes fall.
+- **Prior art (searched 2026-12-14; search summaries and encyclopedia pages only).** Buchstab 1937 and the Dickman function as above; Cheer and Goldston, "A differential delay equation arising from the sieve of Eratosthenes", Math. Comp. 1990, seen as a title in a reference list and not read. Sets of the form {k, k + 1, …} under multiplication were not searched.
+- **Test.** None designed.
+- **Tier.** [S].
+
 ## Discards
 
 - **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
 - **Gaussian curvature of the saddle as an arithmetic invariant.** It is −1/(1 + x² + y²)², the same for every table of a bilinear form, and it vanishes in log coordinates.
 - **Volume of the stack under the hyperbola as a new statistic.** It is Σ_{mn ≤ x} mn, a weighted divisor sum with generating series ζ(s − 1)². Same zeros, shifted; a 1D reduction in the sense of Z4.
 - **"The gap mn − (m + n) depends on m − n alone."** It does not: (3, 5) and (4, 6) have the same difference and gaps 7 and 14. The gap is (m − 1)(n − 1) − 1; the difference enters only together with the sum.
+- **"The sieve as a mechanical system with a moment of inertia."** No illet (see Y6): the factors 1 − 1/p multiply; no squared distance, no axis.
 - **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
 
 ## Symmetry
@@ -104,8 +124,13 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y2–Y5 | same_test (both rest on the polarisation identity, already checked) |
 | Y1–Y5 | independent |
 | Y3–Y5 | independent |
+| Y5–Y6 | shared_illet (the additive start: Y5 names the step, Y6 shows that its origin cannot be moved) |
+| Y4–Y6 | independent |
+| Y1–Y6 | independent |
+| Y2–Y6 | independent |
+| Y3–Y6 | independent |
 
-Five seeds, no [H-aday], no bet to register. Y4 and Y5 are one premise seen twice. The batch is a reading, not a programme.
+Six seeds, no [H-aday], no bet to register. Y4, Y5 and Y6 turn around one premise. The batch is a reading, not a programme.
 
 ## Base rate (AD6)
 
