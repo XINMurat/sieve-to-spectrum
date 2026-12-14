@@ -69,3 +69,8 @@ Slopes of log(−λ_min) against log Δu over 10⁻⁵ to 10⁻³: 1.007, 1.002,
 - A theorem at work (seed W4). The form is positive exactly when the zeros it sees are on the line; moving a prime moves the zeros. That a move is detected says the form is sensitive, not why the true places make it positive.
 - The pinning uses all the other primes. Nothing here places a prime from less.
 - One window, one band, double precision. No literature search was made for this run.
+
+## Figure
+
+`paper/fig/sekil_ks73.py` → `sekil-ks73-tr.png`, drawn from `results.json` without recomputing anything: the fall of the smallest eigenvalue against the size of the move for the four primes, with the tolerance; the same divided by w·Ω·Δu; and the cost of moving each prime by one and by two units, in multiples of the tolerance.
+
