@@ -79,3 +79,8 @@ The predicted cost is c(m)·w with c(m) = 2·cos(π/(m + 1)) and m = ⌊L/log x�
 - Nothing about why the form is positive, and nothing about the primes: a property of a finite window.
 - The chain argument is a pencil derivation, confirmed here numerically at one window and one band. No literature search was made; a statement this simple about a truncated convolution is likely known.
 - Author of both explanations, the protocol and the code is the same.
+
+## Figure
+
+`paper/fig/sekil_ks74.py` → `sekil-ks74-tr.png`, drawn from `results.json` without recomputing anything: a sketch of how many pieces a distance log x apart fit in the window; the measured cost against the number of blocks with the curve 2·cos(π/(m + 1)); and the two explanations' values for 102 beside the measured 102 and 101.
+
