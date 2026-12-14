@@ -118,6 +118,28 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Test.** None designed.
 - **Tier.** [S].
 
+## Y8 [S]: three questions, and the primes as the edges between cones (O5, from the owner)
+
+- **The owner's question.** Are we looking for what makes the primes, or the reverse: how the primes make the other numbers?
+- **Three questions, of which one is open.**
+  1. *How do the primes make the other numbers?* Settled: every number is a product of primes in one way. The Euler product is this sentence as a formula.
+  2. *What makes the primes?* Settled as a definition: nothing makes a prime; an absence defines it. It is a height that the products of smaller numbers do not reach, met while stepping by +1 from 2 (Y5, Y6).
+  3. *Why at those places?* Open, and the project's question. The explicit formula turns the places of the primes into the Riemann zeros and back, so "what fixes the places" has an answer (the zeros) that moves the question one level down: what makes the zeros, and what keeps them on one line.
+- **The owner's picture.** Every number has a boundary. Joined with others it has a wider one; multiplication widens it by the numbers inside. The places that let one pass between these structures are empty: they are the boundaries of the boundaries, and they are called primes. "Like a light cone: as one advances more sources are added and the cone widens, and the gap between two cones is a prime."
+- **What the picture is, exactly (checked numerically).**
+  - *The cone of n is its set of multiples.* In the table it is the row of n, the ray of Y1.
+  - *The gaps are the sources.* Advance from 2; whenever a point is covered by no earlier cone, make it a source. Up to 10⁶ this makes 168 sources below 1000, all prime, and leaves 78 498 points uncovered, which is π(10⁶). The cones cover 50 % after one source, 66.7 % after two, 77.1 % after four, 84.2 % after ten, 92.2 % after all 168.
+  - *The past of a number.* Read divisibility as the order: the past of n is its divisors, its future its multiples. A number is prime exactly when its past is {1} (checked to 2000). This is the same sentence as "the primes have to be counted from 1" in Y6.
+- **Claim.** The picture is the sieve of Eratosthenes with the roles named: a cone is a set of multiples, a source is a prime, and a point outside every earlier cone becomes the next source. It answers question 2 and stops there.
+- **Illet.** Divisibility is a partial order, and in a partial order "cone" has an exact meaning (everything above a point). Light cones are the cones of the causal order; multiples are the cones of the divisibility order.
+- **Breaking point.**
+  - A light cone lives in a space of fixed dimension and widens at a fixed rate. The divisibility order has one independent direction for each prime, so its cones open in infinitely many directions and no finite picture holds them.
+  - "The gap between two cones" needs the points laid out on a line, and the line is the additive order, which the divisibility order does not contain. Where the uncovered points fall is question 3; the picture shows them and does not place them. This is Y4 again.
+  - The topology of this order was already tried: the Björner complex of `kiyas-2026-12-13-topoloji.md`, closed by prior art.
+- **Prior art.** Not searched for this seed. The divisibility order and its cones are textbook material, cited from general knowledge.
+- **Test.** None designed.
+- **Tier.** [S].
+
 ## Discards
 
 - **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
@@ -127,6 +149,7 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **"The sieve as a mechanical system with a moment of inertia", in the literal sense.** No illet: the factors 1 − 1/p multiply; no squared distance, no axis, no force. The owner's own meaning (gaps that widen as the numbers grow) is not discarded; it is the amendment to Y6.
 - **Viscosity, literally.** No velocity for the force to be proportional to (Y7).
 - **Confinement, and the 1/ln of the running coupling.** Surface resonance (Y7): no bound object, and the logarithm is generic.
+- **"A prime is the edge of a light cone" as geometry.** No metric and no fixed dimension to give the cone an opening angle (Y8). Kept only as the order-theoretic cone.
 - **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
 
 ## Symmetry
@@ -155,8 +178,13 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y6–Y7 | depends_on (Y7 reads the growing drag measured in Y6's amendment) |
 | Y3–Y7 | independent (both end in prior art, of different kinds) |
 | Y1–Y7, Y2–Y7, Y4–Y7, Y5–Y7 | independent |
+| Y6–Y8 | shared_illet (a prime is what has only 1 below it; Y6 says it as an origin, Y8 as a past) |
+| Y4–Y8 | shared_illet (the additive line is what the multiplicative order does not contain) |
+| Y1–Y8 | same_test (the cone of n is the ruling of Y1) |
+| Y7–Y8 | same_test (the covered fraction is the product measured in Y7) |
+| Y2–Y8, Y3–Y8, Y5–Y8 | independent |
 
-Seven seeds, no [H-aday], no bet to register. Y4, Y5 and Y6 turn around one premise; Y7 hangs on Y6. The batch is a reading, not a programme.
+Eight seeds, no [H-aday], no bet to register. Y4, Y5, Y6 and Y8 turn around one premise; Y7 hangs on Y6. All eight restate question 2 of Y8 in different pictures; none touches question 3. The batch is a reading, not a programme.
 
 ## Base rate (AD6)
 
