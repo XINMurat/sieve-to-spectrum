@@ -78,12 +78,55 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Test.** None designed: the identities are identities, and the claim is a reading.
 - **Tier.** [S]: prior art not searched, no refutation designed.
 
+## Y6 [S]: the sieve has a memory and a fixed origin (O4, from the owner's first notes)
+
+- **The owner's remark.** When they first studied the primes they saw the sieve of Eratosthenes as something like an equation of motion: each prime cancels its multiples and so resists the advance along the numbers, "like inertia, or rather a moment of inertia". For that reason the primes have to be counted from 1 and cannot be started anywhere. The remark became the set expression P = A \ (A × A) on A = {2, 3, …, N}, written with *multiples* instead of *division*, because division felt ambiguous.
+- **What the arithmetic says (checked numerically).**
+  - *The origin is part of the definition.* With A = {k, …, N} the gaps A \ (A × A) are the primes only for k = 2. For N = 400: k = 2 gives 78 gaps, all prime; k = 3 gives 124, of which 47 are not prime (4, 6, 8, 10, 14, …); k = 4 gives 157, 81 not prime; k = 10 gives 280, 206 not prime.
+  - *Which numbers become gaps.* n is a gap of {k, …, N} exactly when its largest divisor not exceeding √n is below k, that is, when n has no factorisation with both factors ≥ k. Checked for k = 2, 3, 4, 5, 10 and N = 400.
+  - *Starting late breaks unique factorisation.* For k = 3 the numbers 3, 4, 6, 8 are all gaps and 24 = 3 · 8 = 4 · 6. This is the distinction of `paper/tr/iki-lif.md` §2 (irreducible is not prime), reached by moving the start instead of changing the progression.
+  - *The sieve needs its past.* To sieve the interval 1000…1060 one needs every prime up to 31, eleven of them; with those the survivors are exactly the primes of the interval. The memory reaches back to √n, not to n.
+- **Claim.** The sieve is a process with memory and a fixed origin: what happens at n depends on what was kept below √n, and shifting the origin changes the set of survivors and the arithmetic they obey.
+- **Illet.** Divisibility is defined by multiples (b = a·k for some k), so the gaps of a set are decided by which smaller elements the set holds. Remove the small elements and their multiples are no longer cancelled.
+- **On "multiples, not division".** The choice is the standard one. Division is not a total operation on the integers; "a divides b" is itself defined through a multiple. The sieve uses multiplication only and trial division asks for a remainder; both give the same set.
+- **Breaking point.**
+  - The "equation of motion with memory" has an established form: the Buchstab function ω(u), which counts numbers without small prime factors, satisfies the delay equation (uω(u))′ = ω(u − 1), and the Dickman function ρ(u), for numbers without large ones, satisfies uρ′(u) + ρ(u − 1) = 0. The seed adds nothing to these.
+  - "Moment of inertia" has no illet that could be named. The resistance of a prime is the factor 1 − 1/p and the factors multiply, which is a filter or a friction; nothing here is weighted by a squared distance from an axis. The word is kept as the owner's, not as a claim.
+  - That the origin matters is a statement about the definition, not about where the primes fall.
+- **Amendment (2026-12-14, after the owner explained the word).** By "inertia" the owner meant this: the primes are the stepping stones one can land on, the composites are the gaps between them, and as the numbers grow the gaps widen, so the motion gets harder. Read that way the analogy has an illet that can be named, and the second breaking point above was written against a reading the owner did not intend. It is left in place and corrected here.
+  - *Measured (primes to 10⁷).* The mean gap between consecutive primes in [x, 2x] is 4.90, 7.39, 9.68, 11.92, 14.20 for x = 10², 10³, 10⁴, 10⁵, 10⁶, against ln(1.44x) = 4.97, 7.27, 9.57, 11.88, 14.18. The step grows like the logarithm: this is the prime number theorem read as a speed, dπ/dx ≈ 1/ln x.
+  - *The resistance adds up prime by prime.* The fraction of numbers that survive the primes up to x is Π(1 − 1/p) = 0.1203, 0.0609, 0.0406, 0.0348 at x = 10², 10⁴, 10⁶, 10⁷; multiplied by ln x it gives 0.554, 0.561, 0.5614, 0.5615, which is e^(−γ) = 0.5615 (Mertens). Each prime adds its own 1/p to the drag, and the sum of those grows like ln ln x.
+  - *The largest gap grows faster than the mean.* Up to 10², 10³, 10⁴, 10⁵, 10⁶ it is 8, 20, 36, 72, 114, against ln² x = 21, 48, 85, 133, 191. That it stays of order ln² x is Cramér's conjecture, cited from general knowledge and not searched.
+  - *Where the analogy stops.* The slowing depends on the ruler. In u = ln x, where the project measures, the primes get denser, not sparser (about e^u/u per unit of u). And a drag that grows like ln x is a medium that thickens, not a mass: nothing here plays the part of a force that the inertia would resist. So "resistance that grows with distance" holds; "inertia" in the mechanical sense still has no counterpart.
+- **Prior art (searched 2026-12-14; search summaries and encyclopedia pages only).** Buchstab 1937 and the Dickman function as above; Cheer and Goldston, "A differential delay equation arising from the sieve of Eratosthenes", Math. Comp. 1990, seen as a title in a reference list and not read. Sets of the form {k, k + 1, …} under multiplication were not searched.
+- **Test.** None designed.
+- **Tier.** [S].
+
+## Y7 [S]: the drag as an absorbing medium; the strong force only through the primon gas (O1)
+
+- **The owner's question.** Can the widening gaps be read through viscosity, or through the strong nuclear force?
+- **Absorbing medium: holds, and breaks at a known constant.**
+  - *Illet.* Each prime p removes the fraction 1/p of what is left and the fractions multiply. A layered absorber does the same to light, and the transmission is e^(−τ) with optical depth τ. Here τ = Σ 1/p.
+  - *Measured (primes to 10⁷).* If the filters were independent, the product over p ≤ √x would give the density of primes near x. Product against the true density in (x/2, x]: 0.1203 against 0.1120 at 10⁴ (ratio 1.074), 0.0810 against 0.0739 at 10⁶ (1.095), 0.0696 against 0.0632 at 10⁷ (1.101). The ratio tends to 2e^(−γ) = 1.123, not to 1.
+  - *Breaking point.* The filters are not independent: the medium gives the order of magnitude and the wrong constant. This is the classical failure of the naive sieve heuristic, cited from general knowledge and not searched.
+- **Viscosity in the literal sense: no counterpart.** A viscous force is proportional to a velocity, and nothing here has one.
+- **Strong force, directly: surface resonance.**
+  - "A force that grows with distance" (confinement): the gaps grow, but they hold nothing together; nothing corresponds to quarks never being seen alone.
+  - The coupling falls like 1/ln of the energy and the prime density like 1/ln x: a logarithm appears in any process without a scale, so the shared cause is not specific to these two. The project discarded a like reading on 2026-12-12 (renormalisation flow: no fixed point and no flow equation could be named).
+- **Strong force, indirectly: an established bridge.** The primon gas (Julia 1990; Spector independently): non-interacting particles with energies ln p, whose partition function is ζ(s). The pole at s = 1 is a Hagedorn temperature, a notion from the physics of strongly interacting particles. Read from an encyclopedia page and search summaries; Julia's "Thermodynamic limit in number theory: Riemann–Beurling gases" (Physica A 203, 1994) was seen as a bibliographic record only. That Julia relates the continuation past that temperature to quark confinement is from a search summary and not checked against the paper.
+- **What it gives the owner's word.** In that picture the weight of a prime is ln p, and what gets harder as the numbers grow is the number of states reachable at a given energy. Nothing for the project to add.
+- **Test.** None designed.
+- **Tier.** [S].
+
 ## Discards
 
 - **"The surface is a topological map with holes at the primes."** No illet. The surface is a graph over the plane and has no holes; the complex whose holes do count something is Björner's, and that was closed on 2026-12-13.
 - **Gaussian curvature of the saddle as an arithmetic invariant.** It is −1/(1 + x² + y²)², the same for every table of a bilinear form, and it vanishes in log coordinates.
 - **Volume of the stack under the hyperbola as a new statistic.** It is Σ_{mn ≤ x} mn, a weighted divisor sum with generating series ζ(s − 1)². Same zeros, shifted; a 1D reduction in the sense of Z4.
 - **"The gap mn − (m + n) depends on m − n alone."** It does not: (3, 5) and (4, 6) have the same difference and gaps 7 and 14. The gap is (m − 1)(n − 1) − 1; the difference enters only together with the sum.
+- **"The sieve as a mechanical system with a moment of inertia", in the literal sense.** No illet: the factors 1 − 1/p multiply; no squared distance, no axis, no force. The owner's own meaning (gaps that widen as the numbers grow) is not discarded; it is the amendment to Y6.
+- **Viscosity, literally.** No velocity for the force to be proportional to (Y7).
+- **Confinement, and the 1/ln of the running coupling.** Surface resonance (Y7): no bound object, and the logarithm is generic.
 - **A fixed-height third axis.** Taking logarithms does this (log mn = log m + log n) and returns the explicit formula, which the project already measures.
 
 ## Symmetry
@@ -104,8 +147,16 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y2–Y5 | same_test (both rest on the polarisation identity, already checked) |
 | Y1–Y5 | independent |
 | Y3–Y5 | independent |
+| Y5–Y6 | shared_illet (the additive start: Y5 names the step, Y6 shows that its origin cannot be moved) |
+| Y4–Y6 | independent |
+| Y1–Y6 | independent |
+| Y2–Y6 | independent |
+| Y3–Y6 | independent |
+| Y6–Y7 | depends_on (Y7 reads the growing drag measured in Y6's amendment) |
+| Y3–Y7 | independent (both end in prior art, of different kinds) |
+| Y1–Y7, Y2–Y7, Y4–Y7, Y5–Y7 | independent |
 
-Five seeds, no [H-aday], no bet to register. Y4 and Y5 are one premise seen twice. The batch is a reading, not a programme.
+Seven seeds, no [H-aday], no bet to register. Y4, Y5 and Y6 turn around one premise; Y7 hangs on Y6. The batch is a reading, not a programme.
 
 ## Base rate (AD6)
 
