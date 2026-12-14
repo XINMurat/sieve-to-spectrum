@@ -161,6 +161,14 @@ Multiplication is repeated addition, so the table can be drawn with a third axis
 - **Prior art (searched 2026-12-14; search summaries only).** The two papers above; the Rubinstein–Sarnak text itself was not seen.
 - **What is left for the project.** One table of this kind is already in the repository: the Fermat quotient table of `kiyas-2026-12-13-fermat-tablosu.md`. Whether several such attributes taken together narrow the place of a prime beyond its density is a question this seed raises and does not design a test for.
 - **Tier.** [S]: no refutation designed; the measurements are reproductions.
+- **Amendment, 2026-12-14, later the same day: the question above was tested.** The lines above are left as written.
+  - *Form of the test.* "Narrow the place" was made measurable as the gain in bits, on held-out primes, in predicting the gap to the next prime when an attribute of p is added to its column mod 210. Three preregistered runs: `ks67-protocol-2026-12-14.md`, `ks68-protocol-2026-12-14.md`, `ks69-protocol-2026-12-14.md`, each with a results page beside it.
+  - *KS-67 (10⁷ to 3·10⁷).* The planted gate failed: it read raw gains, which include the cost of extra cells. No prediction read.
+  - *KS-68 (3·10⁷ to 5·10⁷).* The Fermat quotients showed no gain, as predicted. The cubic attributes showed 0.007 bits and that prediction is recorded as failed; a post-hoc diagnostic traced the gain to a shuffle that broke the tie between attribute and column.
+  - *KS-69 (7·10⁷ to 9·10⁷), shuffles inside the column.* Five gates passed, all predictions held. Of the 4.38 bits of the next gap, the columns mod 30 and mod 210 remove 1.15; the gap before p removes 0.0016; the Fermat quotients to bases 2 and 3 and the cubic character of 2 and 3 (whether the base is a cube mod p) remove nothing above 0.0005. A planted 0.003 bits with the structure of the cubic attributes was seen, and an empty attribute of that structure showed nothing.
+  - *What this does to the claim.* "Behaviour from place, never place from behaviour" survived the one refutation designed for it. It was tested on four attributes, one target, one resolution; a null is "below 0.0005 bits", and nothing is said about attributes not tried.
+  - *What this does not do.* It does not touch question 3 of Y8. That a non-periodic attribute fails to move the next gap is what the known heuristics would lead one to expect (stated from general knowledge, not searched); the runs put a number on it and found no surprise.
+  - *Tier.* Left at [S] here. The seed now has a refutation that was run and survived; whether that makes it a registry entry is the owner's decision, not this file's.
 
 ## Discards
 
@@ -211,6 +219,8 @@ Y4 cuts against the batch and against the question as asked. Y1 and Y2 both end 
 | Y1–Y9, Y2–Y9, Y3–Y9, Y4–Y9, Y5–Y9, Y6–Y9 | independent |
 
 Nine seeds, no [H-aday], no bet to register. Y4, Y5, Y6 and Y8 turn around one premise; Y7 hangs on Y6. Y1 to Y8 restate question 2 of Y8 in different pictures. Y9 is the only one that reaches towards question 3, and what it reaches is the known part: frequencies, not places. The batch is a reading, not a programme.
+
+Added later on 2026-12-14: Y9 did become a bet. It was registered and run as KS-67, KS-68 and KS-69 (see the amendment under Y9). The sentence "no bet to register" was true when written.
 
 ## Base rate (AD6)
 
