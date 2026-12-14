@@ -64,3 +64,8 @@ Primes between 7·10⁷ and 9·10⁷; 549,890 train, 549,000 test; 51 gap classe
 
 - R210 over R30 fell from 0.280 (KS-68, shuffle across all primes) to 0.248 here. The raw gains are the same (0.246 and 0.244); the shuffled mean moved from −0.033 to -0.004. KS-68's net for this step carried the same artifact, at a size that changed no verdict.
 - F2 + F3 has a net of -0.00050: as far below zero as the floor is above it, with a shuffle spread of 0.00090. With 12 288 cells this step is the noisiest of the instrument.
+
+## Figure
+
+`paper/fig/sekil_ks69.py` → `sekil-ks69-tr.png`, drawn from the result files of KS-68 and KS-69 without recomputing anything: what removes the uncertainty of the next gap; the net gain of each attribute added to the column, with the spread of its shuffles and the floor; and the same steps under the two shuffles.
+
