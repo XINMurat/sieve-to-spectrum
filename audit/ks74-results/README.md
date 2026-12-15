@@ -84,3 +84,7 @@ The predicted cost is c(m)·w with c(m) = 2·cos(π/(m + 1)) and m = ⌊L/log x�
 
 `paper/fig/sekil_ks74.py` → `sekil-ks74-tr.png`, drawn from `results.json` without recomputing anything: a sketch of how many pieces a distance log x apart fit in the window; the measured cost against the number of blocks with the curve 2·cos(π/(m + 1)); and the two explanations' values for 102 beside the measured 102 and 101.
 
+## Added on 2026-12-15: why the bound is reached
+
+The first post-hoc observation above ("Not explained") was tested in KS-75. The functions that reach the bound are free on an interval of length ℓ = L − (m − 1)·log x, about 12.7·ℓ of them at this band, and the true form occupies about nineteen directions. The bound is reached once ℓ passes about 1 and missed below it; the shortest ℓ in this run was 1.39. See `../ks75-results/README.md`.
+
