@@ -90,3 +90,8 @@ Protocol: `../ks75-protocol-2026-12-15.md` (committed before the code, b1e8a9f).
 - About the instrument: how many test functions a window holds against how many directions the true form occupies there. The rank 19 is the zeros below the band; nothing about why they are where they are.
 - One window, one band. The argument says the crossing scales as (zeros in the band)/(band/π); not tested.
 - The prolate argument is from memory; no literature search was made.
+
+## Figure
+
+`paper/fig/sekil_ks75.py` → `sekil-ks75-tr.png`, drawn from `results.json` without recomputing anything: a sketch of the free interval for a long and a short case; the distance from the bound against ℓ, with and without the true form, at two and three blocks; and the degeneracy of the smallest eigenvalue against the line 12.7·ℓ − 19. Values below 10⁻¹³ are drawn at 10⁻¹³; the two solid curves sit at different heights there because of rounding, not because of the form.
+
