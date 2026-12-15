@@ -69,3 +69,7 @@ Slope of ln C against L over the five windows: 0.287. Between neighbouring windo
 - One band, five windows. Whether the long-window regime continues as e^{L/2} beyond log 10⁶ is not known.
 - The comparison with KS-79 is between two instruments with separately chosen tolerances.
 - Nothing about why the form is positive.
+
+## Figure
+
+`paper/fig/sekil_ks82.py` → `sekil-ks82-tr.png`. Eigenvalues are read from the result files of KS-82, KS-73 and KS-78; the form is not recomputed. Three panels: −λ_min against |η| for stretching, compressing and pure translation, with the instrument's tolerance and the point where the extended line meets it; the constant C against the window, with a line of slope e^{L/2} through the last point; and the smallest movement the form detects for three kinds of movement. The thresholds in the third panel are one division of stored numbers: 10⁻⁶ divided by −λ_min/movement at the smallest stored movement (KS-73 for single primes, KS-82 for all primes). For KS-78's compensated set the plotted value, 0.03, is the largest movement that went undetected, a lower bound and not a threshold.
