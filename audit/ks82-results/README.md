@@ -52,7 +52,7 @@ Slope of ln C against L over the five windows: 0.287. Between neighbouring windo
 ## Reading
 
 - **A uniform stretch is not a free direction.** KS-78 found a thousand primes movable together without a trace. Moving *all* primes by the same amount is the opposite case: the form answers at first order, in both directions alike, over seven decades of η.
-- **It is the sharpest response measured in this line.** At the full window −λ_min = 850·|η|. Extrapolating the straight line, the tolerance 10⁻⁶ is reached at η ≈ 1.2e-09; the smallest η run, 10⁻⁸, is already eight times over it. Moving one prime (KS-73) needed a displacement of 10⁻⁷ to 10⁻⁶ in the logarithm to be seen; here a stretch a hundred to a thousand times smaller is seen.
+- **It is the sharpest response measured in this line.** At the full window −λ_min = 850·|η|. Extrapolating the straight line, the tolerance 10⁻⁶ is reached at η ≈ 1.2e-09; the smallest η run, 10⁻⁸, is already eight times over it. Moving one prime (KS-73) needed a displacement between about 4·10⁻⁸ (for 101) and 8·10⁻⁷ (for 100 003) in the logarithm to be seen, from the ratios stored there; here a stretch thirty to several hundred times smaller is seen.
 - **The reason, as the protocol argued:** the zeros do not object to a uniform movement; the smooth terms do, because they stay where they were. The form is here measuring the fit between the primes and the smooth terms, that is between the primes and the grid of the ordinary integers.
 - **Compared with KS-79's gap horizon.** With tolerance 0.01 the gap criterion up to 10⁶ needs η below 10⁻⁸. The form at this window, with its own tolerance, sees 10⁻⁹. The two are of the same order here; that is a coincidence of two chosen tolerances and not a law (see P5).
 
