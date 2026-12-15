@@ -89,3 +89,7 @@ and the ten smallest:
 - Prior art not searched; the distribution of b over composites may be known.
 - Two scales that agree to 0.69 are not one scale. Whether a single quantity underlies both was not found.
 - An exact scale of composites with the primes at b = 1. No formula for the primes; nothing about the zeros or the form.
+
+## Figure
+
+`paper/fig/sekil_ks81.py` → `sekil-ks81-tr.png`. b(n) and KS-80's robustness are read from the result files and not recomputed; only the class of each number (squarefree or not, twice a prime or not) and its binary digits are derived from n in the script. Three panels: b(n) for every composite up to 2000, coloured by whether a prime factor is repeated, with 1022 and 1028 marked; b(n) against KS-80's robustness; and, for the 167 numbers that are twice a prime, b(n) against the number of ones in the binary expansion, with n below 200 drawn hollow. In that last panel the low value 0.40 belongs to n = 6; among n ≥ 200 the upper edge falls steadily as the number of ones grows.
