@@ -94,3 +94,7 @@ Step d = 1 + η. F1 starts at 2; F2 is the integers from 2 on, stretched by d.
 - Two families. Other ways of moving start and step together were not tried.
 - Prior art not searched.
 - The order in which composites are recognised is a statement about composites. It gives the primes as what is left at the end, which is what the sieve already does.
+
+## Figure
+
+`paper/fig/sekil_ks79.py` → `sekil-ks79-tr.png`, drawn from `results.json` without recomputing anything: the share of exact gaps against η for both families, with the level of the primes at η = 0; and, for each family at tolerance 0.01, the gap pictures for seven values of η laid one above the other up to 300 (black: gaps that are primes; orange: composites that have turned into gaps).
