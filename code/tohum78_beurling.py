@@ -2,6 +2,9 @@
 
 Protocol: audit/ks78-protocol-2026-12-15.md. Instrument: tohum55_weil_formu, unchanged.
 Run: python code/tohum78_beurling.py   ->   audit/ks78-results/results.json
+
+Second version (after the first run, see the results page): the least-squares cut-off is 1e-11 instead of 1e-13
+and the iteration returns its best iterate instead of its last. The first run is kept as results-run1.json.
 """
 import json
 from pathlib import Path
@@ -16,7 +19,7 @@ OUT = ROOT / "audit" / "ks78-results"
 L = LMAX
 DS = (0.001, 0.01, 0.03, 0.1)
 XB = 10 ** 5
-RCOND = 1e-13
+RCOND = 1e-11
 nu, w, T = freqs(L)
 M = L * T @ T.T
 
@@ -75,15 +78,18 @@ def main():
         return v0, km, r0, J0, lam
 
     def newton(v, v0, km, r0):
+        best = (np.inf, v, 0)
         for step in range(51):
             r, J = reading(v, km, jac=True)
             md = mdiff(r - r0)
+            if np.isfinite(md) and md < best[0]:
+                best = (md, v, step)
             if md < 1e-10:
                 return v, True, step, md
             if step == 50 or not np.isfinite(md) or np.abs(v - v0).max() > 1.0:
                 break
             v = v - np.linalg.lstsq(J, r - r0, rcond=RCOND)[0]
-        return v, False, step, md
+        return best[1], False, best[2], best[0]
 
     def describe(v, v0, S):
         d = v - v0
