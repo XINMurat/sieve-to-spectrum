@@ -56,7 +56,7 @@ For comparison, the integers in the same window and band (KS-55): λ_min = -2e-1
 
 - **The instrument reads the solved case as solved.** Nothing was changed in how the form is built from a set of primes; only the pole (a comb, as KS-89 suggested and as the zeta function gives exactly) and the absence of an archimedean term. For the line, feeding in the irreducible polynomials degree by degree from Gauss's counts cancels the poles to twelve decimals: no zeros, no form.
 - **For a curve the form is exactly the sum over its zeros** (G2, to 10⁻¹¹), and non-negative. The primes here are the closed points of the curve, counted by degree; they came out as whole numbers for every curve, which is itself a check of the pencil work.
-- **Three worlds in one frame.** The line: form zero. A curve: non-negative, with about as many eigenvalues above 10⁻⁶ as there are zeros inside the band, plus eight to ten (48 to 75 against 40 to 66), and the rest of the 177 dimensions null. The integers: non-negative as far as measured, with 19 of 177 eigenvalues above 10⁻⁶. In the solved world the form is mostly empty; for the integers it is mostly full.
+- **Three worlds in one frame.** The line: form zero. A curve: non-negative, with 48 to 75 of the 177 eigenvalues above 10⁻⁶, against 40 to 66 zeros inside the band; the rest null. The integers: non-negative as far as measured, with 19 of 177 eigenvalues above 10⁻⁶, against 12 zeros inside the band (six pairs up to 40). In all three the form is the sum over the zeros the band can reach, and null elsewhere. In this band a curve has more zeros than the integers, because its two zeros repeat with period 2π/h along the line; the integers' zeros thicken only slowly with height.
 - **A violation is seen at one part in a million.** An excess of 10⁻⁶ in a over Hasse's bound moves the zeros off the line by about 10⁻³ and gives λ_min between −1.7·10⁻⁴ and −3.9·10⁻⁴, hundreds of times the tolerance. At the bound itself the form is non-negative to 10⁻¹³.
 
 ## Post-hoc observations
@@ -67,5 +67,5 @@ For comparison, the integers in the same window and band (KS-55): λ_min = -2e-1
 ## What this does not show
 
 - Known theorems. The instrument confirms them; it does not explain them. The proof of Hasse's bound uses the geometry of the curve, which the instrument neither uses nor sees.
-- That the instrument reads the solved case correctly says nothing about the integers. What differs is visible in the third reading above (an almost empty form against an almost full one, a comb against a density), and none of it is an argument.
+- That the instrument reads the solved case correctly says nothing about the integers. What differs is the pole (a comb against a density), the archimedean term, and the zeros being periodic and finite in kind against infinite and aperiodic; none of it is an argument.
 - Small fields, genus one, one window, one band.
