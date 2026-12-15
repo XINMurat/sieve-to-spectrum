@@ -1,0 +1,146 @@
+{
+ "spearman_abundancy_robustness": 0.59779243762647,
+ "spearman_abundancy_b": -0.6511097028307582,
+ "top10_abundant_1000_2000": [
+  {
+   "n": 1680,
+   "abundancy": 3.5428571428571427,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1260,
+   "abundancy": 3.466666666666667,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1440,
+   "abundancy": 3.4125,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1800,
+   "abundancy": 3.3583333333333334,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1080,
+   "abundancy": 3.3333333333333335,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1980,
+   "abundancy": 3.309090909090909,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1320,
+   "abundancy": 3.272727272727273,
+   "in_ks80_most_robust": false,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1560,
+   "abundancy": 3.230769230769231,
+   "in_ks80_most_robust": false,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1200,
+   "abundancy": 3.203333333333333,
+   "in_ks80_most_robust": false,
+   "in_ks81_lowest_b": false
+  },
+  {
+   "n": 1008,
+   "abundancy": 3.1984126984126986,
+   "in_ks80_most_robust": true,
+   "in_ks81_lowest_b": true
+  }
+ ],
+ "overlap_ks80": [
+  1008,
+  1080,
+  1260,
+  1440,
+  1680,
+  1800,
+  1980
+ ],
+ "overlap_ks81": [
+  1008
+ ],
+ "robin_largest_above_5040": [
+  {
+   "n": 10080,
+   "R": 0.985818611972329,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 55440,
+   "R": 0.98325396384704,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 27720,
+   "R": 0.9783637690488437,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 7560,
+   "R": 0.9768926303210738,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 15120,
+   "R": 0.9761302554170462,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 65520,
+   "R": 0.9645250714096293,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 30240,
+   "R": 0.962315552180519,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 20160,
+   "R": 0.9622352229089636,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 25200,
+   "R": 0.9614892797752523,
+   "divisible_by_2520": true
+  },
+  {
+   "n": 83160,
+   "R": 0.9612802016411912,
+   "divisible_by_2520": true
+  }
+ ],
+ "R_5040": 1.00555898145672,
+ "family_medians": {
+  "twice a prime": 1.5034405298626419,
+  "all composites": 1.6635946348733235
+ },
+ "gates": {
+  "G1": true,
+  "G2": true
+ },
+ "predictions": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ }
+}
