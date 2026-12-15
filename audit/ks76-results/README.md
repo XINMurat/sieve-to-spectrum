@@ -51,7 +51,7 @@ Protocol: `../ks76-protocol-2026-12-15.md` (committed before the code, 0674b77).
 ## Post-hoc observations
 
 - **The crossing is sharp:** from 3 % to 74 % of the weight between ℓ = 0.1 and 0.2, that is between 90.5 % and 81.9 % of the range.
-- **The sign of the difference changes** (−, −, +, −, −, +) along ℓ. The argument in the protocol expected a difference and said nothing about its sign.
+- **The sign of the difference changes** along ℓ (−, −, −, +, −, −, + from ℓ = 0.05 to 1.0). The argument in the protocol expected a difference and said nothing about its sign.
 - **P7 held by thirteen orders of magnitude.** I gave it 45 %. Invisibility adds up: no combination of the 721 masses finds a function with room.
 - **This bears on how KS-55 to KS-66 should be read.** Every λ_min in that line is a property of the primes up to roughly a third of e^L, not up to e^L. In KS-56 "the primes between 10⁵ and 10⁶ contribute −34.5 % and cancel the pole": the last part of that range is where the form stops looking. Not re-analysed here.
 
