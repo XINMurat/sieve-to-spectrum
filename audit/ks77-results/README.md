@@ -96,3 +96,7 @@ Protocol: `../ks77-protocol-2026-12-15.md` (committed before the code, 9511eec).
 - Region boundaries are sharp cuts, and part of each λ₀ is the mismatch at the cut.
 - One window, one band, two targets.
 - That positivity cannot be bought in parts at this window says how the instrument uses information. It says nothing about why the form is positive.
+
+## Figure
+
+`paper/fig/sekil_ks77.py` → `sekil-ks77-tr.png`, drawn from `results.json` without recomputing anything: a sketch of which part of the window is exact and which is smoothed in six of the configurations (target 10 007); −λ₀ for the seventeen partial configurations and both targets, coloured by whether the target is located; and the change of λ when 10 007 is moved, for four configurations (a V where it is pinned, a line through zero where it is not).
