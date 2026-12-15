@@ -2,7 +2,7 @@
 
 Protocol: `../ks79-protocol-2026-12-15.md` (committed before the code, ef06311). Code: `code/tohum79_bosluk.py`. One run. Elementary arithmetic; no instrument.
 
-**Outcome: both gates passed and all six predictions held. With exact equality the gap picture jumps: the integers are an isolated point, not a limit. With a tolerance the approach is derivative-like: each composite stops being covered at a step that can be read off its factorization, and the order in which composites turn into gaps is predicted to 96 % or better.**
+**Outcome: both gates passed and all six predictions held. With exact equality the gap picture jumps: the integers are an isolated point, not a limit. With a tolerance the approach is derivative-like: each composite stops being covered at a step that can be read off its factorization, and the order in which composites turn into gaps is predicted for 94.7 % of composites or more.**
 
 ## Gates
 
