@@ -128,6 +128,8 @@ deneyin özetiyle kapatır.
 
 **[Makale: Çarpım Tablosunun İki Lifi](../../paper/tr/iki-lif.md)** — Deponun sonuçlarını tek bir anlatı makalesinde topluyor (İngilizce asıl metin: [`paper/en/two-fibers.md`](../../paper/en/two-fibers.md)).
 
+**[Not: Asallık, bir çarpım tablosundaki boşluk](../../paper/tr/bosluk-tanimi.md)** — KS-79, 80, 94 ve 95'i topluyor: tam sayılarda, kongrüans monoidlerinde ve reel çarpımsal sistemlerde boşluk tanımı, kesin ve toleranslı okumayla; neyin bilindiği ve neyin bulunamadığı (İngilizcesi: [`paper/en/gap-definition.md`](../../paper/en/gap-definition.md)).
+
 **`25-yontem-vaka-calismasi.md`** — Taslak. Yöntemsel katkı: keşif matematiğinde önkayıt, kayıttaki altı olay (çürüyen iddia, işlemeyen kontrol, kapı hatası, hash sorunu, literatürün düzelttiği iddialar).
 
 ---
