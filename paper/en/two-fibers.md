@@ -483,6 +483,24 @@ Every candidate built in this work fails a clause (Figure 22). The limit of the 
 
 *Figure 22.* The nine clauses of the specification and six candidates. Red: the clause the candidate fails. Dark red: with random primes the form was measured negative. Hatched: the two clauses that the instruments of this work cannot test. Produced by `paper/fig/sekil_anlatim_sartname.py`.
 
+**The later runs on the ladder (added 2026-12-16).** Four runs made after this section was written (KS-93 to KS-96) and the reading that went with them can be placed on the ladder of Section 8. None of them climbs it.
+
+| Rung | What fell there | What it added |
+|---|---|---|
+| Product | Gaps in the table of any sequence (KS-94); systems of real generators read with a tolerance (KS-95); the statements that could be proved (KS-96) | An axis beside the rung: not whether an element is a gap, but how much disturbance the verdict survives. The definition never uses the integers; what the integers have is rigid spacing |
+| Phase | nothing | |
+| Zero statistics, zero set | Reading on Beurling systems | The place of the zeros does not follow from multiplicative structure: the analogue of the Riemann hypothesis holds for some systems of real generators and fails for others [Broucke–Debruyne–Révész 2023, introduction, reporting Diamond, Montgomery and Vorhauer and Zhang] |
+| Operator | KS-93; reading of Connes and Consani | The Weil form is this rung's instrument. Most of what Section 9 measured with it reproduces published results (`audit/prior-art-2026-12-16.md`, sections C and D). The row "the multiplicative operator is not known" stands |
+| Family, Langlands | nothing | |
+
+*The two fibers again.* The gap definition lives wholly on the multiplicative fiber: in the sequence 1, 5, 9, … the composite 9 is a gap and behaves as the primes do (KS-94). What sets the integers apart is on the additive side. Whether the generators of a real system can be read exactly depends on the differences between its elements (KS-95), and whether a system other than the integers can have those differences bounded below and above is an open question of Lagarias, with a conjecture of Ruzsa [Ruzsa 2023]. That question asks whether multiplication and addition can be rigid in the same set.
+
+*An inequality with ½ in it.* For a system of real generators let α be the best exponent in the count of its primes, ψ(x) = x + O(x^(α+ε)), and β the best in the count of its integers, N(x) = ax + O(x^(β+ε)). Hilberdink showed max(α, β) ≥ ½ for every system, and with γ the exponent of the Möbius sum the two largest of α, β, γ are equal and at least ½ [Neamah–Hilberdink 2019; Broucke–Debruyne–Révész 2023, which calls the first a kind of uncertainty principle]. For the integers β = 0, and the Riemann hypothesis is α = ½: the integers are counted as regularly as can be, and their primes as regularly as the inequality then allows. We read this as the counting form of the tension between the two fibers that Section 7 describes. That reading is ours; the papers do not make it, and we read only their introductions.
+
+*Two properties that are not the same.* Replacing the prime 2 by a real number multiplies ζ(s) by a factor whose zeros and poles lie on Re s = 0; the zeros in the strip stay where they are. The same replacement destroys exact reading with a tolerance (KS-95: elements 5·10⁻⁷ apart, 0.9 % of the primes misread). So exact readability, a matter of the smallest differences, is not tied to the place of the zeros, a matter of the counts. The computation is two lines, ours, and not checked by anyone.
+
+*Against KS-31.* KS-31 also built tables from Beurling systems, and the two runs do not overlap. There the pseudo-primes were random integers (each m kept with probability 1/log m), products were kept as distinct elements even when numerically equal, and the question was whether a spectral statistic of the symmetrised section could tell the true primes from the false; it could not (0.503 against 0.409 to 0.518 in twenty tables). KS-31 concluded that picking out the primes of ℤ inside the class "needs a finer instrument". KS-95 took real generators, identified numerically equal products as a table does, and asked whether the table can tell generators from products. The spacing of the elements is one such finer instrument, for that second question; nothing here shows it bears on the first. This comparison was made after both runs.
+
 **The map, completed.** Sections 8 and 9 add the last two rows to the map of Section 7. In the last chart the reason the hard problems are hard has become a picture: multiplication is a grid, addition is one curve, and the two meet only finitely often. That is the whole map; the open problems are the places where it has no road.
 
 ## A note on method (draft)
@@ -515,6 +533,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
 - L. Bétermin, L. Šamaj and I. Travěnec, Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions, arXiv:2110.09368 (2021).
 - E. Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers, I, *Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.* 11 (2000), 183–233.
+- F. Broucke, G. Debruyne and Sz. Gy. Révész, Some examples of well-behaved Beurling number systems, arXiv:2309.01567 (2023); introduction read.
 - A. Buium, *Arithmetic Differential Equations*, Mathematical Surveys and Monographs 118, American Mathematical Society, 2005.
 - A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
@@ -561,6 +580,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
 - D. H. Mayer, The thermodynamic formalism approach to Selberg's zeta function for PSL(2, ℤ), *Bull. Amer. Math. Soc.* 25 (1991), 55–60.
 - H. L. Montgomery, The pair correlation of zeros of the zeta function, in *Analytic Number Theory*, Proc. Sympos. Pure Math. 24, Amer. Math. Soc., 1973, 181–193.
+- A. A. Neamah and T. W. Hilberdink, The average order of the Möbius function for Beurling primes, arXiv:1901.06866 (2019); introduction read.
 - A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, *Math. Comp.* 48 (1987), 273–308.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
 - T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
@@ -568,6 +588,7 @@ The computations behind this article were preregistered: predictions, thresholds
 - R. C. McPhedran, Zeros of lattice sums: 1. Zeros off the critical line, arXiv:1601.01724 (2016), not peer reviewed.
 - H. S. A. Potter and E. C. Titchmarsh, The zeros of Epstein's zeta-functions, *Proc. London Math. Soc.* (2) 39 (1935), 372–384.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, November 1859.
+- I. Z. Ruzsa, Beurling integers with lacunarity, arXiv:2311.11127 (2023); read through the statements of the theorems for KS-95.
 - N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
 - W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370, doi:10.1093/qmath/32.3.349.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
