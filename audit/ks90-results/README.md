@@ -64,6 +64,10 @@ For comparison, the integers in the same window and band (KS-55): λ_min = -2e-1
 - **The response is linear in the excess, quadratic in the distance from the line.** From ε = 10⁻⁶ to 10⁻⁴ λ_min grows by a factor 100 for every p (for p = 5: −3.86·10⁻⁴, −3.87·10⁻²). The zeros' distance from the line is proportional to √ε, so λ_min goes as the square of that distance, as KS-55 found for a zero planted off the line among the integers' zeros. Extrapolated, the tolerance 10⁻⁶ is reached near ε ≈ 3·10⁻⁹ to 6·10⁻⁹, a distance from the line of about 5·10⁻⁵.
 - **The eigenvalues above 10⁻⁶ outnumber the zeros in the band by eight to ten.** Zeros just outside the band reach in through the finite window, as the pole did in KS-89. Not examined further.
 
+## Correction, 2026-12-15
+
+The first version of this page said that in the solved case the form is mostly empty and for the integers mostly full. That was wrong: KS-55's stored result has 19 of 177 eigenvalues above 10⁻⁶, fewer than any curve here. The third bullet of the reading was rewritten in a separate commit the same day.
+
 ## What this does not show
 
 - Known theorems. The instrument confirms them; it does not explain them. The proof of Hasse's bound uses the geometry of the curve, which the instrument neither uses nor sees.
