@@ -92,7 +92,7 @@ M(4,6) to 12000 at η = ±3·10⁻⁴: reducibles with a split 4·N covered 100 
 ## Post-hoc observations
 
 - **M(1,4) is far more fragile under stretch than M(7,42)**: more than half of its reducibles are gone at η = 3·10⁻⁶, while M(7,42) holds everything until 1.9·10⁻⁴. The pencil formula says why (a miss of about η·n against a miss of 42·η), but I had not put the two side by side before the run.
-- **The ratio rises steadily with the number of splits**: about 2.1, 2.3, 2.6 to 2.7, 3.1 to 3.3 for one to four splits, in both sequences; the correlation is 0.63 and 0.82, far above the 0.2 asked. Each further rectangle is a further chance. No formula was fitted.
+- **The ratio rises steadily with the number of splits**: about 2.1, 2.3, 2.6 to 2.7, 3.1 to 3.4 for one to four splits, in both sequences; the correlation is 0.63 and 0.82, far above the 0.2 asked. Each further rectangle is a further chance. No formula was fitted.
 - **The stretch rule was right for every element** except two accidental coverings at η = 10⁻³. P6, P7 and P8 are therefore not evidence of anything beyond the first-order formula being correct; I set their thresholds as if accidents would matter and they did not.
 - **Eight of eight.** The predictions were not risky: each was a consequence of one linear formula for the miss. The informative results are P3 and P4, which could have failed if the integers' structure leaked into the table, and the calibration.
 
