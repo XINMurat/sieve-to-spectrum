@@ -134,7 +134,7 @@ series with a four-experiment summary.
 
 **[Paper: Two Fibers of the Multiplication Table](../../paper/en/two-fibers.md)** — Collects the repository's results into one expository article (Turkish reading version: [`paper/tr/iki-lif.md`](../../paper/tr/iki-lif.md)).
 
-**[Note: Primality as a gap in a table of products](../../paper/en/gap-definition.md)** — Collects KS-79, 80, 94 and 95: the gap definition on integers, congruence monoids and real multiplicative systems, exact and with a tolerance; what is known and what was not found (Turkish: [`paper/tr/bosluk-tanimi.md`](../../paper/tr/bosluk-tanimi.md)).
+**[Note: Primality as a gap in a table of products](../../paper/en/gap-definition.md)** — Collects KS-79, 80, 94 and 95: the gap definition on integers, congruence monoids and real multiplicative systems, exact and with a tolerance; what is known and what was not found (Turkish: [`paper/tr/bosluk-tanimi.md`](../../paper/tr/bosluk-tanimi.md)). Its companion, [statements and proofs](../../paper/en/gap-definition-proofs.md), says what of this can be proved and where proof stops; not checked by a mathematician (Turkish: [`paper/tr/bosluk-tanimi-kanitlar.md`](../../paper/tr/bosluk-tanimi-kanitlar.md)).
 
 **`25-method-case-study.md`** — Draft. The methodological contribution: preregistration in exploratory mathematics, six incidents on the record (a refuted claim, a failed control, a gate error, a hash problem, claims the literature corrected).
 
