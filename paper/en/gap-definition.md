@@ -88,6 +88,7 @@ Which systems have gaps bounded below is a studied question (Lagarias; Ruzsa). F
 
 - **No statement about where the gaps are.** Under every deformation tried the gaps move as displaced numbers. The aim of a formula for the primes is untouched.
 - **No link to the zeros that is its own.** The Weil form reacts to displacement of the primes, linearly (KS-73, KS-82); that is a property of the form and was published in 2021 for one prime.
+- **The hypothesis cannot be rebuilt on gaps alone.** For systems of real generators this is Beurling's theory: each system has its own zeta function, and the analogue of the hypothesis holds for some systems and fails for others. Exact readability with a tolerance (section 4.3) is a different property from the place of the zeros: replacing 2 by a real number leaves the zeros where they are and destroys readability. See `audit/prior-art-2026-12-16.md`, section E.
 - *Interpretation:* what the definition adds is a second axis. The classical definition says whether a number is composite; the table with a tolerance says how firmly, and in which sequence.
 
 ## 6. What is known and what was not found

@@ -88,6 +88,7 @@ Hangi sistemlerin aralıklarının alttan sınırlı olduğu çalışılmış bi
 
 - **Boşlukların nerede olduğuna dair bir önerme yok.** Denenen her bozulmada boşluklar, yerinden oynatılmış sayılar gibi hareket ediyor. Asallar için bir formül hedefine dokunulmadı.
 - **Sıfırlarla tanıma özgü bir bağ yok.** Weil formu asalların kaydırılmasına doğrusal tepki veriyor (KS-73, KS-82); bu formun bir özelliği ve tek asal için 2021'de yayımlanmış.
+- **Hipotez yalnızca boşluklar üzerine yeniden kurulamıyor.** Reel üreteçli sistemler için bu Beurling'in kuramı: her sistemin kendi zeta fonksiyonu var ve hipotezin karşılığı bazı sistemlerde tutuyor, bazılarında tutmuyor. Toleransla kesin okunabilirlik (bölüm 4.3), sıfırların yerinden ayrı bir özellik: 2'yi bir reel sayıyla değiştirmek sıfırları yerinde bırakıyor ama okunabilirliği bozuyor. Bkz. `audit/prior-art-2026-12-16.md`, E bölümü (İngilizce).
 - *Yorum:* tanımın eklediği ikinci bir eksen. Klasik tanım bir sayının bileşik olup olmadığını söyler; toleranslı tablo ne kadar sağlam biçimde bileşik olduğunu ve hangi dizide olduğunu söyler.
 
 ## 6. Bilinenler ve bulunamayanlar
