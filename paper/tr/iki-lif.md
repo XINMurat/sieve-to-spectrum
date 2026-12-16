@@ -493,6 +493,24 @@ Bu çalışmada kurulan her aday bir maddede düşüyor (Şekil 22). Listenin s�
 
 *Şekil 22.* Şartnamenin dokuz maddesi ve altı aday. Kırmızı: adayın düştüğü madde. Koyu kırmızı: rastgele asallarla form negatif ölçüldü. Taralı: bu çalışmanın aletleriyle sınanamayan iki madde. `paper/fig/sekil_anlatim_sartname.py` ile üretildi.
 
+**Sonraki koşular merdivende (2026-12-16'da eklendi).** Bu bölüm yazıldıktan sonra yapılan dört koşu (KS-93 – KS-96) ve onlara eşlik eden okuma, 8. bölümdeki merdivene yerleştirilebiliyor. Hiçbiri merdiveni tırmanmıyor.
+
+| Basamak | Oraya düşen | Ne ekledi |
+|---|---|---|
+| Çarpım | Herhangi bir dizinin tablosundaki boşluklar (KS-94); toleransla okunan reel üreteçli sistemler (KS-95); kanıtlanabilen önermeler (KS-96) | Basamağın yanında bir eksen: bir elemanın boşluk olup olmadığı değil, hükmün ne kadar bozulmaya dayandığı. Tanım tam sayıları hiç kullanmıyor; tam sayılarda olan şey katı aralık |
+| Faz | yok | |
+| Sıfır istatistiği, sıfır kümesi | Beurling sistemleri üzerine okuma | Sıfırların yeri çarpımsal yapıdan çıkmıyor: Riemann hipotezinin karşılığı reel üreteçli bazı sistemlerde tutuyor, bazılarında tutmuyor [Broucke–Debruyne–Révész 2023, giriş; Diamond, Montgomery ve Vorhauer ile Zhang'ı aktararak] |
+| Operatör | KS-93; Connes ve Consani okuması | Weil formu bu basamağın aleti. 9. bölümde onunla ölçülenlerin çoğu yayımlanmış sonuçları yeniden üretiyor (`audit/prior-art-2026-12-16.md`, C ve D bölümleri). "Çarpma operatörü bilinmiyor" satırı yerinde duruyor |
+| Aile, Langlands | yok | |
+
+*Yine iki lif.* Boşluk tanımı tümüyle çarpma lifinde yaşıyor: 1, 5, 9, … dizisinde bileşik olan 9 bir boşluk ve asallar gibi davranıyor (KS-94). Tam sayıları ayıran şey toplama tarafında. Bir reel sistemin üreteçlerinin kesin okunup okunamayacağı elemanları arasındaki farklara bağlı (KS-95); tam sayılardan başka bir sistemin bu farkları hem alttan hem üstten sınırlı tutup tutamayacağı ise Lagarias'ın açık bir sorusu, Ruzsa'nın da bir sanısı var [Ruzsa 2023]. Bu soru, çarpma ile toplamanın aynı kümede katı olup olamayacağını soruyor.
+
+*İçinde ½ olan bir eşitsizlik.* Reel üreteçli bir sistemde α, asallarının sayımındaki en iyi üs olsun, ψ(x) = x + O(x^(α+ε)); β da tam sayılarının sayımındaki, N(x) = ax + O(x^(β+ε)). Hilberdink her sistem için max(α, β) ≥ ½ olduğunu gösterdi; γ Möbius toplamının üssü olmak üzere α, β, γ'nın en büyük ikisi eşit ve en az ½ [Neamah–Hilberdink 2019; Broucke–Debruyne–Révész 2023, ilkine bir tür belirsizlik ilkesi diyor]. Tam sayılarda β = 0 ve Riemann hipotezi α = ½ demek: tam sayılar olabilecek en düzenli biçimde sayılıyor, asalları da eşitsizliğin o durumda izin verdiği kadar düzenli. Bunu, 7. bölümün anlattığı iki lif arasındaki gerilimin sayım biçimi olarak okuyoruz. Bu okuma bizim; makaleler bunu söylemiyor ve yalnızca girişlerini okuduk.
+
+*Aynı olmayan iki özellik.* 2 asalını bir reel sayıyla değiştirmek ζ(s)'yi, sıfırları ve kutupları Re s = 0 üzerinde olan bir çarpanla çarpıyor; şeritteki sıfırlar yerinde kalıyor. Aynı değişiklik toleransla kesin okumayı bozuyor (KS-95: aralarında 5·10⁻⁷ olan elemanlar, asalların %0,9'u yanlış okunuyor). Yani en küçük farklara bağlı olan kesin okunabilirlik, sayımlara bağlı olan sıfırların yerine bağlı değil. Hesap iki satır, bizim, ve kimse denetlemedi.
+
+*KS-31 ile karşılaştırma.* KS-31 de Beurling sistemlerinden tablolar kurmuştu; iki koşu örtüşmüyor. Orada sözde asallar rastgele tam sayılardı (her m, 1/log m olasılıkla alındı), çarpımlar sayıca eşit olsalar bile ayrı eleman sayıldı ve soru, simetrikleştirilmiş kesitin bir spektral istatistiğinin gerçek asalları sahtelerinden ayırıp ayıramayacağıydı; ayıramadı (yirmi tabloda 0,409 – 0,518'e karşı 0,503). KS-31, ℤ'nin asallarını bu sınıfın içinde seçmenin "daha ince bir alet" gerektirdiği sonucuna varmıştı. KS-95 reel üreteçler aldı, sayıca eşit çarpımları bir tablonun yaptığı gibi tek eleman saydı ve tablonun üreteçleri çarpımlardan ayırıp ayıramayacağını sordu. Elemanların aralığı, bu ikinci soru için, öyle bir ince alet; birinci soruyla ilgisi olduğunu buradaki hiçbir şey göstermiyor. Bu karşılaştırma iki koşudan da sonra yapıldı.
+
 **Harita, tamamlanmış hâliyle.** 8. ve 9. bölümler 7. bölümdeki haritaya son iki satırı ekliyor. Son koordinatta zor problemlerin neden zor olduğu bir resme dönüştü: çarpma bir ızgara, toplama tek bir eğri, ve ikisi yalnızca sonlu kez buluşuyor. Haritanın tamamı bu; açık problemler, haritada yolun olmadığı yerler.
 
 ## Yöntem üzerine bir not (taslak)
@@ -527,6 +545,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - E. B. Bogomolny and J. P. Keating, Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation, *Phys. Rev. Lett.* 77 (1996), 1472–1475.
 - L. Bétermin, L. Šamaj and I. Travěnec, Interplay between critical and off-critical zeros of two-dimensional Epstein zeta functions, arXiv:2110.09368 (2021).
 - E. Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers, I, *Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.* 11 (2000), 183–233.
+- F. Broucke, G. Debruyne and Sz. Gy. Révész, Some examples of well-behaved Beurling number systems, arXiv:2309.01567 (2023); introduction read.
 - A. Buium, *Arithmetic Differential Equations*, Mathematical Surveys and Monographs 118, American Mathematical Society, 2005.
 - A. Björner, A cell complex in number theory, *Adv. in Appl. Math.* (online 2010), doi:10.1016/j.aam.2010.09.007; arXiv:1101.5704.
 - P. L. Chebyshev, Mémoire sur les nombres premiers, *J. Math. Pures Appl.* (1) 17 (1852), 366–390.
@@ -573,6 +592,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - D. W. Masser, Open problems, in W. W. L. Chen (ed.), *Proceedings of the Symposium on Analytic Number Theory*, Imperial College, London, 1985.
 - D. H. Mayer, The thermodynamic formalism approach to Selberg's zeta function for PSL(2, ℤ), *Bull. Amer. Math. Soc.* 25 (1991), 55–60.
 - H. L. Montgomery, The pair correlation of zeros of the zeta function, in *Analytic Number Theory*, Proc. Sympos. Pure Math. 24, Amer. Math. Soc., 1973, 181–193.
+- A. A. Neamah and T. W. Hilberdink, The average order of the Möbius function for Beurling primes, arXiv:1901.06866 (2019); introduction read.
 - A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, *Math. Comp.* 48 (1987), 273–308.
 - J. Oesterlé, Nouvelles approches du « théorème » de Fermat, *Séminaire Bourbaki* exp. 694, *Astérisque* 161–162 (1988), 165–186.
 - T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸, *Math. Comp.* 83 (2014), 2033–2060.
@@ -580,6 +600,7 @@ Bu yazının arkasındaki hesaplar önkayda alındı: tahminler, eşikler ve ç�
 - R. C. McPhedran, Zeros of lattice sums: 1. Zeros off the critical line, arXiv:1601.01724 (2016), not peer reviewed.
 - H. S. A. Potter and E. C. Titchmarsh, The zeros of Epstein's zeta-functions, *Proc. London Math. Soc.* (2) 39 (1935), 372–384.
 - B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, November 1859.
+- I. Z. Ruzsa, Beurling integers with lacunarity, arXiv:2311.11127 (2023); read through the statements of the theorems for KS-95.
 - N. Snyder, An alternate proof of Mason's theorem, *Elem. Math.* 55 (2000), 93–94.
 - W. W. Stothers, Polynomial identities and Hauptmoduln, *Quart. J. Math. Oxford* (2) 32 (1981), 349–370, doi:10.1093/qmath/32.3.349.
 - G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.
