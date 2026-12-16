@@ -68,13 +68,19 @@ def main():
     S = setup(LMAX); nu, w, T, M, i0, d0 = S; L = LMAX
     ua, ca = prime_powers(10 ** 6); full_d = piece(w, L, L, 0.5)
 
-    def system(wa):
-        """Atoms with weight wa(u), density with weight 1 - wa(u). Returns (im, dm) of pole(+1/2) - primes."""
-        ia_, da_ = t55.atoms(w, L, ua, ca * wa(ua)); iw, dw = weighted_density(w, L, lambda u: 1 - wa(u))
+    def system(wa, jump=None):
+        """Atoms with weight wa(u), density with weight 1 - wa(u). Returns (im, dm) of pole(+1/2) - primes.
+        jump = (c, below): wa is a step at c, equal to `below` under it and 1 - below above it (amendment 1: closed formula)."""
+        ia_, da_ = t55.atoms(w, L, ua, ca * wa(ua))
+        if jump is None:
+            iw, dw = weighted_density(w, L, lambda u: 1 - wa(u))
+        else:
+            c, below = jump; ic, dc = piece(w, L, c, 0.5)
+            iw, dw = (full_d[0] - ic, full_d[1] - dc) if below == 1 else (ic, dc)
         return full_d[0] - ia_ - iw, full_d[1] - da_ - dw
 
-    def meanfreq(wa):
-        ev, V = eig(S, *system(wa), vectors=True); v = V[:, 0]; K = (len(v) - 1) // 2
+    def meanfreq(wa, jump=None):
+        ev, V = eig(S, *system(wa, jump), vectors=True); v = V[:, 0]; K = (len(v) - 1) // 2
         return float(ev[0]), float(np.sum(np.abs(v) ** 2 * np.abs(2 * pi * np.arange(-K, K + 1) / L)) / np.sum(np.abs(v) ** 2))
 
     g3i, g3d = weighted_density(w, L, lambda u: np.ones_like(u))
@@ -87,13 +93,13 @@ def main():
     taper = lambda d: (lambda u: np.clip((C0 + d - u) / (2 * d), 0, 1)) if d > 0 else step(C0)
     res["D"] = []
     for d in (0, 0.25, 0.5, 1, 2, 4):
-        lm, mf = meanfreq(taper(d)); res["D"].append({"delta": d, "lam_min": lm, "mean_abs_frequency": mf}); print("D", res["D"][-1], flush=True)
-    cuts = [float(eig(S, *system(step(c)))[0]) for c in np.linspace(C0 - 2, C0 + 2, 9)]
+        lm, mf = meanfreq(taper(d), (C0, 1) if d == 0 else None); res["D"].append({"delta": d, "lam_min": lm, "mean_abs_frequency": mf}); print("D", res["D"][-1], flush=True)
+    cuts = [float(eig(S, *system(step(c), (c, 1)))[0]) for c in np.linspace(C0 - 2, C0 + 2, 9)]
     res["D_cuts_delta2"] = {"positions": np.linspace(C0 - 2, C0 + 2, 9).tolist(), "lam_min": cuts, "mean": float(np.mean(cuts))}; print("cuts", cuts, flush=True)
     all_on = float(eig(S, *system(lambda u: np.ones_like(u)))[0])
     res["E"] = []
     for Y in (10, 100, 1000, 10 ** 4):
-        lm, mf = meanfreq(lambda u, c=log(Y): (u > c + 1e-12).astype(float)); res["E"].append({"Y": Y, "lam_min": lm, "mean_abs_frequency": mf}); print("E", res["E"][-1], flush=True)
+        lm, mf = meanfreq(lambda u, c=log(Y): (u > c + 1e-12).astype(float), (log(Y), 0)); res["E"].append({"Y": Y, "lam_min": lm, "mean_abs_frequency": mf}); print("E", res["E"][-1], flush=True)
     A = res["A"]; Cc = {x["t"]: x["lam_min"] for x in res["C"]}; D = [x["lam_min"] for x in res["D"]]
     ref = k55["A"]["lam_min"][-1]; smooth = next(x for x in k91["A"] if x["band"] == 40.0)["lam_min"]
     gates = {"G1": bool(abs(Cc[1] - ref) < 1e-9 and abs(all_on - ref) < 1e-9 and abs(Cc[0] - smooth) < 1e-9),
