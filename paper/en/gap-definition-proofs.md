@@ -1,12 +1,12 @@
 # The gap definition: statements and proofs
 
-*Companion to `gap-definition.md`. That note reports what four runs measured. This one states what can be proved, proves it, and says where proof stops. Written 2026-12-16 by the assistant; **not checked by a mathematician**. Each statement is paired with a numerical check (KS-96, `audit/ks96-protocol-2026-12-16.md`). No novelty is claimed: the proofs are a few lines each and may well be known.*
+*Companion to `gap-definition.md`. That note reports what four runs measured. This one states what can be proved, proves it, and says where proof stops. Written 2026-12-16 by the assistant; **not checked by a mathematician**. Each statement is paired with a numerical check (KS-96, `audit/ks96-protocol-2026-12-16.md`); all ten checks passed (`audit/ks96-results/`), which fails to refute the statements at the sizes tried and proves nothing. No novelty is claimed: the proofs are a few lines each and may well be known.*
 
 Notation. A sequence is a finite increasing list of reals greater than 1. With a tolerance ε > 0, an element x is **covered** if |yz − x| ≤ ε for some elements y, z; otherwise it is a **gap**. For integers a ≥ 1, b ≥ 1 with a² ≡ a (mod b), M(a,b) is the set of integers n > 1 with n ≡ a (mod b); it is closed under multiplication. A **split** of n is a pair M ≤ N of elements with MN = n.
 
 ## Part A. Stretching a congruence monoid
 
-Fix M(a,b), a bound X, and η with |η| < 1. The stretched sequence is x_k = a + b(1 + η)k for the k with a + bk in M(a,b) and a + bk ≤ X. The element x_k is the *partner* of the integer a + bk; write x(n) for the partner of n.
+Fix M(a,b), an element X of it, and η with |η| < 1. The stretched sequence is x_k = a + b(1 + η)k for the k with a + bk in M(a,b) and a + bk ≤ X; so X is the largest integer whose partner is in the sequence. The element x_k is the *partner* of the integer a + bk; write x(n) for the partner of n.
 
 **Proposition 1 (the miss).** For elements M, N of M(a,b),
 
@@ -26,7 +26,7 @@ Then an element x(n) is covered if and only if n has a split with |μ(M, N)| ≤
 
 *Case MN ≤ X.* Then MN is an element with partner x(MN), and y lies within |μ| ≤ 2|η|X of it. Consecutive elements are b(1 + η) apart, so y is farther than b(1 − |η|) − 2|η|X from every other element. By (H), 2|η|X ≤ (2/3)(b − 2ε) and b|η| ≤ (b − 2ε)/6 (using X ≥ b), so that distance exceeds b − (5/6)(b − 2ε) > ε. Hence y is within ε of an element only if that element is x(MN) and |μ(M, N)| ≤ ε.
 
-*Case MN > X.* Then MN ≥ X + b. Each x(M) ≥ (1 − |η|)M, so y ≥ (1 − 2|η|)(X + b), while every element is at most (1 + |η|)X. The difference is at least b − 3|η|(X + b) ≥ 2ε > ε by (H). So y is within ε of no element. ∎
+*Case MN > X.* Then MN ≥ X + b, since MN and X are both ≡ a mod b. Each x(M) ≥ (1 − |η|)M, so y ≥ (1 − 2|η|)(X + b), while every element is at most (1 + |η|)X. The difference is at least b − 3|η|(X + b) ≥ 2ε > ε by (H). So y is within ε of no element. ∎
 
 Outside (H) the "if" direction still holds; the "only if" can fail through *accidents*, a product landing near an element that is not its partner. The runs measured how rare these are; nothing is proved about them.
 
